@@ -24,27 +24,27 @@
   background-color: #060607;
 }
 
-/* Atmospheric Red Glow */
+/* Atmospheric Kitsune Fire & Red Glow */
 .battle-ambient-glow {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 70vw;
-  height: 70vh;
-  background: radial-gradient(circle, rgba(243, 22, 41, 0.08) 0%, rgba(6, 6, 7, 0) 70%);
-  filter: blur(80px);
+  width: 75vw;
+  height: 75vh;
+  background: radial-gradient(circle, rgba(255, 95, 31, 0.08) 0%, rgba(243, 22, 41, 0.05) 45%, rgba(6, 6, 7, 0) 70%);
+  filter: blur(90px);
   pointer-events: none;
   z-index: 1;
 }
 
 /* --------------------------------------------------------------------------
-   Center Canvas Stage (The Video in the middle)
+   Center Canvas Stage (The Kitsune in the middle)
    -------------------------------------------------------------------------- */
 .battle-canvas-wrapper {
   position: relative;
-  width: min(82vw, 1100px);
-  height: min(76vh, 640px);
+  width: min(86vw, 1180px);
+  height: min(78vh, 660px);
   display: flex;
   align-items: center;
   justify-content: center;

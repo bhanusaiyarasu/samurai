@@ -5,62 +5,62 @@ import './BattleExperience.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// 236 frames from frame_0001.webp to frame_0236.webp
+// 240 frames from frame_0001.webp to frame_0240.webp (Extracted from 4K Kitsune Video)
 const START_FRAME = 1;
-const END_FRAME = 236;
-const TOTAL_FRAMES = END_FRAME - START_FRAME + 1; // 236
+const END_FRAME = 240;
+const TOTAL_FRAMES = END_FRAME - START_FRAME + 1; // 240
 
 const getFramePath = (index) => {
   const frameNum = START_FRAME + index;
   const pad = String(frameNum).padStart(4, '0');
-  return `/battle_frames/frame_${pad}.webp`;
+  return `/kitsune_frames/frame_${pad}.webp`;
 };
 
-// 3 Narrative Acts split into Left and Right columns
-const BATTLE_ACTS = [
+// 3 Narrative Acts split into Left and Right columns celebrating the Kitsune Theme
+const KITSUNE_ACTS = [
   {
     id: 1,
     left: {
-      kanji: '壱・構え',
-      subtitle: 'ACT I / THE STANCE',
-      title: 'BEFORE THE FIRST STRIKE',
-      body: 'In the stillness of the dark corridor, intention precedes all movement. A warrior does not react to the fight — they define it.',
+      kanji: '壱・目覚め',
+      subtitle: 'CHAPTER III / KITSUNE',
+      title: 'BEHIND THE PORCELAIN MASK',
+      body: 'In the silence before the spark, ancient fire stirs. The mask does not conceal power — it seals it until the exact moment demands release.',
     },
     right: {
-      kanji: '深呼吸・BREATH',
-      subtitle: 'TACTICAL FOCUS',
-      title: 'CALM WITHIN THE SHADOW',
-      body: 'Heartbeat steady. Breath controlled. When the blade ignites, absolute discipline is the only weapon that never shatters.',
+      kanji: '狐火・KITSUNEBI',
+      subtitle: 'BURNING EYES',
+      title: 'GOLDEN EMBERS IGNITE',
+      body: 'Cracked porcelain gives way to molten light. A creator’s focus: unwavering, hypnotic, and piercing through every layer of the digital canvas.',
     },
   },
   {
     id: 2,
     left: {
-      kanji: '弐・激突',
-      subtitle: 'ACT II / THE CLASH',
-      title: 'STEEL AGAINST STEEL',
-      body: 'Crimson sparks erupt as weapons collide. Relentless code and uncompromising craft tested under the heat of battle.',
+      kanji: '弐・九尾',
+      subtitle: 'MYTHIC UNFOLDING',
+      title: 'THE NINE TAILS UNLEASHED',
+      body: 'From a singular spark emerge nine paths of mastery. Architecture, cinematic motion, relentless performance — blazing in absolute synchronization.',
     },
     right: {
-      kanji: '火花・IMPACT',
-      subtitle: 'PURE EXECUTION',
-      title: 'PRECISION IN MOTION',
-      body: 'Every millisecond counts. Where thousand-hour muscle memory meets instinct, hesitation is cut down in an instant.',
+      kanji: '鳥居・SANCTUARY',
+      subtitle: 'SACRED PRECISION',
+      title: 'GUARDIAN OF THE CRAFT',
+      body: 'Standing sentinel before the torii gate. We do not build fragile prototypes; we forge digital shrines engineered to outlive the storm.',
     },
   },
   {
     id: 3,
     left: {
-      kanji: '参・残心',
-      subtitle: 'ACT III / ZANSHIN',
-      title: 'ONE DECISIVE CUT',
-      body: 'Flames disperse into cold mist. A single arc executed with lethal mastery. True power lies in what remains standing.',
+      kanji: '参・不滅',
+      subtitle: 'ETERNAL STANDARD',
+      title: 'FIRE THROUGH BAMBOO',
+      body: 'Smoke clears across the sacred grove. Autumn leaves descend, but the flame endures. True artistry remains permanently etched in memory.',
     },
     right: {
-      kanji: '不滅・LEGACY',
-      subtitle: 'THE UNBROKEN',
-      title: 'FORGED FOR PERMANENCE',
-      body: 'The clash subsides, but the standard endures. Interfaces built not just to look beautiful, but to dominate.',
+      kanji: '残心・ZANSHIN',
+      subtitle: 'THE UNBROKEN SPIRIT',
+      title: 'BEYOND MORTAL LIMITS',
+      body: 'The spirit of the Kitsune breathes life into every interface. Boundless creative instinct guided by unyielding technical discipline.',
     },
   },
 ];
@@ -195,7 +195,7 @@ export default function BattleExperience() {
         scrollTrigger: {
           trigger: pinTargetRef.current,
           start: 'top top',
-          end: '+=260%', // Generous distance for all 3 battle acts
+          end: '+=260%', // Generous distance for all 3 Kitsune acts
           pin: true,
           scrub: 0.35,
           anticipatePin: 1,
@@ -218,7 +218,7 @@ export default function BattleExperience() {
         y: 40,
       });
 
-      // --- ACT 1 (0.05 to 0.32) ---
+      // --- ACT 1 (0.04 to 0.32: The Mask & Blazing Eyes) ---
       // Enter from bottom-left / bottom-right
       tl.to([act1LeftRef.current, act1RightRef.current], {
         opacity: 1,
@@ -228,7 +228,7 @@ export default function BattleExperience() {
         ease: 'power2.out',
       }, 0.04);
 
-      // Hold in place, then disappear to UP-LEFT and UP-RIGHT!
+      // Hold, then disappear to UP-LEFT and UP-RIGHT!
       tl.to(act1LeftRef.current, {
         opacity: 0,
         x: -90,
@@ -247,7 +247,7 @@ export default function BattleExperience() {
         ease: 'power3.in',
       }, 0.26);
 
-      // --- ACT 2 (0.36 to 0.64) ---
+      // --- ACT 2 (0.36 to 0.64: The Nine Tails Erupt) ---
       // Enter from bottom-left / bottom-right
       tl.to([act2LeftRef.current, act2RightRef.current], {
         opacity: 1,
@@ -276,7 +276,7 @@ export default function BattleExperience() {
         ease: 'power3.in',
       }, 0.58);
 
-      // --- ACT 3 (0.68 to 0.96) ---
+      // --- ACT 3 (0.68 to 0.96: Sacred Sanctuary Finale) ---
       // Enter from bottom-left / bottom-right
       tl.to([act3LeftRef.current, act3RightRef.current], {
         opacity: 1,
@@ -314,10 +314,10 @@ export default function BattleExperience() {
     <section ref={containerRef} className="battle-experience-section" id="battle-experience">
       {/* Pinned Cinematic Stage */}
       <div ref={pinTargetRef} className="battle-pin-stage">
-        {/* Background Atmospheric Red Glow & Grid */}
+        {/* Background Atmospheric Red Glow */}
         <div className="battle-ambient-glow" />
 
-        {/* Center Canvas Stage (The Video in the middle) */}
+        {/* Center Canvas Stage (The Kitsune video in the middle) */}
         <div className="battle-canvas-wrapper">
           <canvas ref={canvasRef} className="battle-frame-canvas" />
         </div>
@@ -327,31 +327,31 @@ export default function BattleExperience() {
           {/* Act 1 Left */}
           <div ref={act1LeftRef} className="battle-card battle-card-left">
             <div className="battle-card-kanji-wrap">
-              <span className="battle-kanji">{BATTLE_ACTS[0].left.kanji}</span>
-              <span className="battle-badge">{BATTLE_ACTS[0].left.subtitle}</span>
+              <span className="battle-kanji">{KITSUNE_ACTS[0].left.kanji}</span>
+              <span className="battle-badge">{KITSUNE_ACTS[0].left.subtitle}</span>
             </div>
-            <h3 className="battle-card-title">{BATTLE_ACTS[0].left.title}</h3>
-            <p className="battle-card-body">{BATTLE_ACTS[0].left.body}</p>
+            <h3 className="battle-card-title">{KITSUNE_ACTS[0].left.title}</h3>
+            <p className="battle-card-body">{KITSUNE_ACTS[0].left.body}</p>
           </div>
 
           {/* Act 2 Left */}
           <div ref={act2LeftRef} className="battle-card battle-card-left">
             <div className="battle-card-kanji-wrap">
-              <span className="battle-kanji">{BATTLE_ACTS[1].left.kanji}</span>
-              <span className="battle-badge">{BATTLE_ACTS[1].left.subtitle}</span>
+              <span className="battle-kanji">{KITSUNE_ACTS[1].left.kanji}</span>
+              <span className="battle-badge">{KITSUNE_ACTS[1].left.subtitle}</span>
             </div>
-            <h3 className="battle-card-title">{BATTLE_ACTS[1].left.title}</h3>
-            <p className="battle-card-body">{BATTLE_ACTS[1].left.body}</p>
+            <h3 className="battle-card-title">{KITSUNE_ACTS[1].left.title}</h3>
+            <p className="battle-card-body">{KITSUNE_ACTS[1].left.body}</p>
           </div>
 
           {/* Act 3 Left */}
           <div ref={act3LeftRef} className="battle-card battle-card-left">
             <div className="battle-card-kanji-wrap">
-              <span className="battle-kanji">{BATTLE_ACTS[2].left.kanji}</span>
-              <span className="battle-badge">{BATTLE_ACTS[2].left.subtitle}</span>
+              <span className="battle-kanji">{KITSUNE_ACTS[2].left.kanji}</span>
+              <span className="battle-badge">{KITSUNE_ACTS[2].left.subtitle}</span>
             </div>
-            <h3 className="battle-card-title">{BATTLE_ACTS[2].left.title}</h3>
-            <p className="battle-card-body">{BATTLE_ACTS[2].left.body}</p>
+            <h3 className="battle-card-title">{KITSUNE_ACTS[2].left.title}</h3>
+            <p className="battle-card-body">{KITSUNE_ACTS[2].left.body}</p>
           </div>
         </div>
 
@@ -360,31 +360,31 @@ export default function BattleExperience() {
           {/* Act 1 Right */}
           <div ref={act1RightRef} className="battle-card battle-card-right">
             <div className="battle-card-kanji-wrap">
-              <span className="battle-badge">{BATTLE_ACTS[0].right.subtitle}</span>
-              <span className="battle-kanji">{BATTLE_ACTS[0].right.kanji}</span>
+              <span className="battle-badge">{KITSUNE_ACTS[0].right.subtitle}</span>
+              <span className="battle-kanji">{KITSUNE_ACTS[0].right.kanji}</span>
             </div>
-            <h3 className="battle-card-title">{BATTLE_ACTS[0].right.title}</h3>
-            <p className="battle-card-body">{BATTLE_ACTS[0].right.body}</p>
+            <h3 className="battle-card-title">{KITSUNE_ACTS[0].right.title}</h3>
+            <p className="battle-card-body">{KITSUNE_ACTS[0].right.body}</p>
           </div>
 
           {/* Act 2 Right */}
           <div ref={act2RightRef} className="battle-card battle-card-right">
             <div className="battle-card-kanji-wrap">
-              <span className="battle-badge">{BATTLE_ACTS[1].right.subtitle}</span>
-              <span className="battle-kanji">{BATTLE_ACTS[1].right.kanji}</span>
+              <span className="battle-badge">{KITSUNE_ACTS[1].right.subtitle}</span>
+              <span className="battle-kanji">{KITSUNE_ACTS[1].right.kanji}</span>
             </div>
-            <h3 className="battle-card-title">{BATTLE_ACTS[1].right.title}</h3>
-            <p className="battle-card-body">{BATTLE_ACTS[1].right.body}</p>
+            <h3 className="battle-card-title">{KITSUNE_ACTS[1].right.title}</h3>
+            <p className="battle-card-body">{KITSUNE_ACTS[1].right.body}</p>
           </div>
 
           {/* Act 3 Right */}
           <div ref={act3RightRef} className="battle-card battle-card-right">
             <div className="battle-card-kanji-wrap">
-              <span className="battle-badge">{BATTLE_ACTS[2].right.subtitle}</span>
-              <span className="battle-kanji">{BATTLE_ACTS[2].right.kanji}</span>
+              <span className="battle-badge">{KITSUNE_ACTS[2].right.subtitle}</span>
+              <span className="battle-kanji">{KITSUNE_ACTS[2].right.kanji}</span>
             </div>
-            <h3 className="battle-card-title">{BATTLE_ACTS[2].right.title}</h3>
-            <p className="battle-card-body">{BATTLE_ACTS[2].right.body}</p>
+            <h3 className="battle-card-title">{KITSUNE_ACTS[2].right.title}</h3>
+            <p className="battle-card-body">{KITSUNE_ACTS[2].right.body}</p>
           </div>
         </div>
 

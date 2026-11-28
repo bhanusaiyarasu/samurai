@@ -231,7 +231,7 @@ export default function About() {
           </div>
 
           <div className="about-top-meta">
-            <span className="meta-index">№.26</span>
+            <span className="meta-index">M:24</span>
             <span className="meta-kanji">生きてる</span>
           </div>
         </div>
@@ -248,16 +248,20 @@ export default function About() {
           {/* Left Column: Bio & Philosophy */}
           <div ref={leftColRef} className="about-left-col">
             <p className="about-lead-text">
-              Frontend developer &amp; Creative Engineer. Based in{' '}
-              <span className="about-accent-crimson">india — hyderabad.</span>{' '}
-              Survived years of rigorous engineering, mastered 3+ years of frontend
-              sorcery. Still debugging my life.
+              Frontend developer. Based in{' '}
+              <span className="about-accent-crimson">cairo — egypt.</span>
+              <br />
+              Survived 4 years of school, mastered 3 years
+              <br />
+              of frontend sorcery. Still debugging my life.
             </p>
 
             <p className="about-philosophy-text">
-              I build interfaces the way a sword gets forged — slow, obsessive, a
-              little dramatic. Motion, pixels, and the quiet parts of a product
-              nobody notices when they're done right.
+              I build interfaces the way a sword gets forged — slow,
+              <br />
+              obsessive, a little dramatic. Motion, pixels, and the quiet parts
+              <br />
+              of a product nobody notices when they're done right.
             </p>
           </div>
 
@@ -267,13 +271,13 @@ export default function About() {
               <div className="about-spec-row">
                 <span className="spec-label">LOCATION</span>
                 <span className="spec-value">
-                  HYDERABAD, INDIA <span className="spec-sub-kanji">インド</span>
+                  CAIRO EGYPT <span className="spec-sub-kanji">エジプト</span>
                 </span>
               </div>
 
               <div className="about-spec-row">
                 <span className="spec-label">ROLE</span>
-                <span className="spec-value">CREATIVE FRONTEND ENGINEER</span>
+                <span className="spec-value">FRONTEND ENGINEER</span>
               </div>
 
               <div className="about-spec-row">

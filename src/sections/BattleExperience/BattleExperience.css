@@ -39,26 +39,26 @@
 }
 
 /* --------------------------------------------------------------------------
-   Center Canvas Stage (The Kitsune in the middle)
+   Full Screen Canvas Stage (100% Bleed 1920x1080 Kitsune Video)
    -------------------------------------------------------------------------- */
 .battle-canvas-wrapper {
-  position: relative;
-  width: min(86vw, 1180px);
-  height: min(78vh, 660px);
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 2;
-  /* Radial vignette mask so video edges dissolve seamlessly into dark obsidian */
-  mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, black 60%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 50%, black 60%, transparent 100%);
+  overflow: hidden;
 }
 
 .battle-frame-canvas {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  filter: contrast(1.12) brightness(0.95) drop-shadow(0 0 35px rgba(243, 22, 41, 0.15));
+  display: block;
+  object-fit: cover;
+  filter: contrast(1.08) brightness(0.96);
 }
 
 /* --------------------------------------------------------------------------

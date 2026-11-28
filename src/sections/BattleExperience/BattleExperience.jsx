@@ -5,10 +5,10 @@ import './BattleExperience.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// 240 frames from frame_0001.webp to frame_0240.webp (Extracted from 4K Kitsune Video)
+// 150 frames from frame_0001.webp to frame_0150.webp (Extracted from 4K Kitsune Video at 1080p)
 const START_FRAME = 1;
-const END_FRAME = 240;
-const TOTAL_FRAMES = END_FRAME - START_FRAME + 1; // 240
+const END_FRAME = 150;
+const TOTAL_FRAMES = END_FRAME - START_FRAME + 1; // 150
 
 const getFramePath = (index) => {
   const frameNum = START_FRAME + index;
@@ -137,18 +137,19 @@ export default function BattleExperience() {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
 
-      const imgW = img.naturalWidth || 640;
-      const imgH = img.naturalHeight || 360;
+      const imgW = img.naturalWidth || 1920;
+      const imgH = img.naturalHeight || 1080;
       const imgRatio = imgW / imgH;
       const canvasRatio = w / h;
 
+      // Full bleed 100vw x 100vh COVER math (Zero blank bars or side cutoffs)
       let drawW, drawH;
       if (canvasRatio > imgRatio) {
-        drawH = h;
-        drawW = drawH * imgRatio;
-      } else {
         drawW = w;
-        drawH = drawW / imgRatio;
+        drawH = w / imgRatio;
+      } else {
+        drawH = h;
+        drawW = h * imgRatio;
       }
 
       const drawX = (w - drawW) / 2;

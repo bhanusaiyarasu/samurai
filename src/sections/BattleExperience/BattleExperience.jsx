@@ -21,49 +21,49 @@ const KITSUNE_MOVEMENTS = [
   {
     id: 1,
     layout: 'headline-left', // Left: Stamp & Headline, Right: Body
-    stamp: '創',
-    subtitle: 'SOU · INTENT & STRUCTURE',
-    headline: ['FORGE THE', 'INVISIBLE.'],
+    stamp: '智',
+    subtitle: 'CHI · INTENT & STRUCTURE',
+    headline: ['READ THE', 'UNWRITTEN.'],
     body: [
-      'Design is a promise, code is the delivery.',
-      'I dissect the layout into living motion —',
-      'every subtle stroke, every micro-interaction.',
+      'Intent first, markup second.',
+      'I translate raw vision into living code —',
+      'every pixel intentional, every rhythm unbroken.',
     ],
   },
   {
     id: 2,
     layout: 'headline-left', // Left: Stamp & Headline, Right: Body
-    stamp: '炎',
-    subtitle: 'HOMURA · AUTOMATION & PROOF',
-    headline: ['HUNT IN THE', 'SHADOWS.'],
+    stamp: '霊',
+    subtitle: 'REI · THE PLAYWRIGHT FLAME',
+    headline: ['LIGHT THE', 'CORRIDOR.'],
     body: [
-      'Flaky tests are an illusion.',
-      'I unleash automated suites with Playwright —',
-      'hunting regressions until the edge case breaks.',
+      'Debugging isn’t guessing.',
+      'I walk the DOM with Playwright and TypeScript —',
+      'until every edge case and regression has nowhere left to hide.',
     ],
   },
   {
     id: 3,
     layout: 'headline-right', // Left: Body, Right: Stamp & Headline
-    stamp: '渡',
-    subtitle: 'WATARI · BETWEEN DOMAINS',
-    headline: ['BRIDGE BOTH', 'REALMS.'],
+    stamp: '神',
+    subtitle: 'SHIN · BETWEEN WORLDS',
+    headline: ['CARRY IT', 'ACROSS.'],
     body: [
-      'From Figma tokens to verified pull request.',
-      'Architecting fluid components that scale —',
-      'without ever sacrificing 60fps velocity.',
+      'From Figma specs to verified pull request.',
+      'Founder vision brought to rock-solid production —',
+      'without dropping a single pixel or 60fps frame.',
     ],
   },
   {
     id: 4,
     layout: 'headline-right', // Left: Stack/Body, Right: Stamp & Headline
     stamp: '九',
-    subtitle: 'KYU · UNBROKEN MASTERY',
-    headline: ['NINE WEAPONS,', 'ONE STRIKE.'],
+    subtitle: 'KYU · HARMONIZED ARSENAL',
+    headline: ['NINE TAILS,', 'ONE BLADE.'],
     body: [
-      'React · TypeScript · Playwright · CSS.',
-      'Automation · CI/CD · Architecture · Speed.',
-      'Each weapon sharpened — in battle.',
+      'React · TypeScript · Playwright · CSS Architecture.',
+      'Frontend Sorcery · E2E Automation · DX · Speed.',
+      '2+ years honed in the fire — every discipline earned.',
     ],
   },
 ];
@@ -354,7 +354,7 @@ export default function BattleExperience() {
             </div>
 
             <div className="battle-header-right">
-              <span className="battle-header-num">03</span>
+              <span className="battle-header-num">04</span>
               <span className="battle-header-subtext">HOW I WORK — IN FOUR MOVEMENTS</span>
             </div>
           </div>

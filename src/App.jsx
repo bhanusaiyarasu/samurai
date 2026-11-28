@@ -4,6 +4,7 @@ import Hero from './sections/Hero/Hero';
 import Manifesto from './sections/Manifesto/Manifesto';
 import KatanaExperience from './sections/KatanaExperience/KatanaExperience';
 import About from './sections/About/About';
+import ByTheNumbers from './sections/ByTheNumbers/ByTheNumbers';
 import BattleExperience from './sections/BattleExperience/BattleExperience';
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
         <Manifesto />
         <KatanaExperience />
         <About />
+        <ByTheNumbers />
         <BattleExperience />
       </main>
     </>

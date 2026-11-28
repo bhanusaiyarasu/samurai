@@ -57,7 +57,7 @@ export default function MoonCanvas() {
       }
     });
 
-    // 2. Draw Solar Corona Eclipse Glow (radial, offset towards top-right)
+    // 2. Draw Solar Corona Eclipse Glow (radial, offset towards top-right, crimson red)
     const pulse = Math.sin(frameCount * 0.01) * 0.02 + 0.16;
     const glowGrad = ctx.createRadialGradient(
       cx + moonRadius * 0.15,
@@ -67,9 +67,9 @@ export default function MoonCanvas() {
       cy - moonRadius * 0.3,
       moonRadius * 2.5
     );
-    glowGrad.addColorStop(0, `hsla(18, 100%, 50%, ${pulse * 0.65})`);
-    glowGrad.addColorStop(0.2, `hsla(18, 90%, 45%, ${pulse * 0.4})`);
-    glowGrad.addColorStop(0.5, `hsla(18, 80%, 25%, ${pulse * 0.1})`);
+    glowGrad.addColorStop(0, `hsla(355, 95%, 52%, ${pulse * 0.75})`);
+    glowGrad.addColorStop(0.2, `hsla(355, 90%, 45%, ${pulse * 0.45})`);
+    glowGrad.addColorStop(0.5, `hsla(355, 80%, 25%, ${pulse * 0.15})`);
     glowGrad.addColorStop(1, 'rgba(7, 7, 8, 0)');
 
     ctx.fillStyle = glowGrad;

@@ -1,0 +1,351 @@
+/* ==========================================================================
+   BY THE NUMBERS SECTION — JAPANESE EDITORIAL COUNTER STYLING
+   Scroll-driven Theme Inversion (Dark -> Light -> Dark)
+   ========================================================================== */
+
+:root {
+  --btn-font-num: 'Cormorant Garamond', 'Cinzel', Georgia, serif;
+  --btn-font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --btn-crimson: #d11a2a;
+  --btn-crimson-bright: #ff2038;
+}
+
+.btn-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  background-color: var(--btn-bg, #060607);
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* Pinned Stage Container driven by GSAP timeline */
+.btn-stage {
+  --btn-bg: #060607;
+  --btn-text: #ededed;
+  --btn-sub: #8e8e98;
+  --btn-border: rgba(255, 255, 255, 0.08);
+  --btn-wave-opacity: 0.035;
+  --btn-wave-color: rgba(255, 255, 255, 0.2);
+  --btn-num-stroke: rgba(255, 255, 255, 0.035);
+  --btn-meta-color: rgba(255, 255, 255, 0.4);
+  --btn-circle-border: rgba(243, 22, 41, 0.16);
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 40px 0 60px;
+  overflow: hidden;
+  transition: background-color 0.15s linear, color 0.15s linear;
+}
+
+/* --------------------------------------------------------------------------
+   Header Block — Matching Manifesto & About Unified Layout
+   -------------------------------------------------------------------------- */
+.btn-header-wrapper {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1025px) {
+  .btn-header-wrapper {
+    padding: 0 60px;
+  }
+}
+
+.btn-header-area {
+  position: relative;
+  width: 100%;
+  height: clamp(80px, 12vh, 120px);
+  box-sizing: border-box;
+}
+
+.btn-meta-label {
+  position: absolute;
+  top: 3.5vh;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--btn-font-heading);
+}
+
+.btn-kanji-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--btn-crimson);
+  letter-spacing: 0.1em;
+}
+
+.btn-meta-title {
+  font-size: clamp(0.75rem, 0.85vw, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--btn-meta-color);
+  text-transform: uppercase;
+}
+
+.btn-header-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(280px, 30vw, 450px);
+  height: 100%;
+}
+
+.btn-header-num {
+  position: absolute;
+  top: -8vh;
+  right: 0;
+  font-family: var(--btn-font-num);
+  font-size: clamp(12rem, 18vw, 22rem);
+  font-weight: 300;
+  line-height: 0.7;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--btn-num-stroke);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.btn-header-subtext {
+  position: absolute;
+  top: 7vh;
+  right: 4vw;
+  font-family: var(--btn-font-heading);
+  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--btn-meta-color);
+  text-transform: uppercase;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+/* Horizontal Red Dashed Divider */
+.btn-header-divider {
+  width: 100%;
+  height: 1px;
+  border-bottom: 1.5px dashed var(--btn-circle-border);
+  margin-top: 1vh;
+  margin-bottom: 3vh;
+}
+
+/* Outline Circle under 03 */
+.btn-bg-circle {
+  position: absolute;
+  top: 18vh;
+  right: 14vw;
+  width: clamp(140px, 15vw, 190px);
+  height: clamp(140px, 15vw, 190px);
+  border-radius: 50%;
+  border: 1.5px solid var(--btn-circle-border);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Main Content Area & Seigaiha Waves Pattern
+   -------------------------------------------------------------------------- */
+.btn-content-container {
+  width: 100%;
+  max-width: 1240px;
+  margin: auto auto 20px auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 5;
+}
+
+@media (min-width: 1025px) {
+  .btn-content-container {
+    padding: 0 60px;
+  }
+}
+
+/* Authentic Japanese Seigaiha Waves strip above cards */
+.btn-waves-pattern {
+  width: 100%;
+  height: 48px;
+  margin-bottom: 24px;
+  opacity: var(--btn-wave-opacity);
+  color: var(--btn-wave-color);
+  transition: opacity 0.2s ease, color 0.2s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.btn-waves-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   4 Metrics Grid Layout
+   -------------------------------------------------------------------------- */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  border-right: 1px solid var(--btn-border);
+}
+
+.btn-col {
+  position: relative;
+  padding: clamp(30px, 5vh, 60px) clamp(16px, 2.2vw, 32px);
+  border-left: 1px solid var(--btn-border);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  cursor: default;
+  transition: background-color 0.25s ease;
+}
+
+.btn-col:hover {
+  background-color: rgba(209, 26, 42, 0.02);
+}
+
+/* Number Container */
+.btn-num-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  margin-bottom: clamp(14px, 2.5vh, 26px);
+  min-height: clamp(65px, 10vh, 110px);
+}
+
+/* Giant Number Styling */
+.btn-metric-num {
+  font-family: var(--btn-font-num);
+  font-size: clamp(4.5rem, 7.5vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.88;
+  color: var(--btn-text);
+  letter-spacing: -0.04em;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.15s linear;
+}
+
+/* Crimson Plus (+) Sign */
+.btn-metric-plus {
+  font-family: var(--btn-font-heading);
+  font-size: clamp(2rem, 3.2vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--btn-crimson);
+  margin-left: 4px;
+  user-select: none;
+}
+
+/* Crimson Infinity (∞) Glyph */
+.btn-metric-infinity {
+  font-family: var(--btn-font-num);
+  font-size: clamp(4.2rem, 7vw, 7.8rem);
+  font-weight: 700;
+  line-height: 0.88;
+  color: var(--btn-crimson);
+  user-select: none;
+  display: inline-block;
+  transform-origin: center;
+  filter: drop-shadow(0 0 20px rgba(209, 26, 42, 0.45));
+}
+
+/* Metric Headline */
+.btn-metric-title {
+  font-family: var(--btn-font-heading);
+  font-size: clamp(0.95rem, 1.15vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--btn-text);
+  margin: 0 0 8px 0;
+  letter-spacing: -0.01em;
+  transition: color 0.15s linear;
+}
+
+/* Metric Subtext Description */
+.btn-metric-sub {
+  font-family: var(--btn-font-heading);
+  font-size: clamp(0.75rem, 0.88vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--btn-sub);
+  margin: 0;
+  transition: color 0.15s linear;
+}
+
+/* Active / Hover Red Indicator Bar at bottom of card */
+.btn-active-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: var(--btn-crimson);
+  box-shadow: 0 0 14px rgba(209, 26, 42, 0.7);
+  opacity: 0;
+  transform: scaleX(0.7);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+.btn-col.active .btn-active-bar,
+.btn-col:hover .btn-active-bar {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .btn-grid {
+    grid-template-columns: repeat(2, 1fr);
+    border-bottom: 1px solid var(--btn-border);
+  }
+
+  .btn-col {
+    padding: 30px 20px;
+  }
+
+  .btn-metric-num {
+    font-size: 4.5rem;
+  }
+
+  .btn-section {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .btn-stage {
+    height: auto;
+    min-height: 100vh;
+  }
+}
+
+@media (max-width: 540px) {
+  .btn-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-header-num {
+    font-size: 7rem;
+    top: -4vh;
+  }
+}

@@ -55,123 +55,6 @@
 }
 
 /* --------------------------------------------------------------------------
-   Editorial Left Rail / HUD Sidebar (Awwwards Style)
-   -------------------------------------------------------------------------- */
-.about-left-rail {
-  position: absolute;
-  left: 28px;
-  top: 100px;
-  bottom: 80px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 10;
-  pointer-events: auto;
-}
-
-@media (max-width: 1024px) {
-  .about-left-rail {
-    display: none;
-  }
-}
-
-.about-rail-badge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-}
-
-.badge-letter {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: #ffffff;
-  color: #060607;
-  font-family: var(--about-font-headline);
-  font-weight: 800;
-  font-size: 16px;
-  border-radius: 2px;
-}
-
-.badge-honors {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-family: var(--about-font-meta);
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  color: var(--about-text-secondary);
-  text-transform: uppercase;
-}
-
-.about-rail-chapters {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.rail-ch {
-  font-family: 'Cinzel', serif;
-  font-size: 13px;
-  color: #55555e;
-  cursor: default;
-  transition: color 0.3s ease;
-  user-select: none;
-}
-
-.rail-ch.active {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--about-crimson-bright);
-  font-weight: 600;
-}
-
-.rail-ch.active .active-dash {
-  display: inline-block;
-  width: 10px;
-  height: 1.5px;
-  background-color: var(--about-crimson-bright);
-}
-
-.rail-ch.active .ch-name {
-  font-family: var(--about-font-meta);
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  margin-left: 2px;
-}
-
-.about-rail-audio {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: transparent;
-  color: #888894;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.about-rail-audio:hover {
-  border-color: var(--about-crimson);
-  color: var(--about-crimson-bright);
-  transform: scale(1.08);
-}
-
-.about-rail-audio.playing {
-  border-color: var(--about-crimson-bright);
-  color: var(--about-crimson-bright);
-  box-shadow: 0 0 12px var(--about-crimson-glow);
-}
-
-/* --------------------------------------------------------------------------
    Main Container Layout
    -------------------------------------------------------------------------- */
 .about-container {
@@ -185,8 +68,7 @@
 
 @media (min-width: 1025px) {
   .about-container {
-    padding-left: 100px; /* Room for left HUD */
-    padding-right: 60px;
+    padding: 0 60px;
   }
 }
 
@@ -345,7 +227,7 @@
 
 .about-spec-row {
   display: grid;
-  grid-template-columns: 110px 1fr;
+  grid-template-columns: 120px 1fr;
   align-items: baseline;
   gap: 1.5rem;
   padding-bottom: 1.2rem;

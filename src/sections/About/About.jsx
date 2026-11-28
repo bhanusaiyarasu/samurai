@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './About.css';
@@ -12,8 +12,6 @@ export default function About() {
   const rightColRef = useRef(null);
   const topBarRef = useRef(null);
   const interactiveBgRef = useRef(null);
-
-  const [isMuted, setIsMuted] = useState(true);
 
   // 1. Scroll-driven entrance reveals & smooth mouse spotlight setup
   useEffect(() => {
@@ -179,45 +177,6 @@ export default function About() {
       {/* Background ambient radial glow */}
       <div className="about-bg-radial" />
 
-      {/* Editorial Left Rail / HUD Sidebar (Responsive Awwwards-style) */}
-      <aside className="about-left-rail" aria-label="Editorial sidebar">
-        <div className="about-rail-badge">
-          <span className="badge-letter">W.</span>
-          <span className="badge-honors">HONORS</span>
-        </div>
-
-        <nav className="about-rail-chapters">
-          <span className="rail-ch">零</span>
-          <span className="rail-ch">一</span>
-          <span className="rail-ch">二</span>
-          <span className="rail-ch active">
-            <span className="active-dash" />
-            <span className="ch-kanji">三</span>
-            <span className="ch-name">KITSUNE</span>
-          </span>
-          <span className="rail-ch">四</span>
-          <span className="rail-ch">六</span>
-          <span className="rail-ch">七</span>
-          <span className="rail-ch">八</span>
-        </nav>
-
-        <button
-          type="button"
-          className={`about-rail-audio ${isMuted ? 'muted' : 'playing'}`}
-          onClick={() => setIsMuted((prev) => !prev)}
-          title={isMuted ? 'Enable Sound' : 'Mute Sound'}
-          aria-label="Toggle ambient sound"
-        >
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-            {isMuted ? (
-              <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
-            ) : (
-              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
-            )}
-          </svg>
-        </button>
-      </aside>
-
       {/* Main Container */}
       <div className="about-container">
         {/* Top Header Rail */}
@@ -231,7 +190,7 @@ export default function About() {
           </div>
 
           <div className="about-top-meta">
-            <span className="meta-index">№.26</span>
+            <span className="meta-index">M:24</span>
             <span className="meta-kanji">生きてる</span>
           </div>
         </div>
@@ -248,16 +207,20 @@ export default function About() {
           {/* Left Column: Bio & Philosophy */}
           <div ref={leftColRef} className="about-left-col">
             <p className="about-lead-text">
-              Frontend developer &amp; Creative Engineer. Based in{' '}
-              <span className="about-accent-crimson">india — hyderabad.</span>{' '}
-              Survived years of rigorous engineering, mastered 3+ years of frontend
-              sorcery. Still debugging my life.
+              Frontend developer &amp; QA engineer. Based in{' '}
+              <span className="about-accent-crimson">hyderabad — india.</span>
+              <br />
+              Spent 2+ years mastering frontend sorcery and
+              <br />
+              modern test automation. Still debugging my life.
             </p>
 
             <p className="about-philosophy-text">
-              I build interfaces the way a sword gets forged — slow, obsessive, a
-              little dramatic. Motion, pixels, and the quiet parts of a product
-              nobody notices when they're done right.
+              I build interfaces the way a sword gets forged — slow,
+              <br />
+              obsessive, a little dramatic. Motion, pixels, and bulletproof
+              <br />
+              automated tests nobody notices when they're done right.
             </p>
           </div>
 
@@ -267,18 +230,23 @@ export default function About() {
               <div className="about-spec-row">
                 <span className="spec-label">LOCATION</span>
                 <span className="spec-value">
-                  HYDERABAD, INDIA <span className="spec-sub-kanji">インド</span>
+                  HYDERABAD, AP — INDIA
                 </span>
               </div>
 
               <div className="about-spec-row">
                 <span className="spec-label">ROLE</span>
-                <span className="spec-value">CREATIVE FRONTEND ENGINEER</span>
+                <span className="spec-value">FRONTEND &amp; TEST AUTOMATION</span>
+              </div>
+
+              <div className="about-spec-row">
+                <span className="spec-label">TOOLING</span>
+                <span className="spec-value">PLAYWRIGHT • TYPESCRIPT • REACT</span>
               </div>
 
               <div className="about-spec-row">
                 <span className="spec-label">YEARS</span>
-                <span className="spec-value">3+ IN THE CRAFT</span>
+                <span className="spec-value">2+ IN THE CRAFT</span>
               </div>
 
               <div className="about-spec-row">

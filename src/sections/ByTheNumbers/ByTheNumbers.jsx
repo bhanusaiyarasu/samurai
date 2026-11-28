@@ -58,8 +58,8 @@ export default function ByTheNumbers() {
         countObj,
         {
           n1: 2,
-          n2: 36,
-          n3: 50,
+          n2: 100,
+          n3: 10,
           duration: 0.48,
           ease: 'power1.out',
           onUpdate: () => {
@@ -169,9 +169,10 @@ export default function ByTheNumbers() {
               <span ref={num1Ref} className="btn-metric-num">
                 0
               </span>
+              <span className="btn-metric-plus">+</span>
             </div>
-            <h4 className="btn-metric-title">International Awards</h4>
-            <p className="btn-metric-sub">Still waiting for my Oscar.</p>
+            <h4 className="btn-metric-title">Years of Frontend Sorcery</h4>
+            <p className="btn-metric-sub">Transforming pixels into living motion.</p>
             <div className="btn-active-bar" />
           </div>
 
@@ -186,8 +187,8 @@ export default function ByTheNumbers() {
               </span>
               <span className="btn-metric-plus">+</span>
             </div>
-            <h4 className="btn-metric-title">Open-Source Contributions</h4>
-            <p className="btn-metric-sub">Giving back to the community.</p>
+            <h4 className="btn-metric-title">Automated Playwright Tests</h4>
+            <p className="btn-metric-sub">Hunting regressions with TypeScript rigor.</p>
             <div className="btn-active-bar" />
           </div>
 
@@ -202,8 +203,8 @@ export default function ByTheNumbers() {
               </span>
               <span className="btn-metric-plus">+</span>
             </div>
-            <h4 className="btn-metric-title">Projects Completed</h4>
-            <p className="btn-metric-sub">Turning ideas into reality.</p>
+            <h4 className="btn-metric-title">Production Projects Built</h4>
+            <p className="btn-metric-sub">Turning ideas into rock-solid reality.</p>
             <div className="btn-active-bar" />
           </div>
 

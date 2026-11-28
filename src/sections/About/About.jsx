@@ -166,14 +166,14 @@ export default function About() {
         {/* Layer 1: High-contrast Black & White Base (Always visible) */}
         <div className="about-bg-layer about-bg-base" />
 
-        {/* Layer 2: Vivid Full-Color Image with mouse-following radial mask */}
+        {/* Layer 2: Deep atmospheric scrim for the B&W base */}
+        <div className="about-bg-scrim" />
+
+        {/* Layer 3: Vivid Full-Color Image with mouse-following radial spotlight (Above scrim, 100% unmasked actual bright image) */}
         <div className="about-bg-layer about-bg-reveal" />
 
-        {/* Layer 3: Soft crimson spotlight aura around cursor */}
+        {/* Layer 4: Clean subtle boundary rim around cursor spotlight */}
         <div className="about-spotlight-lens" />
-
-        {/* Layer 4: Deep obsidian atmospheric scrim to ensure text legibility */}
-        <div className="about-bg-scrim" />
       </div>
 
       {/* Background ambient radial glow */}

@@ -62,13 +62,104 @@
 }
 
 /* --------------------------------------------------------------------------
-   Dual Text Columns (Left & Right with clear middle gap)
+   Consistent Header System (Matching Manifesto & About)
+   -------------------------------------------------------------------------- */
+.battle-header-wrapper {
+  position: absolute;
+  top: 3.5vh;
+  left: 0;
+  width: 100%;
+  padding: 0 5vw;
+  box-sizing: border-box;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.battle-header-area {
+  position: relative;
+  width: 100%;
+  height: clamp(60px, 9vh, 90px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.battle-meta-label .meta-title {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.75rem, 0.9vw, 0.85rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.battle-header-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(280px, 30vw, 450px);
+  height: 100%;
+}
+
+.battle-header-num {
+  position: absolute;
+  top: -8vh;
+  right: 0;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(12rem, 18vw, 22rem);
+  font-weight: 300;
+  line-height: 0.7;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.035);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.battle-header-subtext {
+  position: absolute;
+  top: 7vh;
+  right: 4vw;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.battle-header-divider {
+  width: 100%;
+  height: 1px;
+  border-bottom: 1.5px dashed rgba(243, 22, 41, 0.28);
+  margin-top: 1vh;
+}
+
+.battle-bg-circle {
+  position: absolute;
+  top: 18vh;
+  right: 14vw;
+  width: clamp(140px, 15vw, 190px);
+  height: clamp(140px, 15vw, 190px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 22, 41, 0.12);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Dual Text Columns (Left & Right with clear middle gap for Kitsune)
    -------------------------------------------------------------------------- */
 .battle-text-column {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(280px, 24vw, 380px);
+  width: clamp(300px, 28vw, 440px);
   z-index: 6;
   pointer-events: none;
   display: flex;
@@ -76,18 +167,18 @@
 }
 
 .battle-text-left {
-  left: clamp(2rem, 5vw, 6.5rem);
+  left: clamp(2rem, 5vw, 7rem);
   text-align: left;
   align-items: flex-start;
 }
 
 .battle-text-right {
-  right: clamp(2rem, 5vw, 6.5rem);
+  right: clamp(2rem, 5vw, 7rem);
   text-align: right;
   align-items: flex-end;
 }
 
-/* Individual text cards (Stacked in absolute layout so only active act displays) */
+/* Movement Cards (Stacked absolute so only active movement renders) */
 .battle-card {
   position: absolute;
   top: 50%;
@@ -96,75 +187,92 @@
   display: flex;
   flex-direction: column;
   padding: 24px 28px;
-  background: rgba(12, 12, 15, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(10, 10, 14, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 4px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(243, 22, 41, 0.04);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(243, 22, 41, 0.03);
   will-change: transform, opacity, filter;
 }
 
 .battle-card-left {
-  border-left: 2px solid var(--color-accent-primary, #f31629);
+  border-left: 2.5px solid var(--color-accent-primary, #f31629);
 }
 
 .battle-card-right {
-  border-right: 2px solid var(--color-accent-primary, #f31629);
+  border-right: 2.5px solid var(--color-accent-primary, #f31629);
 }
 
-/* Badge & Kanji header */
-.battle-card-kanji-wrap {
+/* Stamp & Kanji header badge */
+.battle-stamp-wrap {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
-.battle-text-right .battle-card-kanji-wrap {
-  justify-content: flex-end;
+.battle-stamp-right {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
 }
 
-.battle-kanji {
+.battle-stamp-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(243, 22, 41, 0.16);
+  border: 1.5px solid var(--color-accent-primary, #f31629);
+  border-radius: 2px;
+  color: #ff334b;
   font-family: 'Cinzel', serif;
-  font-size: 13px;
-  color: var(--color-accent-primary, #f31629);
-  letter-spacing: 0.12em;
+  font-size: 18px;
   font-weight: 700;
-  text-shadow: 0 0 12px rgba(243, 22, 41, 0.4);
+  box-shadow: 0 0 16px rgba(243, 22, 41, 0.25);
 }
 
-.battle-badge {
-  font-family: 'Inter', monospace;
-  font-size: 10px;
+.battle-stamp-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
   letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.55);
   text-transform: uppercase;
   font-weight: 600;
 }
 
-/* Card Title */
-.battle-card-title {
+/* Movement Headline */
+.battle-movement-headline {
   font-family: 'Cinzel', serif;
-  font-size: clamp(1.2rem, 1.8vw, 1.7rem);
-  font-weight: 700;
-  line-height: 1.18;
+  font-size: clamp(1.8rem, 2.8vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
   color: #ffffff;
-  letter-spacing: 0.04em;
   text-transform: uppercase;
-  margin: 0 0 12px 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  margin: 0;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.95), 0 0 35px rgba(243, 22, 41, 0.14);
 }
 
-/* Card Body */
-.battle-card-body {
+.battle-headline-right {
+  text-align: right;
+}
+
+/* Movement Body Prose */
+.battle-movement-body {
   font-family: 'Ranade', sans-serif;
-  font-size: clamp(0.85rem, 1.05vw, 0.98rem);
+  font-size: clamp(0.95rem, 1.2vw, 1.22rem);
   font-weight: 300;
-  line-height: 1.6;
-  color: #a2a2ad;
+  line-height: 1.68;
+  color: #dedee8;
   margin: 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95);
+}
+
+.battle-movement-body .body-line {
+  display: inline;
 }
 
 /* --------------------------------------------------------------------------

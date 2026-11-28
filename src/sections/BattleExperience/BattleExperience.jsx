@@ -16,52 +16,55 @@ const getFramePath = (index) => {
   return `/kitsune_frames/frame_${pad}.webp`;
 };
 
-// 3 Narrative Acts split into Left and Right columns celebrating the Kitsune Theme
-const KITSUNE_ACTS = [
+// 4 Movements structured around the user's Frontend & Automation mastery
+const KITSUNE_MOVEMENTS = [
   {
     id: 1,
-    left: {
-      kanji: '壱・目覚め',
-      subtitle: 'CHAPTER III / KITSUNE',
-      title: 'BEHIND THE PORCELAIN MASK',
-      body: 'In the silence before the spark, ancient fire stirs. The mask does not conceal power — it seals it until the exact moment demands release.',
-    },
-    right: {
-      kanji: '狐火・KITSUNEBI',
-      subtitle: 'BURNING EYES',
-      title: 'GOLDEN EMBERS IGNITE',
-      body: 'Cracked porcelain gives way to molten light. A creator’s focus: unwavering, hypnotic, and piercing through every layer of the digital canvas.',
-    },
+    layout: 'headline-left', // Left: Stamp & Headline, Right: Body
+    stamp: '創',
+    subtitle: 'SOU · INTENT & STRUCTURE',
+    headline: ['FORGE THE', 'INVISIBLE.'],
+    body: [
+      'Design is a promise, code is the delivery.',
+      'I dissect the layout into living motion —',
+      'every subtle stroke, every micro-interaction.',
+    ],
   },
   {
     id: 2,
-    left: {
-      kanji: '弐・九尾',
-      subtitle: 'MYTHIC UNFOLDING',
-      title: 'THE NINE TAILS UNLEASHED',
-      body: 'From a singular spark emerge nine paths of mastery. Architecture, cinematic motion, relentless performance — blazing in absolute synchronization.',
-    },
-    right: {
-      kanji: '鳥居・SANCTUARY',
-      subtitle: 'SACRED PRECISION',
-      title: 'GUARDIAN OF THE CRAFT',
-      body: 'Standing sentinel before the torii gate. We do not build fragile prototypes; we forge digital shrines engineered to outlive the storm.',
-    },
+    layout: 'headline-left', // Left: Stamp & Headline, Right: Body
+    stamp: '炎',
+    subtitle: 'HOMURA · AUTOMATION & PROOF',
+    headline: ['HUNT IN THE', 'SHADOWS.'],
+    body: [
+      'Flaky tests are an illusion.',
+      'I unleash automated suites with Playwright —',
+      'hunting regressions until the edge case breaks.',
+    ],
   },
   {
     id: 3,
-    left: {
-      kanji: '参・不滅',
-      subtitle: 'ETERNAL STANDARD',
-      title: 'FIRE THROUGH BAMBOO',
-      body: 'Smoke clears across the sacred grove. Autumn leaves descend, but the flame endures. True artistry remains permanently etched in memory.',
-    },
-    right: {
-      kanji: '残心・ZANSHIN',
-      subtitle: 'THE UNBROKEN SPIRIT',
-      title: 'BEYOND MORTAL LIMITS',
-      body: 'The spirit of the Kitsune breathes life into every interface. Boundless creative instinct guided by unyielding technical discipline.',
-    },
+    layout: 'headline-right', // Left: Body, Right: Stamp & Headline
+    stamp: '渡',
+    subtitle: 'WATARI · BETWEEN DOMAINS',
+    headline: ['BRIDGE BOTH', 'REALMS.'],
+    body: [
+      'From Figma tokens to verified pull request.',
+      'Architecting fluid components that scale —',
+      'without ever sacrificing 60fps velocity.',
+    ],
+  },
+  {
+    id: 4,
+    layout: 'headline-right', // Left: Stack/Body, Right: Stamp & Headline
+    stamp: '九',
+    subtitle: 'KYU · UNBROKEN MASTERY',
+    headline: ['NINE WEAPONS,', 'ONE STRIKE.'],
+    body: [
+      'React · TypeScript · Playwright · CSS.',
+      'Automation · CI/CD · Architecture · Speed.',
+      'Each weapon sharpened — in battle.',
+    ],
   },
 ];
 
@@ -76,13 +79,15 @@ export default function BattleExperience() {
   const currentFrameRef = useRef(0);
   const rafIdRef = useRef(null);
 
-  // Cards refs for scroll scrub animation
-  const act1LeftRef = useRef(null);
-  const act1RightRef = useRef(null);
-  const act2LeftRef = useRef(null);
-  const act2RightRef = useRef(null);
-  const act3LeftRef = useRef(null);
-  const act3RightRef = useRef(null);
+  // Cards refs for 4 movements scroll scrub animation
+  const m1LeftRef = useRef(null);
+  const m1RightRef = useRef(null);
+  const m2LeftRef = useRef(null);
+  const m2RightRef = useRef(null);
+  const m3LeftRef = useRef(null);
+  const m3RightRef = useRef(null);
+  const m4LeftRef = useRef(null);
+  const m4RightRef = useRef(null);
 
   // 1. High-Performance Frame Preloading into Memory
   useEffect(() => {
@@ -189,14 +194,14 @@ export default function BattleExperience() {
     };
   }, []);
 
-  // 4. GSAP Timeline: Pinning + Frame Scrubbing + Dual Left/Right Disappearing Animations
+  // 4. GSAP Timeline: Pinning + Frame Scrubbing + 4 Alternating Movements
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: pinTargetRef.current,
           start: 'top top',
-          end: '+=260%', // Generous distance for all 3 Kitsune acts
+          end: '+=340%', // Ample distance for all 4 movements
           pin: true,
           scrub: 0.35,
           anticipatePin: 1,
@@ -207,104 +212,127 @@ export default function BattleExperience() {
         },
       });
 
-      // Initially hide all cards
-      gsap.set([act1LeftRef.current, act2LeftRef.current, act3LeftRef.current], {
-        opacity: 0,
-        x: -40,
-        y: 40,
-      });
-      gsap.set([act1RightRef.current, act2RightRef.current, act3RightRef.current], {
-        opacity: 0,
-        x: 40,
-        y: 40,
-      });
+      // Initially hide all 4 movement cards
+      gsap.set(
+        [
+          m1LeftRef.current,
+          m1RightRef.current,
+          m2LeftRef.current,
+          m2RightRef.current,
+          m3LeftRef.current,
+          m3RightRef.current,
+          m4LeftRef.current,
+          m4RightRef.current,
+        ],
+        {
+          opacity: 0,
+          y: 40,
+        }
+      );
 
-      // --- ACT 1 (0.04 to 0.32: The Mask & Blazing Eyes) ---
-      // Enter from bottom-left / bottom-right
-      tl.to([act1LeftRef.current, act1RightRef.current], {
+      // --- MOVEMENT 1 (0.02 - 0.22: SOU / FORGE THE INVISIBLE) ---
+      tl.to([m1LeftRef.current, m1RightRef.current], {
         opacity: 1,
         x: 0,
         y: 0,
-        duration: 0.08,
+        duration: 0.06,
         ease: 'power2.out',
-      }, 0.04);
+      }, 0.02);
 
-      // Hold, then disappear to UP-LEFT and UP-RIGHT!
-      tl.to(act1LeftRef.current, {
+      tl.to(m1LeftRef.current, {
         opacity: 0,
         x: -90,
-        y: -80,
-        filter: 'blur(10px)',
-        duration: 0.08,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
         ease: 'power3.in',
+      }, 0.18);
+      tl.to(m1RightRef.current, {
+        opacity: 0,
+        x: 90,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
+        ease: 'power3.in',
+      }, 0.18);
+
+      // --- MOVEMENT 2 (0.26 - 0.46: HOMURA / HUNT IN THE SHADOWS) ---
+      tl.to([m2LeftRef.current, m2RightRef.current], {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        duration: 0.06,
+        ease: 'power2.out',
       }, 0.26);
 
-      tl.to(act1RightRef.current, {
+      tl.to(m2LeftRef.current, {
+        opacity: 0,
+        x: -90,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
+        ease: 'power3.in',
+      }, 0.42);
+      tl.to(m2RightRef.current, {
         opacity: 0,
         x: 90,
-        y: -80,
-        filter: 'blur(10px)',
-        duration: 0.08,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
         ease: 'power3.in',
-      }, 0.26);
+      }, 0.42);
 
-      // --- ACT 2 (0.36 to 0.64: The Nine Tails Erupt) ---
-      // Enter from bottom-left / bottom-right
-      tl.to([act2LeftRef.current, act2RightRef.current], {
+      // --- MOVEMENT 3 (0.50 - 0.70: WATARI / BRIDGE BOTH REALMS) ---
+      tl.to([m3LeftRef.current, m3RightRef.current], {
         opacity: 1,
         x: 0,
         y: 0,
-        duration: 0.08,
+        duration: 0.06,
         ease: 'power2.out',
-      }, 0.38);
+      }, 0.50);
 
-      // Hold, then disappear to UP-LEFT and UP-RIGHT!
-      tl.to(act2LeftRef.current, {
+      tl.to(m3LeftRef.current, {
         opacity: 0,
         x: -90,
-        y: -80,
-        filter: 'blur(10px)',
-        duration: 0.08,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
         ease: 'power3.in',
-      }, 0.58);
-
-      tl.to(act2RightRef.current, {
+      }, 0.66);
+      tl.to(m3RightRef.current, {
         opacity: 0,
         x: 90,
-        y: -80,
-        filter: 'blur(10px)',
-        duration: 0.08,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
         ease: 'power3.in',
-      }, 0.58);
+      }, 0.66);
 
-      // --- ACT 3 (0.68 to 0.96: Sacred Sanctuary Finale) ---
-      // Enter from bottom-left / bottom-right
-      tl.to([act3LeftRef.current, act3RightRef.current], {
+      // --- MOVEMENT 4 (0.74 - 0.96: KYU / NINE WEAPONS, ONE STRIKE) ---
+      tl.to([m4LeftRef.current, m4RightRef.current], {
         opacity: 1,
         x: 0,
         y: 0,
-        duration: 0.08,
+        duration: 0.06,
         ease: 'power2.out',
-      }, 0.70);
+      }, 0.74);
 
-      // Hold, then disappear to UP-LEFT and UP-RIGHT into the finale!
-      tl.to(act3LeftRef.current, {
+      tl.to(m4LeftRef.current, {
         opacity: 0,
         x: -90,
-        y: -80,
-        filter: 'blur(10px)',
-        duration: 0.08,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
         ease: 'power3.in',
-      }, 0.90);
-
-      tl.to(act3RightRef.current, {
+      }, 0.92);
+      tl.to(m4RightRef.current, {
         opacity: 0,
         x: 90,
-        y: -80,
-        filter: 'blur(10px)',
-        duration: 0.08,
+        y: -70,
+        filter: 'blur(8px)',
+        duration: 0.06,
         ease: 'power3.in',
-      }, 0.90);
+      }, 0.92);
 
     }, containerRef);
 
@@ -318,6 +346,26 @@ export default function BattleExperience() {
         {/* Background Atmospheric Red Glow */}
         <div className="battle-ambient-glow" />
 
+        {/* Consistent Section Header (Matching Manifesto & About standard) */}
+        <div className="battle-header-wrapper">
+          <div className="battle-header-area">
+            <div className="battle-meta-label">
+              <span className="meta-title">— KITSUNE</span>
+            </div>
+
+            <div className="battle-header-right">
+              <span className="battle-header-num">03</span>
+              <span className="battle-header-subtext">HOW I WORK — IN FOUR MOVEMENTS</span>
+            </div>
+          </div>
+
+          {/* Dotted header divider */}
+          <div className="battle-header-divider" />
+        </div>
+
+        {/* Outline circle under 03 */}
+        <div className="battle-bg-circle" />
+
         {/* Center Canvas Stage (The Kitsune video in the middle) */}
         <div className="battle-canvas-wrapper">
           <canvas ref={canvasRef} className="battle-frame-canvas" />
@@ -325,67 +373,95 @@ export default function BattleExperience() {
 
         {/* Left Side Text Cards (Disappearing Up-Left) */}
         <div className="battle-text-column battle-text-left">
-          {/* Act 1 Left */}
-          <div ref={act1LeftRef} className="battle-card battle-card-left">
-            <div className="battle-card-kanji-wrap">
-              <span className="battle-kanji">{KITSUNE_ACTS[0].left.kanji}</span>
-              <span className="battle-badge">{KITSUNE_ACTS[0].left.subtitle}</span>
+          {/* Movement 1 Left (Stamp & Headline) */}
+          <div ref={m1LeftRef} className="battle-card battle-card-left">
+            <div className="battle-stamp-wrap">
+              <span className="battle-stamp-box">{KITSUNE_MOVEMENTS[0].stamp}</span>
+              <span className="battle-stamp-sub">{KITSUNE_MOVEMENTS[0].subtitle}</span>
             </div>
-            <h3 className="battle-card-title">{KITSUNE_ACTS[0].left.title}</h3>
-            <p className="battle-card-body">{KITSUNE_ACTS[0].left.body}</p>
+            <h3 className="battle-movement-headline">
+              {KITSUNE_MOVEMENTS[0].headline.map((line, i) => (
+                <span key={i} className="headline-line">{line}<br /></span>
+              ))}
+            </h3>
           </div>
 
-          {/* Act 2 Left */}
-          <div ref={act2LeftRef} className="battle-card battle-card-left">
-            <div className="battle-card-kanji-wrap">
-              <span className="battle-kanji">{KITSUNE_ACTS[1].left.kanji}</span>
-              <span className="battle-badge">{KITSUNE_ACTS[1].left.subtitle}</span>
+          {/* Movement 2 Left (Stamp & Headline) */}
+          <div ref={m2LeftRef} className="battle-card battle-card-left">
+            <div className="battle-stamp-wrap">
+              <span className="battle-stamp-box">{KITSUNE_MOVEMENTS[1].stamp}</span>
+              <span className="battle-stamp-sub">{KITSUNE_MOVEMENTS[1].subtitle}</span>
             </div>
-            <h3 className="battle-card-title">{KITSUNE_ACTS[1].left.title}</h3>
-            <p className="battle-card-body">{KITSUNE_ACTS[1].left.body}</p>
+            <h3 className="battle-movement-headline">
+              {KITSUNE_MOVEMENTS[1].headline.map((line, i) => (
+                <span key={i} className="headline-line">{line}<br /></span>
+              ))}
+            </h3>
           </div>
 
-          {/* Act 3 Left */}
-          <div ref={act3LeftRef} className="battle-card battle-card-left">
-            <div className="battle-card-kanji-wrap">
-              <span className="battle-kanji">{KITSUNE_ACTS[2].left.kanji}</span>
-              <span className="battle-badge">{KITSUNE_ACTS[2].left.subtitle}</span>
-            </div>
-            <h3 className="battle-card-title">{KITSUNE_ACTS[2].left.title}</h3>
-            <p className="battle-card-body">{KITSUNE_ACTS[2].left.body}</p>
+          {/* Movement 3 Left (Body Prose) */}
+          <div ref={m3LeftRef} className="battle-card battle-card-left">
+            <p className="battle-movement-body">
+              {KITSUNE_MOVEMENTS[2].body.map((line, i) => (
+                <span key={i} className="body-line">{line}<br /></span>
+              ))}
+            </p>
+          </div>
+
+          {/* Movement 4 Left (Arsenal Stack Prose) */}
+          <div ref={m4LeftRef} className="battle-card battle-card-left">
+            <p className="battle-movement-body">
+              {KITSUNE_MOVEMENTS[3].body.map((line, i) => (
+                <span key={i} className="body-line">{line}<br /></span>
+              ))}
+            </p>
           </div>
         </div>
 
         {/* Right Side Text Cards (Disappearing Up-Right) */}
         <div className="battle-text-column battle-text-right">
-          {/* Act 1 Right */}
-          <div ref={act1RightRef} className="battle-card battle-card-right">
-            <div className="battle-card-kanji-wrap">
-              <span className="battle-badge">{KITSUNE_ACTS[0].right.subtitle}</span>
-              <span className="battle-kanji">{KITSUNE_ACTS[0].right.kanji}</span>
-            </div>
-            <h3 className="battle-card-title">{KITSUNE_ACTS[0].right.title}</h3>
-            <p className="battle-card-body">{KITSUNE_ACTS[0].right.body}</p>
+          {/* Movement 1 Right (Body Prose) */}
+          <div ref={m1RightRef} className="battle-card battle-card-right">
+            <p className="battle-movement-body">
+              {KITSUNE_MOVEMENTS[0].body.map((line, i) => (
+                <span key={i} className="body-line">{line}<br /></span>
+              ))}
+            </p>
           </div>
 
-          {/* Act 2 Right */}
-          <div ref={act2RightRef} className="battle-card battle-card-right">
-            <div className="battle-card-kanji-wrap">
-              <span className="battle-badge">{KITSUNE_ACTS[1].right.subtitle}</span>
-              <span className="battle-kanji">{KITSUNE_ACTS[1].right.kanji}</span>
-            </div>
-            <h3 className="battle-card-title">{KITSUNE_ACTS[1].right.title}</h3>
-            <p className="battle-card-body">{KITSUNE_ACTS[1].right.body}</p>
+          {/* Movement 2 Right (Body Prose) */}
+          <div ref={m2RightRef} className="battle-card battle-card-right">
+            <p className="battle-movement-body">
+              {KITSUNE_MOVEMENTS[1].body.map((line, i) => (
+                <span key={i} className="body-line">{line}<br /></span>
+              ))}
+            </p>
           </div>
 
-          {/* Act 3 Right */}
-          <div ref={act3RightRef} className="battle-card battle-card-right">
-            <div className="battle-card-kanji-wrap">
-              <span className="battle-badge">{KITSUNE_ACTS[2].right.subtitle}</span>
-              <span className="battle-kanji">{KITSUNE_ACTS[2].right.kanji}</span>
+          {/* Movement 3 Right (Stamp & Headline) */}
+          <div ref={m3RightRef} className="battle-card battle-card-right">
+            <div className="battle-stamp-wrap battle-stamp-right">
+              <span className="battle-stamp-box">{KITSUNE_MOVEMENTS[2].stamp}</span>
+              <span className="battle-stamp-sub">{KITSUNE_MOVEMENTS[2].subtitle}</span>
             </div>
-            <h3 className="battle-card-title">{KITSUNE_ACTS[2].right.title}</h3>
-            <p className="battle-card-body">{KITSUNE_ACTS[2].right.body}</p>
+            <h3 className="battle-movement-headline battle-headline-right">
+              {KITSUNE_MOVEMENTS[2].headline.map((line, i) => (
+                <span key={i} className="headline-line">{line}<br /></span>
+              ))}
+            </h3>
+          </div>
+
+          {/* Movement 4 Right (Stamp & Headline) */}
+          <div ref={m4RightRef} className="battle-card battle-card-right">
+            <div className="battle-stamp-wrap battle-stamp-right">
+              <span className="battle-stamp-box">{KITSUNE_MOVEMENTS[3].stamp}</span>
+              <span className="battle-stamp-sub">{KITSUNE_MOVEMENTS[3].subtitle}</span>
+            </div>
+            <h3 className="battle-movement-headline battle-headline-right">
+              {KITSUNE_MOVEMENTS[3].headline.map((line, i) => (
+                <span key={i} className="headline-line">{line}<br /></span>
+              ))}
+            </h3>
           </div>
         </div>
 

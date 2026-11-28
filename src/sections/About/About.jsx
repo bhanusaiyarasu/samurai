@@ -59,7 +59,7 @@ export default function About() {
     section.addEventListener('pointerleave', handlePointerLeave);
 
     const ctx = gsap.context(() => {
-      // 1. Top bar reveal
+      // 1. Top bar & Header elements reveal
       gsap.fromTo(
         topBarRef.current,
         { opacity: 0, y: -20 },
@@ -67,6 +67,38 @@ export default function About() {
           opacity: 1,
           y: 0,
           duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '.about-header-divider',
+        { scaleX: 0, transformOrigin: 'left center', opacity: 0 },
+        {
+          scaleX: 1,
+          opacity: 1,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+
+      gsap.fromTo(
+        '.about-bg-circle',
+        { opacity: 0, scale: 0.8 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 1.2,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: section,
@@ -177,23 +209,25 @@ export default function About() {
       {/* Background ambient radial glow */}
       <div className="about-bg-radial" />
 
+      {/* Background outline circle under 02 */}
+      <div className="about-bg-circle" />
+
       {/* Main Container */}
       <div className="about-container">
-        {/* Top Header Rail */}
-        <div ref={topBarRef} className="about-top-bar">
-          <div className="about-label-badge">
-            <span className="equal-bars">
-              <span className="bar" />
-              <span className="bar" />
-            </span>
-            <span className="label-text">ABOUT</span>
+        {/* Header Block matching Manifesto editorial standard */}
+        <div ref={topBarRef} className="about-header-area">
+          <div className="about-meta-label">
+            <span className="meta-title">— ABOUT</span>
           </div>
 
-          <div className="about-top-meta">
-            <span className="meta-index">M:24</span>
-            <span className="meta-kanji">生きてる</span>
+          <div className="about-header-right">
+            <span className="about-header-num">02</span>
+            <span className="about-header-subtext">SO_ WHO STANDS BEFORE YOU?</span>
           </div>
         </div>
+
+        {/* Dotted/Dashed red divider line */}
+        <div className="about-header-divider" />
 
         {/* Hero Outline Headline */}
         <div className="about-headline-wrap">
@@ -208,11 +242,9 @@ export default function About() {
           <div ref={leftColRef} className="about-left-col">
             <p className="about-lead-text">
               Frontend developer &amp; QA engineer. Based in{' '}
-              <span className="about-accent-crimson">hyderabad — india.</span>
+              <span className="about-accent-crimson">andhra pradesh — india.</span>
               <br />
-              Spent 2+ years mastering frontend sorcery and
-              <br />
-              modern test automation. Still debugging my life.
+              Spent 2+ years mastering frontend sorcery and modern test automation. Still debugging my life.
             </p>
 
             <p className="about-philosophy-text">
@@ -230,7 +262,7 @@ export default function About() {
               <div className="about-spec-row">
                 <span className="spec-label">LOCATION</span>
                 <span className="spec-value">
-                  HYDERABAD, AP — INDIA
+                  ANDHRA PRADESH — INDIA
                 </span>
               </div>
 
@@ -259,11 +291,6 @@ export default function About() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Subtle Hollow Numeral Watermark in Bottom-Right */}
-      <div className="about-corner-numeral" aria-hidden="true">
-        03
       </div>
     </section>
   );

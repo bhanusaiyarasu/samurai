@@ -1,6 +1,6 @@
 /* ==========================================================================
    BY THE NUMBERS SECTION — JAPANESE EDITORIAL COUNTER STYLING
-   Scroll-driven Theme Inversion (Dark -> Light -> Dark)
+   Scroll-driven Natural Flow (Unpinned: Dark -> Light -> Dark)
    ========================================================================== */
 
 :root {
@@ -10,18 +10,10 @@
   --btn-crimson-bright: #ff2038;
 }
 
+/* --------------------------------------------------------------------------
+   Natural Document Flow Section (Continuous Scroll, Never Pinned)
+   -------------------------------------------------------------------------- */
 .btn-section {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  min-height: 700px;
-  background-color: var(--btn-bg, #060607);
-  overflow: hidden;
-  z-index: 10;
-}
-
-/* Pinned Stage Container driven by GSAP timeline */
-.btn-stage {
   --btn-bg: #060607;
   --btn-text: #ededed;
   --btn-sub: #8e8e98;
@@ -34,15 +26,16 @@
 
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  padding: clamp(80px, 10vh, 120px) 0 clamp(90px, 12vh, 140px);
   background-color: var(--btn-bg);
   color: var(--btn-text);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
   box-sizing: border-box;
-  padding: 40px 0 60px;
   overflow: hidden;
+  z-index: 10;
   transition: background-color 0.15s linear, color 0.15s linear;
 }
 
@@ -164,7 +157,7 @@
 .btn-content-container {
   width: 100%;
   max-width: 1240px;
-  margin: auto auto 20px auto;
+  margin: 0 auto;
   padding: 0 40px;
   box-sizing: border-box;
   position: relative;
@@ -326,16 +319,6 @@
 
   .btn-metric-num {
     font-size: 4.5rem;
-  }
-
-  .btn-section {
-    height: auto;
-    min-height: 100vh;
-  }
-
-  .btn-stage {
-    height: auto;
-    min-height: 100vh;
   }
 }
 

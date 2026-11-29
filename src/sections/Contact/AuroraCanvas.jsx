@@ -1,0 +1,105 @@
+import React, { useEffect, useRef } from 'react';
+
+export default function AuroraCanvas() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let animId;
+    let time = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    // 4 undulating aurora wave curtains
+    const waves = [
+      { speed: 0.008, freq: 0.002, amp: 140, hue: 354, sat: 92, light: 42, alpha: 0.32, yOffset: 0.65 },
+      { speed: 0.012, freq: 0.003, amp: 110, hue: 350, sat: 96, light: 36, alpha: 0.28, yOffset: 0.58 },
+      { speed: 0.006, freq: 0.0018, amp: 160, hue: 358, sat: 90, light: 48, alpha: 0.24, yOffset: 0.72 },
+      { speed: 0.015, freq: 0.0025, amp: 90, hue: 345, sat: 85, light: 30, alpha: 0.20, yOffset: 0.52 },
+    ];
+
+    const render = () => {
+      time += 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      // Deep dark obsidian background base
+      ctx.fillStyle = '#060607';
+      ctx.fillRect(0, 0, w, h);
+
+      // Atmospheric radial glow centered behind calendar
+      const centerGlow = ctx.createRadialGradient(w * 0.5, h * 0.45, w * 0.05, w * 0.5, h * 0.45, w * 0.6);
+      centerGlow.addColorStop(0, 'rgba(209, 26, 42, 0.18)');
+      centerGlow.addColorStop(0.5, 'rgba(128, 18, 30, 0.08)');
+      centerGlow.addColorStop(1, 'rgba(6, 6, 7, 0)');
+      ctx.fillStyle = centerGlow;
+      ctx.fillRect(0, 0, w, h);
+
+      // Render each undulating aurora curtain
+      waves.forEach((wave) => {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+
+        const baseY = h * wave.yOffset;
+        const step = 8;
+
+        for (let x = 0; x <= w + step; x += step) {
+          const y1 = Math.sin(x * wave.freq + time * wave.speed) * wave.amp;
+          const y2 = Math.cos(x * wave.freq * 1.5 - time * wave.speed * 0.8) * (wave.amp * 0.45);
+          const y3 = Math.sin(x * 0.0008 + time * 0.005) * (wave.amp * 0.25);
+          const y = baseY + y1 + y2 + y3;
+          ctx.lineTo(x, y);
+        }
+
+        ctx.lineTo(w, h);
+        ctx.closePath();
+
+        // Rich vertical aurora gradient from top wave edge fading down
+        const grad = ctx.createLinearGradient(0, baseY - wave.amp, 0, h);
+        grad.addColorStop(0, `hsla(${wave.hue}, ${wave.sat}%, ${wave.light}%, ${wave.alpha})`);
+        grad.addColorStop(0.35, `hsla(${wave.hue}, ${wave.sat}%, ${wave.light * 0.7}%, ${wave.alpha * 0.6})`);
+        grad.addColorStop(0.7, `hsla(${wave.hue}, ${wave.sat}%, 15%, ${wave.alpha * 0.2})`);
+        grad.addColorStop(1, 'rgba(6, 6, 7, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.fill();
+      });
+
+      // Subtle atmospheric noise / vignette overlay
+      const vignette = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.2, w * 0.5, h * 0.5, w * 0.7);
+      vignette.addColorStop(0, 'rgba(6, 6, 7, 0)');
+      vignette.addColorStop(0.7, 'rgba(6, 6, 7, 0.35)');
+      vignette.addColorStop(1, 'rgba(6, 6, 7, 0.9)');
+      ctx.fillStyle = vignette;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.restore();
+      animId = requestAnimationFrame(render);
+    };
+
+    render();
+
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="aurora-canvas" aria-hidden="true" />;
+}

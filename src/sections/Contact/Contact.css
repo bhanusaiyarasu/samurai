@@ -1,0 +1,789 @@
+/* ==========================================================================
+   CONTACT & DIALOGUE SECTION (06) — JAPANESE EDITORIAL SAMURAI STYLING
+   Kinetic Marquee Transition + Crimson Aurora Flow + Cal.com Interactive Booking
+   ========================================================================== */
+
+:root {
+  --contact-font-serif: 'Cormorant Garamond', 'Cinzel', serif;
+  --contact-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --contact-crimson: #d11a2a;
+  --contact-crimson-bright: #ff2038;
+  --contact-crimson-glow: rgba(209, 26, 42, 0.45);
+}
+
+.contact-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #060607;
+  color: #ededed;
+  overflow: hidden;
+  z-index: 10;
+}
+
+/* --------------------------------------------------------------------------
+   1. Kinetic Marquee Transition Strips
+   -------------------------------------------------------------------------- */
+.marquee-ribbon-section {
+  position: relative;
+  width: 100%;
+  padding: 80px 0 100px;
+  background-color: #060607;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.marquee-ribbon-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.marquee-track {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.marquee-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  animation: marquee-scroll-left 45s linear infinite;
+  will-change: transform;
+}
+
+.marquee-content-reverse {
+  animation: marquee-scroll-right 45s linear infinite;
+}
+
+@keyframes marquee-scroll-left {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-scroll-right {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  font-family: var(--contact-font-serif);
+  font-size: clamp(3.2rem, 5.5vw, 6.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #ededed;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.marquee-item-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+}
+
+.marquee-separator {
+  font-size: clamp(1.2rem, 1.8vw, 2rem);
+  color: var(--contact-crimson);
+}
+
+/* Center Pill Button Anchor */
+.marquee-cta-anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+.marquee-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--contact-crimson);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  padding: 18px 38px;
+  font-family: var(--contact-font-sans);
+  font-size: clamp(0.85rem, 1vw, 1.05rem);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(209, 26, 42, 0.45);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+.marquee-cta-pill:hover {
+  background-color: var(--contact-crimson-bright);
+  transform: scale(1.04);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 35px rgba(209, 26, 42, 0.75);
+}
+
+.marquee-cta-pill .cta-arrow {
+  font-size: 1.15rem;
+  transition: transform 0.25s ease;
+}
+
+.marquee-cta-pill:hover .cta-arrow {
+  transform: translate(3px, -3px);
+}
+
+/* --------------------------------------------------------------------------
+   2. Main Dialogue & Booking Section (06)
+   -------------------------------------------------------------------------- */
+.dialogue-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 0 100px;
+  background-color: #060607;
+  overflow: hidden;
+}
+
+/* Procedural Aurora Canvas Layer */
+.aurora-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.dialogue-container {
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+@media (min-width: 1025px) {
+  .dialogue-container {
+    padding: 0 60px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section 06 Header System
+   -------------------------------------------------------------------------- */
+.dialogue-header-wrapper {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 50px;
+}
+
+.dialogue-header-area {
+  position: relative;
+  width: 100%;
+  height: clamp(80px, 12vh, 120px);
+  box-sizing: border-box;
+}
+
+.dialogue-meta-label {
+  position: absolute;
+  top: 3.5vh;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--contact-font-sans);
+}
+
+.dialogue-kanji-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--contact-crimson);
+  letter-spacing: 0.1em;
+}
+
+.dialogue-meta-title {
+  font-size: clamp(0.75rem, 0.85vw, 0.85rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.dialogue-header-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(280px, 30vw, 450px);
+  height: 100%;
+}
+
+.dialogue-header-num {
+  position: absolute;
+  top: -8vh;
+  right: 0;
+  font-family: var(--contact-font-serif);
+  font-size: clamp(12rem, 18vw, 22rem);
+  font-weight: 300;
+  line-height: 0.7;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.035);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.dialogue-header-subtext {
+  position: absolute;
+  top: 7vh;
+  right: 4vw;
+  font-family: var(--contact-font-sans);
+  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.dialogue-header-divider {
+  width: 100%;
+  height: 1px;
+  border-bottom: 1.5px dashed rgba(243, 22, 41, 0.28);
+  margin-top: 1vh;
+}
+
+.dialogue-bg-circle {
+  position: absolute;
+  top: 18vh;
+  right: 14vw;
+  width: clamp(140px, 15vw, 190px);
+  height: clamp(140px, 15vw, 190px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 22, 41, 0.12);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial Headline & Subline
+   -------------------------------------------------------------------------- */
+.dialogue-hero-block {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 60px auto;
+  position: relative;
+  z-index: 5;
+}
+
+.dialogue-headline {
+  font-family: var(--contact-font-serif);
+  font-size: clamp(2.8rem, 5.2vw, 5.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px 0;
+  text-transform: uppercase;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.7);
+}
+
+.dialogue-subline {
+  font-family: var(--contact-font-sans);
+  font-size: clamp(0.92rem, 1.1vw, 1.18rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   3. Interactive Booking Calendar Widget
+   -------------------------------------------------------------------------- */
+.dialogue-calendar-wrap {
+  width: 100%;
+  margin-bottom: 90px;
+  position: relative;
+  z-index: 5;
+}
+
+.cal-widget-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.cal-widget-glass {
+  background: rgba(12, 12, 15, 0.82);
+  border: 1px solid rgba(243, 22, 41, 0.22);
+  border-radius: 14px;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(209, 26, 42, 0.12);
+  display: grid;
+  grid-template-columns: 260px 1fr 220px;
+  min-height: 440px;
+  overflow: hidden;
+}
+
+/* Left Panel: Profile & Session details */
+.cal-left-panel {
+  padding: 32px 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.cal-avatar-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 18px;
+  border: 2px solid rgba(209, 26, 42, 0.6);
+  box-shadow: 0 0 16px rgba(209, 26, 42, 0.4);
+}
+
+.cal-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cal-host-name {
+  font-family: var(--contact-font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cal-meeting-title {
+  font-family: var(--contact-font-sans);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 28px 0;
+  line-height: 1.25;
+}
+
+.cal-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+}
+
+.cal-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--contact-font-sans);
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cal-icon {
+  font-size: 1rem;
+}
+
+/* Center Panel: Month Days Grid */
+.cal-center-panel {
+  padding: 32px 30px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cal-month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.cal-month-title {
+  font-family: var(--contact-font-sans);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.cal-month-nav {
+  display: flex;
+  gap: 8px;
+}
+
+.cal-nav-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-family: var(--contact-font-sans);
+  transition: background 0.2s ease;
+}
+
+.cal-nav-btn:hover {
+  background: rgba(209, 26, 42, 0.25);
+  border-color: var(--contact-crimson);
+}
+
+.cal-days-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.cal-day-label {
+  font-family: var(--contact-font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.08em;
+}
+
+.cal-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.cal-date-cell {
+  aspect-ratio: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: var(--contact-font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cal-date-cell:hover:not(.dimmed) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.cal-date-cell.selected {
+  background-color: var(--contact-crimson) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 0 16px var(--contact-crimson-glow);
+}
+
+.cal-date-cell.dimmed {
+  color: rgba(255, 255, 255, 0.2);
+  cursor: default;
+}
+
+/* Right Panel: Time Slots */
+.cal-right-panel {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cal-slots-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cal-slots-date {
+  font-family: var(--contact-font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.cal-time-toggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.cal-toggle-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: var(--contact-font-sans);
+  font-size: 0.7rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cal-toggle-btn.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.cal-slots-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.cal-slots-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.cal-slots-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.cal-slot-btn {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #ededed;
+  font-family: var(--contact-font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cal-slot-btn:hover {
+  background: rgba(209, 26, 42, 0.15);
+  border-color: var(--contact-crimson);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.cal-slot-btn.active {
+  background: var(--contact-crimson);
+  border-color: var(--contact-crimson);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cal-slot-arrow {
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: all 0.2s ease;
+}
+
+.cal-slot-btn:hover .cal-slot-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Widget Bottom Footer Note */
+.cal-widget-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding: 0 8px;
+}
+
+.cal-footer-note {
+  font-family: var(--contact-font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+}
+
+.cal-footer-link {
+  font-family: var(--contact-font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--contact-crimson);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.cal-footer-link:hover {
+  color: var(--contact-crimson-bright);
+}
+
+/* --------------------------------------------------------------------------
+   4. Direct Channels ("The Old-Fashioned Way")
+   -------------------------------------------------------------------------- */
+.direct-channels-block {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 80px auto;
+  position: relative;
+  z-index: 5;
+}
+
+.direct-channels-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(243, 22, 41, 0.28);
+  margin-bottom: 8px;
+}
+
+.channels-kanji {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--contact-crimson);
+}
+
+.channels-title {
+  font-family: var(--contact-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.direct-channels-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.channel-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 40px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  color: #ededed;
+  transition: background-color 0.2s ease, padding 0.2s ease;
+}
+
+.channel-row:hover {
+  background-color: rgba(209, 26, 42, 0.025);
+  padding-left: 12px;
+}
+
+.channel-label {
+  font-family: var(--contact-font-serif);
+  font-size: clamp(1.8rem, 2.5vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.channel-value-email {
+  font-family: var(--contact-font-serif);
+  font-size: clamp(1.6rem, 2.3vw, 2.5rem);
+  font-weight: 700;
+  color: var(--contact-crimson);
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+.channel-row:hover .channel-value-email {
+  color: var(--contact-crimson-bright);
+  text-shadow: 0 0 20px rgba(209, 26, 42, 0.6);
+}
+
+.channel-desc {
+  font-family: var(--contact-font-sans);
+  font-size: clamp(0.85rem, 0.98vw, 1.05rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
+}
+
+.channel-arrow {
+  font-size: 1.3rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: right;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.channel-row:hover .channel-arrow {
+  color: var(--contact-crimson);
+  transform: translate(4px, -4px);
+}
+
+/* --------------------------------------------------------------------------
+   5. Minimalist Footer
+   -------------------------------------------------------------------------- */
+.contact-footer {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-top: 36px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.footer-left,
+.footer-right {
+  font-family: var(--contact-font-sans);
+  font-size: clamp(0.6rem, 0.7vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .cal-widget-glass {
+    grid-template-columns: 1fr;
+  }
+
+  .cal-left-panel,
+  .cal-center-panel {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .channel-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .channel-arrow {
+    display: none;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}

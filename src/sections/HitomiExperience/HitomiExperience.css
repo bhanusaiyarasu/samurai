@@ -1,0 +1,329 @@
+/* ==========================================================================
+   HITOMI EXPERIENCE SECTION — THE EYE OF THE CRAFT (INSPIRATIONS)
+   1080p Video Frame Scrubbing & 4 Movement Storytelling
+   ========================================================================== */
+
+:root {
+  --hitomi-font-headline: 'Cormorant Garamond', 'Cinzel', serif;
+  --hitomi-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --hitomi-font-meta: 'Inter', monospace, sans-serif;
+  --hitomi-crimson: #d11a2a;
+  --hitomi-crimson-bright: #ff2038;
+  --hitomi-crimson-glow: rgba(209, 26, 42, 0.35);
+}
+
+.hitomi-experience-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-color: #060607;
+  color: #ededed;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.hitomi-pin-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Atmospheric Red Glow in Background */
+.hitomi-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75vw;
+  height: 75vh;
+  background: radial-gradient(circle, rgba(209, 26, 42, 0.14) 0%, rgba(6, 6, 7, 0) 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Header Area (Unified Section 05 Layout)
+   -------------------------------------------------------------------------- */
+.hitomi-header-wrapper {
+  position: absolute;
+  top: 4vh;
+  left: 0;
+  width: 100%;
+  padding: 0 40px;
+  box-sizing: border-box;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@media (min-width: 1025px) {
+  .hitomi-header-wrapper {
+    padding: 0 60px;
+  }
+}
+
+.hitomi-header-area {
+  position: relative;
+  width: 100%;
+  height: clamp(80px, 12vh, 120px);
+  box-sizing: border-box;
+}
+
+.hitomi-meta-label {
+  position: absolute;
+  top: 3.5vh;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--hitomi-font-meta);
+}
+
+.hitomi-kanji-badge {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--hitomi-crimson);
+  letter-spacing: 0.1em;
+}
+
+.hitomi-meta-label .meta-title {
+  font-size: clamp(0.75rem, 0.85vw, 0.85rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+}
+
+.hitomi-header-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(280px, 30vw, 450px);
+  height: 100%;
+}
+
+.hitomi-header-num {
+  position: absolute;
+  top: -8vh;
+  right: 0;
+  font-family: var(--hitomi-font-headline);
+  font-size: clamp(12rem, 18vw, 22rem);
+  font-weight: 300;
+  line-height: 0.7;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.035);
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.hitomi-header-subtext {
+  position: absolute;
+  top: 7vh;
+  right: 4vw;
+  font-family: var(--hitomi-font-body);
+  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+  text-transform: uppercase;
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.hitomi-header-divider {
+  width: 100%;
+  height: 1px;
+  border-bottom: 1.5px dashed rgba(243, 22, 41, 0.28);
+  margin-top: 1vh;
+}
+
+.hitomi-bg-circle {
+  position: absolute;
+  top: 18vh;
+  right: 14vw;
+  width: clamp(140px, 15vw, 190px);
+  height: clamp(140px, 15vw, 190px);
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 22, 41, 0.12);
+  pointer-events: none;
+  z-index: 1;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Full Bleed Canvas Stage (The Eye video in background)
+   -------------------------------------------------------------------------- */
+.hitomi-canvas-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hitomi-frame-canvas {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.05) brightness(0.92);
+}
+
+/* --------------------------------------------------------------------------
+   Dual Text Columns (Left & Right with clear middle gap for the eyes)
+   -------------------------------------------------------------------------- */
+.hitomi-text-column {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(300px, 28vw, 440px);
+  z-index: 6;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.hitomi-text-left {
+  left: clamp(2rem, 5vw, 7rem);
+  text-align: left;
+}
+
+.hitomi-text-right {
+  right: clamp(2rem, 5vw, 7rem);
+  text-align: right;
+}
+
+/* Single Movement Card container */
+.hitomi-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  will-change: transform, opacity, filter;
+}
+
+.hitomi-card-right {
+  left: auto;
+  right: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Red Hanko Stamp & Movement Subtitle
+   -------------------------------------------------------------------------- */
+.hitomi-stamp-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(12px, 2vh, 20px);
+}
+
+.hitomi-stamp-wrap.hitomi-stamp-right {
+  flex-direction: row-reverse;
+}
+
+.hitomi-stamp-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(34px, 2.5vw, 44px);
+  height: clamp(34px, 2.5vw, 44px);
+  background-color: var(--hitomi-crimson);
+  color: #ffffff;
+  font-family: serif;
+  font-size: clamp(1.1rem, 1.3vw, 1.4rem);
+  font-weight: 700;
+  border-radius: 2px;
+  box-shadow: 0 0 16px var(--hitomi-crimson-glow);
+  user-select: none;
+}
+
+.hitomi-stamp-sub {
+  font-family: var(--hitomi-font-meta);
+  font-size: clamp(0.65rem, 0.75vw, 0.78rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Epic Headlines (Cormorant Garamond Serif)
+   -------------------------------------------------------------------------- */
+.hitomi-movement-headline {
+  font-family: var(--hitomi-font-headline);
+  font-size: clamp(2.4rem, 4.2vw, 4.8rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.hitomi-movement-headline .headline-line {
+  display: inline;
+}
+
+.hitomi-headline-right {
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   Body Prose Lines (Ranade / Inter Sans)
+   -------------------------------------------------------------------------- */
+.hitomi-movement-body {
+  font-family: var(--hitomi-font-body);
+  font-size: clamp(0.95rem, 1.15vw, 1.25rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.hitomi-movement-body .body-line {
+  display: inline;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hitomi-text-column {
+    width: 85vw;
+    left: 7.5vw !important;
+    right: auto !important;
+    text-align: left !important;
+  }
+
+  .hitomi-card-right {
+    left: 0;
+    right: auto;
+  }
+
+  .hitomi-stamp-wrap.hitomi-stamp-right {
+    flex-direction: row;
+  }
+
+  .hitomi-movement-headline,
+  .hitomi-headline-right {
+    font-size: 2.2rem;
+    text-align: left !important;
+  }
+
+  .hitomi-movement-body {
+    font-size: 0.95rem;
+    text-align: left !important;
+  }
+}

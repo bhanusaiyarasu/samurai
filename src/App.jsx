@@ -6,6 +6,7 @@ import KatanaExperience from './sections/KatanaExperience/KatanaExperience';
 import About from './sections/About/About';
 import ByTheNumbers from './sections/ByTheNumbers/ByTheNumbers';
 import BattleExperience from './sections/BattleExperience/BattleExperience';
+import HitomiExperience from './sections/HitomiExperience/HitomiExperience';
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <About />
         <ByTheNumbers />
         <BattleExperience />
+        <HitomiExperience />
       </main>
     </>
   );

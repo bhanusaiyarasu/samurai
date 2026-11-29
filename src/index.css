@@ -517,7 +517,7 @@ a, button {
 }
 
 /* --------------------------------------------------------------------------
-   Hero Crossing Diagonal Marquees (Top-Left to Bottom-Right & Top-Right to Bottom-Left)
+   Hero Tucked Corner Marquee Sashes (Framing Top-Right & Bottom-Left Corners)
    -------------------------------------------------------------------------- */
 .hero-diagonal-marquees {
   position: absolute;
@@ -526,41 +526,42 @@ a, button {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  z-index: 3; /* Positioned between clouds/moon and foreground portrait */
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  z-index: 4; /* Positioned cleanly behind foreground text and character */
 }
 
 .hero-marquee-ribbon {
   position: absolute;
-  width: 260vw;
-  height: 52px;
+  height: 42px;
   display: flex;
   align-items: center;
   white-space: nowrap;
   user-select: none;
   transform-origin: center center;
-  background: linear-gradient(180deg, rgba(8, 8, 12, 0) 0%, rgba(180, 20, 32, 0.08) 50%, rgba(8, 8, 12, 0) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+  background: rgba(10, 8, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(209, 26, 42, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 16px rgba(209, 26, 42, 0.22);
+  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
   will-change: transform;
 }
 
-/* Ribbon 1: Top-Left to Bottom-Right (rotated +18deg) */
-.ribbon-left-to-right {
-  top: 38%;
-  left: -80vw;
-  transform: rotate(18deg);
+/* Top-Right Corner Sash: Tucked diagonally across upper-right corner */
+.hero-corner-top-right {
+  top: clamp(60px, 8.5vh, 100px);
+  right: clamp(-90px, -7vw, -50px);
+  width: clamp(480px, 38vw, 700px);
+  transform: rotate(38deg);
 }
 
-/* Ribbon 2: Top-Right to Bottom-Left (rotated -18deg) */
-.ribbon-right-to-left {
-  top: 54%;
-  left: -80vw;
-  transform: rotate(-18deg);
+/* Bottom-Left Corner Sash: Tucked diagonally across lower-left corner */
+.hero-corner-bottom-left {
+  bottom: clamp(50px, 7vh, 90px);
+  left: clamp(-90px, -7vw, -50px);
+  width: clamp(480px, 38vw, 700px);
+  transform: rotate(38deg);
 }
 
 .hero-marquee-track {
@@ -569,22 +570,22 @@ a, button {
   will-change: transform;
 }
 
-/* Left-to-right ribbon scroll motion */
-.track-left-to-right {
-  animation: hero-scroll-ltr 50s linear infinite;
+/* Top-right ribbon scroll motion */
+.track-top-right {
+  animation: hero-corner-flow-1 32s linear infinite;
 }
 
-/* Right-to-left ribbon scroll motion */
-.track-right-to-left {
-  animation: hero-scroll-rtl 55s linear infinite;
+/* Bottom-left ribbon scroll motion */
+.track-bottom-left {
+  animation: hero-corner-flow-2 36s linear infinite;
 }
 
-@keyframes hero-scroll-ltr {
+@keyframes hero-corner-flow-1 {
   0% { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-@keyframes hero-scroll-rtl {
+@keyframes hero-corner-flow-2 {
   0% { transform: translate3d(-50%, 0, 0); }
   100% { transform: translate3d(0, 0, 0); }
 }
@@ -592,10 +593,10 @@ a, button {
 .hero-marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 0 20px;
+  gap: 14px;
+  padding: 0 16px;
   font-family: var(--contact-font-serif, 'Cormorant Garamond', 'Cinzel', serif);
-  font-size: clamp(1.15rem, 1.8vw, 1.95rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.22rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -604,50 +605,53 @@ a, button {
 
 /* Name Ribbon Styling: Luminous white with silver glow */
 .hero-marquee-text-name {
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 0 16px rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
   letter-spacing: 0.18em;
 }
 
-/* Lore Ribbon Styling: Subtle wireframe outline */
+/* Lore Ribbon Styling: Refined wireframe outline */
 .hero-marquee-text-lore {
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.38);
-  text-stroke: 1.2px rgba(255, 255, 255, 0.38);
-  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.14em;
 }
 
 .hero-marquee-kanji {
   color: #ff2038;
   font-family: 'Noto Serif JP', 'Cinzel', serif;
-  font-size: clamp(1.05rem, 1.6vw, 1.65rem);
+  font-size: clamp(0.9rem, 1.1vw, 1.18rem);
   font-weight: 800;
-  text-shadow: 0 0 14px rgba(255, 32, 56, 0.7);
-  letter-spacing: 0.1em;
+  text-shadow: 0 0 12px rgba(255, 32, 56, 0.75);
+  letter-spacing: 0.08em;
 }
 
 .hero-marquee-star {
-  color: rgba(209, 26, 42, 0.85);
-  font-size: 0.95rem;
-  margin: 0 8px;
+  color: rgba(209, 26, 42, 0.9);
+  font-size: 0.82rem;
+  margin: 0 6px;
 }
 
 @media (max-width: 768px) {
   .hero-marquee-ribbon {
-    height: 44px;
+    height: 36px;
   }
-  .ribbon-left-to-right {
-    top: 34%;
-    transform: rotate(14deg);
+  .hero-corner-top-right {
+    top: 50px;
+    right: -70px;
+    width: 360px;
+    transform: rotate(35deg);
   }
-  .ribbon-right-to-left {
-    top: 58%;
-    transform: rotate(-14deg);
+  .hero-corner-bottom-left {
+    bottom: 40px;
+    left: -70px;
+    width: 360px;
+    transform: rotate(35deg);
   }
   .hero-marquee-item {
-    font-size: 1rem;
-    gap: 12px;
-    padding: 0 14px;
+    font-size: 0.85rem;
+    gap: 10px;
+    padding: 0 12px;
   }
 }
 

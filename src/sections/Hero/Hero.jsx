@@ -446,11 +446,11 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── L3.5: Crossing Kinetic Diagonal Marquee Ribbons ── */}
+      {/* ── L3.5: Tucked Corner Kinetic Marquee Sashes (Top-Right & Bottom-Left) ── */}
       <div ref={marqueesRef} className="hero-diagonal-marquees" aria-hidden="true">
-        {/* Ribbon 1: Slanted Top-Left to Bottom-Right (+18deg) — Name & Japanese Accents */}
-        <div ref={marquee1Ref} className="hero-marquee-ribbon ribbon-left-to-right">
-          <div className="hero-marquee-track track-left-to-right">
+        {/* Top-Right Corner Sash: Name & Japanese Accents */}
+        <div ref={marquee1Ref} className="hero-marquee-ribbon hero-corner-top-right">
+          <div className="hero-marquee-track track-top-right">
             {HERO_MARQUEE_NAME.concat(HERO_MARQUEE_NAME, HERO_MARQUEE_NAME, HERO_MARQUEE_NAME).map((item, idx) => (
               <span key={`hmn-${idx}`} className="hero-marquee-item">
                 <span className="hero-marquee-text-name">{item.text}</span>
@@ -461,9 +461,9 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Ribbon 2: Slanted Top-Right to Bottom-Left (-18deg) — Aesthetic Traditional Samurai Lore */}
-        <div ref={marquee2Ref} className="hero-marquee-ribbon ribbon-right-to-left">
-          <div className="hero-marquee-track track-right-to-left">
+        {/* Bottom-Left Corner Sash: Traditional Aesthetic Samurai Lore */}
+        <div ref={marquee2Ref} className="hero-marquee-ribbon hero-corner-bottom-left">
+          <div className="hero-marquee-track track-bottom-left">
             {HERO_MARQUEE_LORE.concat(HERO_MARQUEE_LORE, HERO_MARQUEE_LORE, HERO_MARQUEE_LORE).map((item, idx) => (
               <span key={`hml-${idx}`} className="hero-marquee-item">
                 <span className="hero-marquee-text-lore">{item.text}</span>

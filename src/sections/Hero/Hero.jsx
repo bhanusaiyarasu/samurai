@@ -99,7 +99,14 @@ export default function Hero() {
     const cta = contentRef.current.querySelector('.hero-cta');
     const scrollCue = contentRef.current.querySelector('.hero-scroll-cue');
 
-    const heroTextElements = [titleLines, roles, roleDots, logline, cta, scrollCue].filter(Boolean);
+    const heroTextElements = [
+      ...(titleLines || []),
+      ...(roles || []),
+      ...(roleDots || []),
+      logline,
+      cta,
+      scrollCue,
+    ].filter(Boolean);
     gsap.set(heroTextElements, { opacity: 0 });
 
     // ── GSAP Entrance Timeline ──
@@ -181,23 +188,27 @@ export default function Hero() {
         { y: 40, opacity: 0 },
         { y: 0, opacity: 1, duration: 1.4, ease: 'power4.out' },
         0.8,
-      )
-      .fromTo(
+      );
+
+    if (roles && roles.length > 0) {
+      tl.fromTo(
         [roles, roleDots],
         { y: 20, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.8, stagger: 0.08 },
         1.2,
-      )
-      .to(
-        calligraphyRef.current,
-        {
-          y: 0,
-          opacity: 0.85,
-          duration: 1.5,
-          ease: 'power3.out',
-        },
-        1.3,
       );
+    }
+
+    tl.to(
+      calligraphyRef.current,
+      {
+        y: 0,
+        opacity: 0.85,
+        duration: 1.5,
+        ease: 'power3.out',
+      },
+      1.3,
+    );
 
     if (logline) {
       tl.fromTo(

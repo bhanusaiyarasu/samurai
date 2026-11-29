@@ -1,31 +1,15 @@
 import React from 'react';
 import Magnet from '../../components/ui/Magnet';
 
-const ROLES = [
-  'FRONTEND DEVELOPER',
-  'AUTOMATION ENGINEER',
-  'AI EXPLORER',
-];
-
 export default function HeroContent() {
 
   return (
     <div className="hero-content-inner">
       <div className="hero-main">
-        {/* Roles / Subtitle stacked horizontally with custom orange divider dots */}
-        <div className="hero-roles">
-          {ROLES.map((role, idx) => (
-            <React.Fragment key={role}>
-              {idx > 0 && <span className="hero-role-dot" aria-hidden="true">•</span>}
-              <span className="hero-role">{role}</span>
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* Large Cinematic Title on a single line */}
-        <h1 className="hero-title">
+        {/* Outline Stroke Title (Cinzel 60-70px, under portrait layer) */}
+        <h1 className="hero-title hero-title-outline">
           <span className="hero-title-line">
-            <span className="accent">Y.</span> BHANU SAI
+            Y.BHANU SAI
           </span>
         </h1>
 

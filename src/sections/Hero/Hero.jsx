@@ -45,6 +45,7 @@ export default function Hero() {
   const portraitImgRef = useRef(null);
   const haloRef = useRef(null);
   const calligraphyRef = useRef(null);
+  const bottomNameRef = useRef(null);
 
   const mouseRef = useRef({ x: 0, y: 0 });
   const currentParallaxRef = useRef({
@@ -62,6 +63,7 @@ export default function Hero() {
     contentY: 0,
     portraitX: 0,
     portraitY: 0,
+    bottomNameX: 0,
   });
 
   const hasMovedRef = useRef(false);
@@ -91,13 +93,16 @@ export default function Hero() {
     gsap.set(particlesRef.current, { opacity: 0 });
     gsap.set([portraitImgRef.current, haloRef.current], { scale: 0.90, opacity: 0 });
     gsap.set(calligraphyRef.current, { y: 40, opacity: 0 });
+    if (bottomNameRef.current) {
+      gsap.set(bottomNameRef.current, { y: 60, opacity: 0 });
+    }
 
-    const titleLines = contentRef.current.querySelectorAll('.hero-title-line');
-    const roles = contentRef.current.querySelectorAll('.hero-role');
-    const roleDots = contentRef.current.querySelectorAll('.hero-role-dot');
-    const logline = contentRef.current.querySelector('.hero-logline');
-    const cta = contentRef.current.querySelector('.hero-cta');
-    const scrollCue = contentRef.current.querySelector('.hero-scroll-cue');
+    const titleLines = contentRef.current ? contentRef.current.querySelectorAll('.hero-title-line') : [];
+    const roles = contentRef.current ? contentRef.current.querySelectorAll('.hero-role') : [];
+    const roleDots = contentRef.current ? contentRef.current.querySelectorAll('.hero-role-dot') : [];
+    const logline = contentRef.current ? contentRef.current.querySelector('.hero-logline') : null;
+    const cta = contentRef.current ? contentRef.current.querySelector('.hero-cta') : null;
+    const scrollCue = contentRef.current ? contentRef.current.querySelector('.hero-scroll-cue') : null;
 
     const heroTextElements = [
       ...(titleLines || []),
@@ -107,7 +112,9 @@ export default function Hero() {
       cta,
       scrollCue,
     ].filter(Boolean);
-    gsap.set(heroTextElements, { opacity: 0 });
+    if (heroTextElements.length > 0) {
+      gsap.set(heroTextElements, { opacity: 0 });
+    }
 
     // ── GSAP Entrance Timeline ──
     const tl = gsap.timeline({
@@ -183,12 +190,23 @@ export default function Hero() {
         },
         0.6,
       )
-      .fromTo(
+    if (titleLines && titleLines.length > 0) {
+      tl.fromTo(
         titleLines,
         { y: 40, opacity: 0 },
         { y: 0, opacity: 1, duration: 1.4, ease: 'power4.out' },
         0.8,
       );
+    }
+
+    if (bottomNameRef.current) {
+      tl.fromTo(
+        bottomNameRef.current,
+        { y: 60, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.6, ease: 'power4.out' },
+        0.8,
+      );
+    }
 
     if (roles && roles.length > 0) {
       tl.fromTo(
@@ -219,25 +237,31 @@ export default function Hero() {
       );
     }
 
-    tl.fromTo(
-      cta,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1.0 },
-      1.7,
-    )
-      .fromTo(
+    if (cta) {
+      tl.fromTo(
+        cta,
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1.0 },
+        1.7,
+      );
+    }
+
+    if (scrollCue) {
+      tl.fromTo(
         scrollCue,
         { y: 15, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.8 },
-        2.0,
-      )
-      .call(
-        () => {
-          mouseActiveRef.current = true;
-        },
-        null,
-        2.2,
+        1.8,
       );
+    }
+
+    tl.call(
+      () => {
+        mouseActiveRef.current = true;
+      },
+      null,
+      2.2,
+    );
 
     // ── ScrollTrigger Exit Transition ──
     const scrollTl = gsap.timeline({
@@ -319,6 +343,15 @@ export default function Hero() {
         0,
       )
       .to(
+        bottomNameRef.current,
+        {
+          y: 60,
+          opacity: 0,
+          ease: 'power2.inOut',
+        },
+        0,
+      )
+      .to(
         portraitRef.current,
         {
           x: 100,
@@ -377,6 +410,7 @@ export default function Hero() {
         const contentTargetY = targetY * 0.01;
         const portraitTargetX = targetX * 0.02;
         const portraitTargetY = targetY * 0.02;
+        const bottomNameTargetX = targetX * 0.008;
 
         const cp = currentParallaxRef.current;
         cp.glowX = lerp(cp.glowX, glowTargetX, 0.08);
@@ -393,6 +427,7 @@ export default function Hero() {
         cp.contentY = lerp(cp.contentY, contentTargetY, 0.08);
         cp.portraitX = lerp(cp.portraitX, portraitTargetX, 0.08);
         cp.portraitY = lerp(cp.portraitY, portraitTargetY, 0.08);
+        cp.bottomNameX = lerp(cp.bottomNameX, bottomNameTargetX, 0.08);
 
         if (glowParallaxRef.current) {
           glowParallaxRef.current.style.transform = `translate3d(${cp.glowX}px, ${cp.glowY}px, 0)`;
@@ -414,6 +449,9 @@ export default function Hero() {
         }
         if (portraitRef.current) {
           portraitRef.current.style.transform = `translate3d(${cp.portraitX}px, ${cp.portraitY}px, 0)`;
+        }
+        if (bottomNameRef.current) {
+          bottomNameRef.current.style.transform = `translate3d(${cp.bottomNameX}px, 0, 0)`;
         }
         if (marqueesRef.current) {
           marqueesRef.current.style.transform = `translate3d(${targetX * 0.005}px, ${targetY * 0.005}px, 0)`;
@@ -534,6 +572,13 @@ export default function Hero() {
         <div ref={particlesParallaxRef} className="particles-parallax-wrapper" style={{ width: '100%', height: '100%' }}>
           <HeroParticles />
         </div>
+      </div>
+
+      {/* ── L4.5: Bottom Big Outline Name Bar (runs straight across bottom of section, under portrait) ── */}
+      <div ref={bottomNameRef} className="hero-bottom-name-bar" aria-label="Y.BHANU SAI">
+        <h1 className="hero-bottom-name-text">
+          Y.BHANU SAI
+        </h1>
       </div>
     </section>
   );

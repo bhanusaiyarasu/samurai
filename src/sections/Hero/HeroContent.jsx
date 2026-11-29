@@ -29,13 +29,6 @@ export default function HeroContent() {
           </span>
         </h1>
 
-        {/* Cinematic Logline */}
-        <p className="hero-logline">
-          I build interactive experiences,
-          <br className="hero-logline-break" />
-          automate testing and explore <span className="accent">AI</span> powered solutions.
-        </p>
-
         {/* Call to Actions */}
         <div className="hero-cta">
           <Magnet range={50} strength={15}>

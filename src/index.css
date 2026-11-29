@@ -264,18 +264,27 @@ a, button {
 /* Atmospheric red ambient bloom behind the moon */
 .moon-ambient-bloom {
   position: absolute;
-  top: 14vh;
-  left: 14vw;
-  width: clamp(180px, 15vw, 280px);
-  height: clamp(180px, 15vw, 280px);
+  top: 22vh;
+  left: 16vw;
+  width: clamp(200px, 18vw, 320px);
+  height: clamp(200px, 18vw, 320px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(243, 22, 41, 0.35) 0%, rgba(243, 22, 41, 0.05) 50%, transparent 75%);
-  filter: blur(40px);
-  opacity: 0.35;
+  background: radial-gradient(circle, rgba(243, 22, 41, 0.45) 0%, rgba(243, 22, 41, 0.12) 50%, transparent 75%);
+  filter: blur(45px);
+  opacity: 0.55;
   z-index: 1; /* Render behind MoonCanvas */
   pointer-events: none;
   animation: moon-bloom-pulse 12s infinite ease-in-out;
+}
+
+@media (max-width: 768px) {
+  .moon-ambient-bloom {
+    top: 26vh;
+    left: 50vw;
+    width: 60vw;
+    height: 60vw;
+  }
 }
 
 @keyframes moon-bloom-pulse {
@@ -344,19 +353,19 @@ a, button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.72;
-  filter: brightness(0.68) contrast(1.15) saturate(1.05);
+  opacity: 0.95;
+  filter: brightness(1.28) contrast(1.22) saturate(1.25);
   mask-image: radial-gradient(
     circle at 50% 50%,
     rgba(255,255,255,1) 0%,
-    rgba(255,255,255,0.9) 65%,
-    rgba(255,255,255,0.28) 100%
+    rgba(255,255,255,0.95) 75%,
+    rgba(255,255,255,0.55) 100%
   );
   -webkit-mask-image: radial-gradient(
     circle at 50% 50%,
     rgba(255,255,255,1) 0%,
-    rgba(255,255,255,0.9) 65%,
-    rgba(255,255,255,0.28) 100%
+    rgba(255,255,255,0.95) 75%,
+    rgba(255,255,255,0.55) 100%
   );
 }
 
@@ -364,20 +373,20 @@ a, button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.18;
+  opacity: 0.65;
   mix-blend-mode: screen;
-  filter: blur(6px) brightness(0.55) contrast(1.10);
+  filter: blur(4px) brightness(1.25) contrast(1.18) saturate(1.15);
   mask-image: radial-gradient(
     circle at 50% 50%,
     rgba(255,255,255,1) 0%,
-    rgba(255,255,255,0.9) 65%,
-    rgba(255,255,255,0.28) 100%
+    rgba(255,255,255,0.92) 75%,
+    rgba(255,255,255,0.45) 100%
   );
   -webkit-mask-image: radial-gradient(
     circle at 50% 50%,
     rgba(255,255,255,1) 0%,
-    rgba(255,255,255,0.9) 65%,
-    rgba(255,255,255,0.28) 100%
+    rgba(255,255,255,0.92) 75%,
+    rgba(255,255,255,0.45) 100%
   );
 }
 
@@ -399,9 +408,9 @@ a, button {
   height: 100%;
   background: radial-gradient(
     circle at center,
-    transparent 45%,
-    rgba(7,7,8,.35) 70%,
-    rgba(7,7,8,.95) 100%
+    transparent 55%,
+    rgba(7,7,8,.20) 75%,
+    rgba(7,7,8,.78) 100%
   );
   z-index: 5;
   pointer-events: none;
@@ -504,6 +513,141 @@ a, button {
   }
   70% {
     transform: translate(40px, 30px) scale(1.05);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hero Crossing Diagonal Marquees (Top-Left to Bottom-Right & Top-Right to Bottom-Left)
+   -------------------------------------------------------------------------- */
+.hero-diagonal-marquees {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 3; /* Positioned between clouds/moon and foreground portrait */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-marquee-ribbon {
+  position: absolute;
+  width: 260vw;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  user-select: none;
+  transform-origin: center center;
+  background: linear-gradient(180deg, rgba(8, 8, 12, 0) 0%, rgba(180, 20, 32, 0.08) 50%, rgba(8, 8, 12, 0) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+  will-change: transform;
+}
+
+/* Ribbon 1: Top-Left to Bottom-Right (rotated +18deg) */
+.ribbon-left-to-right {
+  top: 38%;
+  left: -80vw;
+  transform: rotate(18deg);
+}
+
+/* Ribbon 2: Top-Right to Bottom-Left (rotated -18deg) */
+.ribbon-right-to-left {
+  top: 54%;
+  left: -80vw;
+  transform: rotate(-18deg);
+}
+
+.hero-marquee-track {
+  display: inline-flex;
+  align-items: center;
+  will-change: transform;
+}
+
+/* Left-to-right ribbon scroll motion */
+.track-left-to-right {
+  animation: hero-scroll-ltr 50s linear infinite;
+}
+
+/* Right-to-left ribbon scroll motion */
+.track-right-to-left {
+  animation: hero-scroll-rtl 55s linear infinite;
+}
+
+@keyframes hero-scroll-ltr {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes hero-scroll-rtl {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.hero-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  font-family: var(--contact-font-serif, 'Cormorant Garamond', 'Cinzel', serif);
+  font-size: clamp(1.15rem, 1.8vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Name Ribbon Styling: Luminous white with silver glow */
+.hero-marquee-text-name {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.18em;
+}
+
+/* Lore Ribbon Styling: Subtle wireframe outline */
+.hero-marquee-text-lore {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.38);
+  text-stroke: 1.2px rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.15em;
+}
+
+.hero-marquee-kanji {
+  color: #ff2038;
+  font-family: 'Noto Serif JP', 'Cinzel', serif;
+  font-size: clamp(1.05rem, 1.6vw, 1.65rem);
+  font-weight: 800;
+  text-shadow: 0 0 14px rgba(255, 32, 56, 0.7);
+  letter-spacing: 0.1em;
+}
+
+.hero-marquee-star {
+  color: rgba(209, 26, 42, 0.85);
+  font-size: 0.95rem;
+  margin: 0 8px;
+}
+
+@media (max-width: 768px) {
+  .hero-marquee-ribbon {
+    height: 44px;
+  }
+  .ribbon-left-to-right {
+    top: 34%;
+    transform: rotate(14deg);
+  }
+  .ribbon-right-to-left {
+    top: 58%;
+    transform: rotate(-14deg);
+  }
+  .hero-marquee-item {
+    font-size: 1rem;
+    gap: 12px;
+    padding: 0 14px;
   }
 }
 

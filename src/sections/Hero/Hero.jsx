@@ -7,6 +7,24 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const HERO_MARQUEE_NAME = [
+  { text: 'BHANU SAI', kanji: 'バーヌ・サイ' },
+  { text: 'MASTER ARCHITECT', kanji: '創作者' },
+  { text: 'BHANU SAI', kanji: '暁の侍' },
+  { text: 'CODE BLADESMITH', kanji: '刀鍛冶' },
+  { text: 'BHANU SAI', kanji: '不屈の魂' },
+  { text: 'VELOCITY AT 60FPS', kanji: '疾風迅雷' },
+];
+
+const HERO_MARQUEE_LORE = [
+  { text: 'MEIKYO SHISUI', kanji: '明鏡止水' },
+  { text: 'STEEL TEMPERED AT 60FPS', kanji: '百錬成鋼' },
+  { text: 'ICHI-GO ICHI-E', kanji: '一期一会' },
+  { text: 'THE TRANSCENDENT BLADE', kanji: '無双の道' },
+  { text: 'KYOKA SUIGETSU', kanji: '鏡花水月' },
+  { text: 'CRAFT TRANSCENDS REALITY', kanji: '神髄探求' },
+];
+
 export default function Hero() {
   const containerRef = useRef(null);
   const glowRef = useRef(null);
@@ -17,6 +35,9 @@ export default function Hero() {
   const cloudsOverlayParallaxRef = useRef(null);
   const moonRef = useRef(null);
   const moonParallaxRef = useRef(null);
+  const marqueesRef = useRef(null);
+  const marquee1Ref = useRef(null);
+  const marquee2Ref = useRef(null);
   const particlesRef = useRef(null);
   const particlesParallaxRef = useRef(null);
   const contentRef = useRef(null);
@@ -52,6 +73,7 @@ export default function Hero() {
     gsap.set(cloudsRef.current, { opacity: 0, scale: 1.05 });
     gsap.set(cloudsOverlayRef.current, { opacity: 0, scale: 1.15 });
     gsap.set(moonRef.current, { opacity: 0, scale: 0.98 });
+    gsap.set(marqueesRef.current, { opacity: 0, scale: 0.96 });
     gsap.set(particlesRef.current, { opacity: 0 });
     gsap.set([portraitImgRef.current, haloRef.current], { scale: 0.90, opacity: 0 });
     gsap.set(calligraphyRef.current, { y: 40, opacity: 0 });
@@ -91,7 +113,7 @@ export default function Hero() {
       .to(
         cloudsRef.current,
         {
-          opacity: 0.72, // Sky Layer A (Deep clouds opacity 0.72)
+          opacity: 0.95, // Sky Layer A (Deep clouds brightened for cinematic presence)
           scale: 1.0,
           duration: 2.2,
           ease: 'power3.out',
@@ -101,7 +123,7 @@ export default function Hero() {
       .to(
         cloudsOverlayRef.current,
         {
-          opacity: 0.18, // Sky Layer B (Volumetric clouds overlay opacity 0.18)
+          opacity: 0.65, // Sky Layer B (Volumetric clouds overlay brightened)
           scale: 1.0,
           duration: 2.2,
           ease: 'power3.out',
@@ -117,6 +139,16 @@ export default function Hero() {
           ease: 'power3.out',
         },
         0.5,
+      )
+      .to(
+        marqueesRef.current,
+        {
+          opacity: 1,
+          scale: 1.0,
+          duration: 2.2,
+          ease: 'power3.out',
+        },
+        0.55,
       )
       .to(
         [haloRef.current, portraitImgRef.current],
@@ -214,6 +246,16 @@ export default function Hero() {
           scale: 0.9,
           opacity: 0,
           y: -50,
+          ease: 'power2.inOut',
+        },
+        0,
+      )
+      .to(
+        marqueesRef.current,
+        {
+          scale: 0.92,
+          opacity: 0,
+          y: -40,
           ease: 'power2.inOut',
         },
         0,
@@ -343,6 +385,9 @@ export default function Hero() {
         if (portraitRef.current) {
           portraitRef.current.style.transform = `translate3d(${cp.portraitX}px, ${cp.portraitY}px, 0)`;
         }
+        if (marqueesRef.current) {
+          marqueesRef.current.style.transform = `translate3d(${targetX * 0.005}px, ${targetY * 0.005}px, 0)`;
+        }
       }
 
       animFrameId = requestAnimationFrame(updateParallax);
@@ -398,6 +443,35 @@ export default function Hero() {
           <div className="atmos-fog-1" />
           <div className="atmos-fog-2" />
           <div className="atmos-fog-3" />
+        </div>
+      </div>
+
+      {/* ── L3.5: Crossing Kinetic Diagonal Marquee Ribbons ── */}
+      <div ref={marqueesRef} className="hero-diagonal-marquees" aria-hidden="true">
+        {/* Ribbon 1: Slanted Top-Left to Bottom-Right (+18deg) — Name & Japanese Accents */}
+        <div ref={marquee1Ref} className="hero-marquee-ribbon ribbon-left-to-right">
+          <div className="hero-marquee-track track-left-to-right">
+            {HERO_MARQUEE_NAME.concat(HERO_MARQUEE_NAME, HERO_MARQUEE_NAME, HERO_MARQUEE_NAME).map((item, idx) => (
+              <span key={`hmn-${idx}`} className="hero-marquee-item">
+                <span className="hero-marquee-text-name">{item.text}</span>
+                {item.kanji && <span className="hero-marquee-kanji">{item.kanji}</span>}
+                <span className="hero-marquee-star">✦</span>
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Ribbon 2: Slanted Top-Right to Bottom-Left (-18deg) — Aesthetic Traditional Samurai Lore */}
+        <div ref={marquee2Ref} className="hero-marquee-ribbon ribbon-right-to-left">
+          <div className="hero-marquee-track track-right-to-left">
+            {HERO_MARQUEE_LORE.concat(HERO_MARQUEE_LORE, HERO_MARQUEE_LORE, HERO_MARQUEE_LORE).map((item, idx) => (
+              <span key={`hml-${idx}`} className="hero-marquee-item">
+                <span className="hero-marquee-text-lore">{item.text}</span>
+                {item.kanji && <span className="hero-marquee-kanji">{item.kanji}</span>}
+                <span className="hero-marquee-star">✦</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 

@@ -37,18 +37,16 @@ export default function MoonCanvas() {
     ctx.clearRect(0, 0, width, height);
 
     // Responsive scaling and positioning (diameter occupies 15% of viewport width)
+    // Responsive scaling and positioning (diameter occupies 15% of viewport width)
     const isMobile = width < 768;
     
     // Desktop diameter 15vw (radius 7.5vw), clamped between 180px and 280px diameter (90px and 140px radius)
     const tempRadius = width * 0.075;
     const moonRadius = isMobile ? width * 0.16 : Math.max(90, Math.min(140, tempRadius));
     
-    // Desktop Center Coordinates: cx = width * 0.14, cy = height * 0.14
-    const cx = isMobile ? width * 0.50 : width * 0.14;
-    const cy = isMobile ? height * 0.22 : height * 0.14;
-
-    // Light source angle (top-right direction)
-    const lightAngle = -0.58; // approx -33 degrees
+    // Desktop Center Coordinates: shifted down so it clears top header and sits in open sky
+    const cx = isMobile ? width * 0.50 : width * 0.16;
+    const cy = isMobile ? height * 0.26 : height * 0.22;
 
     // 1. Draw Background Shards (z > 1.5)
     shards.forEach((shard) => {
@@ -57,24 +55,24 @@ export default function MoonCanvas() {
       }
     });
 
-    // 2. Draw Solar Corona Eclipse Glow (radial, offset towards top-right, crimson red)
-    const pulse = Math.sin(frameCount * 0.01) * 0.02 + 0.16;
+    // 2. Draw Solar/Celestial Corona Glow (Full 360-degree radiant crimson aura)
+    const pulse = Math.sin(frameCount * 0.01) * 0.02 + 0.18;
     const glowGrad = ctx.createRadialGradient(
-      cx + moonRadius * 0.15,
-      cy - moonRadius * 0.15,
-      moonRadius * 0.6,
-      cx + moonRadius * 0.3,
-      cy - moonRadius * 0.3,
+      cx,
+      cy,
+      moonRadius * 0.7,
+      cx,
+      cy,
       moonRadius * 2.5
     );
-    glowGrad.addColorStop(0, `hsla(355, 95%, 52%, ${pulse * 0.75})`);
-    glowGrad.addColorStop(0.2, `hsla(355, 90%, 45%, ${pulse * 0.45})`);
-    glowGrad.addColorStop(0.5, `hsla(355, 80%, 25%, ${pulse * 0.15})`);
+    glowGrad.addColorStop(0, `hsla(355, 95%, 52%, ${pulse * 0.85})`);
+    glowGrad.addColorStop(0.25, `hsla(355, 90%, 45%, ${pulse * 0.5})`);
+    glowGrad.addColorStop(0.55, `hsla(355, 80%, 25%, ${pulse * 0.2})`);
     glowGrad.addColorStop(1, 'rgba(7, 7, 8, 0)');
 
     ctx.fillStyle = glowGrad;
     ctx.beginPath();
-    ctx.arc(cx, cy, moonRadius * 2.6, 0, Math.PI * 2);
+    ctx.arc(cx, cy, moonRadius * 2.5, 0, Math.PI * 2);
     ctx.fill();
 
     // 3. Draw Moon Body Sphere (Clipped to boundary)
@@ -83,22 +81,11 @@ export default function MoonCanvas() {
     ctx.arc(cx, cy, moonRadius, 0, Math.PI * 2);
     ctx.clip();
 
-    // Moon body base shading: Deep obsidian/black gradient
-    const bodyGrad = ctx.createRadialGradient(
-      cx - moonRadius * 0.2,
-      cy + moonRadius * 0.2,
-      moonRadius * 0.1,
-      cx,
-      cy,
-      moonRadius
-    );
-    bodyGrad.addColorStop(0, 'hsl(240, 10%, 4%)');
-    bodyGrad.addColorStop(0.7, 'hsl(240, 12%, 1.5%)');
-    bodyGrad.addColorStop(1, '#000000');
-    ctx.fillStyle = bodyGrad;
+    // Moon body base shading: Deep obsidian backdrop
+    ctx.fillStyle = '#0a0a0d';
     ctx.fill();
 
-    // 4. Draw Photographic Rotating Texture
+    // 4. Draw Photographic Rotating Moon Texture (Full 100% spherical visibility)
     if (isTouchOrReducedMotion) {
       rotationSpeedRef.current = 0.0003; // Low CPU fallback
     } else {
@@ -110,79 +97,69 @@ export default function MoonCanvas() {
     if (moonImage) {
       ctx.save();
       ctx.translate(cx, cy);
-      // Independent axial spin
       ctx.rotate(thetaVal);
-      // Draw texture
+      // Draw fully radiant photographic texture
       ctx.drawImage(moonImage, -moonRadius, -moonRadius, moonRadius * 2, moonRadius * 2);
       ctx.restore();
     }
 
-    // 5. Apply Static Shading Mask to create the crescent (Rotated Light Space)
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(lightAngle);
-
-    // Dark shadow path on the left side, terminator ellipse on the right
-    ctx.beginPath();
-    ctx.arc(0, 0, moonRadius + 2, Math.PI / 2, -Math.PI / 2, false);
-    ctx.ellipse(0, 0, moonRadius * 0.36, moonRadius + 2, 0, -Math.PI / 2, Math.PI / 2, false);
-    ctx.closePath();
-
-    // Fill shadow with soft gradient transitioning to light at the terminator
-    const shadowGrad = ctx.createLinearGradient(-moonRadius * 0.1, 0, moonRadius * 0.5, 0);
-    shadowGrad.addColorStop(0, 'rgba(7, 7, 8, 1.0)'); // Obsidian backdrop matching background
-    shadowGrad.addColorStop(0.4, 'rgba(7, 7, 8, 0.98)');
-    shadowGrad.addColorStop(0.85, 'rgba(7, 7, 8, 0.4)');
-    shadowGrad.addColorStop(1.0, 'rgba(7, 7, 8, 0.0)');
-    ctx.fillStyle = shadowGrad;
-    ctx.fill();
-
-    // Soft overlay to darken the overall moon features on the crescent transition zone
-    const overlayGrad = ctx.createRadialGradient(
-      moonRadius * 0.8,
-      -moonRadius * 0.2,
-      moonRadius * 0.1,
-      0,
-      0,
+    // 5. Subtle 3D Spherical Edge Falloff (Enhances spherical curvature without covering craters)
+    const sphereCurvature = ctx.createRadialGradient(
+      cx,
+      cy,
+      moonRadius * 0.65,
+      cx,
+      cy,
       moonRadius
     );
-    overlayGrad.addColorStop(0, 'rgba(255, 255, 255, 0.05)'); // subtle highlight
-    overlayGrad.addColorStop(0.3, 'rgba(243, 22, 41, 0.12)'); // subtle red atmospheric blend
-    overlayGrad.addColorStop(0.7, 'rgba(0, 0, 0, 0.5)'); // darken towards shadow
-    overlayGrad.addColorStop(1, 'rgba(0, 0, 0, 0.95)');
-    ctx.fillStyle = overlayGrad;
+    sphereCurvature.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    sphereCurvature.addColorStop(0.75, 'rgba(7, 7, 10, 0.12)');
+    sphereCurvature.addColorStop(0.95, 'rgba(7, 7, 10, 0.38)');
+    sphereCurvature.addColorStop(1, 'rgba(7, 7, 10, 0.65)');
+    ctx.fillStyle = sphereCurvature;
     ctx.beginPath();
-    ctx.arc(0, 0, moonRadius, 0, Math.PI * 2);
+    ctx.arc(cx, cy, moonRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle atmospheric red ambient tint across the sphere
+    const atmosRedTint = ctx.createRadialGradient(
+      cx + moonRadius * 0.2,
+      cy - moonRadius * 0.2,
+      moonRadius * 0.1,
+      cx,
+      cy,
+      moonRadius
+    );
+    atmosRedTint.addColorStop(0, 'rgba(255, 255, 255, 0.06)');
+    atmosRedTint.addColorStop(0.6, 'rgba(209, 26, 42, 0.08)');
+    atmosRedTint.addColorStop(1, 'rgba(209, 26, 42, 0.22)');
+    ctx.fillStyle = atmosRedTint;
+    ctx.beginPath();
+    ctx.arc(cx, cy, moonRadius, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore(); // Restore clipping boundary
 
-    // 6. Draw Outer Crescent Corona Glow (Outside clipping path for light bleed bloom)
+    // 6. Draw Full 360-Degree Radiant Rim Glow (Light Bleed Bloom)
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(lightAngle);
 
     // Soft outer crimson envelope
-    const outerHaloGrad = ctx.createLinearGradient(0, -moonRadius, 0, moonRadius);
-    outerHaloGrad.addColorStop(0, 'rgba(243, 22, 41, 0)');
-    outerHaloGrad.addColorStop(0.5, 'rgba(243, 22, 41, 0.55)');
-    outerHaloGrad.addColorStop(1, 'rgba(243, 22, 41, 0)');
-
-    ctx.strokeStyle = outerHaloGrad;
+    ctx.strokeStyle = 'rgba(243, 22, 41, 0.6)';
     ctx.lineWidth = isMobile ? 2.5 : 4;
-    ctx.shadowBlur = isMobile ? 6 : 10;
-    ctx.shadowColor = 'rgba(243, 22, 41, 0.65)';
+    ctx.shadowBlur = isMobile ? 8 : 14;
+    ctx.shadowColor = 'rgba(243, 22, 41, 0.85)';
     ctx.beginPath();
-    ctx.arc(0, 0, moonRadius + 0.5, -Math.PI / 2, Math.PI / 2);
+    ctx.arc(0, 0, moonRadius + 0.5, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Sharp white-hot inner terminator rim
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
-    ctx.lineWidth = 0.8;
-    ctx.shadowBlur = 3;
+    // Sharp celestial white-hot inner rim
+    ctx.strokeStyle = 'rgba(255, 240, 242, 0.8)';
+    ctx.lineWidth = 1;
+    ctx.shadowBlur = 5;
     ctx.shadowColor = '#ffffff';
     ctx.beginPath();
-    ctx.arc(0, 0, moonRadius, -Math.PI / 2, Math.PI / 2);
+    ctx.arc(0, 0, moonRadius, 0, Math.PI * 2);
     ctx.stroke();
 
     ctx.restore();

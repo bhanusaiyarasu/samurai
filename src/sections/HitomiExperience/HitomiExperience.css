@@ -1,6 +1,7 @@
 /* ==========================================================================
    HITOMI EXPERIENCE SECTION — THE EYE OF THE CRAFT (INSPIRATIONS)
    1080p Video Frame Scrubbing & 4 Movement Storytelling
+   Exact Match to Reference Layout
    ========================================================================== */
 
 :root {
@@ -40,18 +41,18 @@
   transform: translate(-50%, -50%);
   width: 75vw;
   height: 75vh;
-  background: radial-gradient(circle, rgba(209, 26, 42, 0.14) 0%, rgba(6, 6, 7, 0) 70%);
+  background: radial-gradient(circle, rgba(209, 26, 42, 0.12) 0%, rgba(6, 6, 7, 0) 70%);
   filter: blur(90px);
   pointer-events: none;
   z-index: 1;
 }
 
 /* --------------------------------------------------------------------------
-   Header Area (Unified Section 05 Layout)
+   Header Area (Exact Reference Layout Match)
    -------------------------------------------------------------------------- */
 .hitomi-header-wrapper {
   position: absolute;
-  top: 4vh;
+  top: 3.2vh;
   left: 0;
   width: 100%;
   padding: 0 40px;
@@ -66,95 +67,76 @@
   }
 }
 
-.hitomi-header-area {
-  position: relative;
+.hitomi-header-row {
   width: 100%;
-  height: clamp(80px, 12vh, 120px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   box-sizing: border-box;
 }
 
-.hitomi-meta-label {
-  position: absolute;
-  top: 3.5vh;
-  left: 0;
+.hitomi-header-left {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--hitomi-font-meta);
 }
 
-.hitomi-kanji-badge {
-  font-size: 0.85rem;
-  font-weight: 700;
+/* Small Red Boxed Kanji Stamp (四) */
+.hitomi-kanji-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(243, 22, 41, 0.75);
   color: var(--hitomi-crimson);
-  letter-spacing: 0.1em;
+  font-family: serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 2px;
+  user-select: none;
 }
 
-.hitomi-meta-label .meta-title {
-  font-size: clamp(0.75rem, 0.85vw, 0.85rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.3em;
-  color: rgba(255, 255, 255, 0.4);
+.hitomi-title-en {
+  font-family: var(--hitomi-font-body);
+  font-size: clamp(0.78rem, 0.88vw, 0.88rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: #ffffff;
   text-transform: uppercase;
+}
+
+.hitomi-title-jp {
+  font-family: var(--hitomi-font-body);
+  font-size: clamp(0.72rem, 0.82vw, 0.82rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(243, 22, 41, 0.88);
 }
 
 .hitomi-header-right {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: clamp(280px, 30vw, 450px);
-  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 32px);
 }
 
-.hitomi-header-num {
-  position: absolute;
-  top: -8vh;
-  right: 0;
-  font-family: var(--hitomi-font-headline);
-  font-size: clamp(12rem, 18vw, 22rem);
-  font-weight: 300;
-  line-height: 0.7;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.035);
-  letter-spacing: -0.05em;
-  pointer-events: none;
-  user-select: none;
-  z-index: 1;
-}
-
-.hitomi-header-subtext {
-  position: absolute;
-  top: 7vh;
-  right: 4vw;
+.hitomi-header-tag {
   font-family: var(--hitomi-font-body);
-  font-size: clamp(0.6rem, 0.75vw, 0.75rem);
+  font-size: clamp(0.68rem, 0.76vw, 0.78rem);
   font-weight: 500;
-  letter-spacing: 0.2em;
-  color: rgba(255, 255, 255, 0.35);
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.65);
   text-transform: uppercase;
-  z-index: 3;
   white-space: nowrap;
 }
 
+/* Single delicate horizontal red dashed divider directly beneath */
 .hitomi-header-divider {
   width: 100%;
   height: 1px;
-  border-bottom: 1.5px dashed rgba(243, 22, 41, 0.28);
-  margin-top: 1vh;
-}
-
-.hitomi-bg-circle {
-  position: absolute;
-  top: 18vh;
-  right: 14vw;
-  width: clamp(140px, 15vw, 190px);
-  height: clamp(140px, 15vw, 190px);
-  border-radius: 50%;
-  border: 1.5px solid rgba(243, 22, 41, 0.12);
-  pointer-events: none;
-  z-index: 1;
-  user-select: none;
+  border-bottom: 1px dashed rgba(243, 22, 41, 0.4);
+  margin-top: 14px;
 }
 
 /* --------------------------------------------------------------------------
@@ -181,12 +163,11 @@
 }
 
 /* --------------------------------------------------------------------------
-   Dual Text Columns (Left & Right with clear middle gap for the eyes)
+   Dual Text Columns (Left & Right Flanking the Eyes)
    -------------------------------------------------------------------------- */
 .hitomi-text-column {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
   width: clamp(300px, 28vw, 440px);
   z-index: 6;
   pointer-events: none;
@@ -204,12 +185,13 @@
   text-align: right;
 }
 
-/* Single Movement Card container */
+/* Single Movement Card container (Vertically Centered cleanly) */
 .hitomi-card {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
+  margin-top: -85px; /* Vertically centers card beside the eyes without transform conflict */
   will-change: transform, opacity, filter;
 }
 
@@ -225,7 +207,7 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: clamp(12px, 2vh, 20px);
+  margin-bottom: clamp(10px, 1.8vh, 18px);
 }
 
 .hitomi-stamp-wrap.hitomi-stamp-right {
@@ -269,6 +251,7 @@
   color: #ffffff;
   margin: 0;
   text-transform: uppercase;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
 }
 
 .hitomi-movement-headline .headline-line {
@@ -287,13 +270,47 @@
   font-size: clamp(0.95rem, 1.15vw, 1.25rem);
   font-weight: 300;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.88);
   margin: 0;
   letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
 .hitomi-movement-body .body-line {
   display: inline;
+}
+
+/* --------------------------------------------------------------------------
+   Bottom Navigation Cue (Matching Reference)
+   -------------------------------------------------------------------------- */
+.hitomi-bottom-cue {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.45;
+  transition: opacity 0.3s ease;
+}
+
+.hitomi-cue-dash {
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.hitomi-cue-label {
+  font-family: var(--hitomi-font-body);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.65);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* --------------------------------------------------------------------------

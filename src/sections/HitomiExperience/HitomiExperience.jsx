@@ -239,29 +239,33 @@ export default function HitomiExperience() {
         },
       });
 
-      // --- MOVEMENT 1 (0.02 - 0.22: UTSU / EVERY PIXEL ETCHED) ---
-      // Reveal: enters from bottom (y: 75 -> 0)
-      tl.to([m1LeftRef.current, m1RightRef.current], {
+      // --- MOVEMENT 1 (0.00 - 0.22: UTSU / EVERY PIXEL ETCHED) ---
+      // Reveal: enters from bottom (y: 60 -> 0)
+      tl.fromTo([m1LeftRef.current, m1RightRef.current], {
+        opacity: 0,
+        y: 60,
+        filter: 'blur(8px)',
+      }, {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.06,
+        duration: 0.05,
         ease: 'power2.out',
-      }, 0.02);
+      }, 0.00);
 
-      // Disappear: floats up and fades (y: 0 -> -75)
+      // Disappear: floats up and fades (y: 0 -> -60)
       tl.to(m1LeftRef.current, {
         opacity: 0,
-        x: -25,
-        y: -75,
+        x: -20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
       }, 0.18);
       tl.to(m1RightRef.current, {
         opacity: 0,
-        x: 25,
-        y: -75,
+        x: 20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
@@ -273,23 +277,23 @@ export default function HitomiExperience() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.06,
+        duration: 0.05,
         ease: 'power2.out',
       }, 0.26);
 
       // Disappear to top
       tl.to(m2LeftRef.current, {
         opacity: 0,
-        x: -25,
-        y: -75,
+        x: -20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
       }, 0.42);
       tl.to(m2RightRef.current, {
         opacity: 0,
-        x: 25,
-        y: -75,
+        x: 20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
@@ -301,23 +305,23 @@ export default function HitomiExperience() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.06,
+        duration: 0.05,
         ease: 'power2.out',
       }, 0.50);
 
       // Disappear to top
       tl.to(m3LeftRef.current, {
         opacity: 0,
-        x: -25,
-        y: -75,
+        x: -20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
       }, 0.66);
       tl.to(m3RightRef.current, {
         opacity: 0,
-        x: 25,
-        y: -75,
+        x: 20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
@@ -329,23 +333,23 @@ export default function HitomiExperience() {
         opacity: 1,
         y: 0,
         filter: 'blur(0px)',
-        duration: 0.06,
+        duration: 0.05,
         ease: 'power2.out',
       }, 0.74);
 
       // Disappear to top
       tl.to(m4LeftRef.current, {
         opacity: 0,
-        x: -25,
-        y: -75,
+        x: -20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
       }, 0.92);
       tl.to(m4RightRef.current, {
         opacity: 0,
-        x: 25,
-        y: -75,
+        x: 20,
+        y: -60,
         filter: 'blur(8px)',
         duration: 0.06,
         ease: 'power3.in',
@@ -363,26 +367,24 @@ export default function HitomiExperience() {
         {/* Background Atmospheric Red Glow */}
         <div className="hitomi-ambient-glow" />
 
-        {/* Section Header (Unified 05 Header matching site standard) */}
+        {/* Section Header (Exact Reference Match) */}
         <div className="hitomi-header-wrapper">
-          <div className="hitomi-header-area">
-            <div className="hitomi-meta-label">
-              <span className="hitomi-kanji-badge">瞳</span>
-              <span className="meta-title">— HITOMI 瞳に映る</span>
+          <div className="hitomi-header-row">
+            <div className="hitomi-header-left">
+              <span className="hitomi-kanji-stamp">四</span>
+              <span className="hitomi-title-en">HITOMI</span>
+              <span className="hitomi-title-jp">瞳に映る</span>
             </div>
 
             <div className="hitomi-header-right">
-              <span className="hitomi-header-num">05</span>
-              <span className="hitomi-header-subtext">INSPIRATIONS — FOUR REFLECTIONS</span>
+              <span className="hitomi-header-tag">INSPIRATIONS</span>
+              <span className="hitomi-header-tag">FOUR REFLECTIONS</span>
             </div>
           </div>
 
-          {/* Dotted header divider */}
+          {/* Clean delicate red dashed line */}
           <div className="hitomi-header-divider" />
         </div>
-
-        {/* Outline circle under 05 */}
-        <div className="hitomi-bg-circle" />
 
         {/* Center Canvas Stage (The Eye video frames) */}
         <div className="hitomi-canvas-wrapper">
@@ -481,6 +483,13 @@ export default function HitomiExperience() {
               ))}
             </h3>
           </div>
+        </div>
+
+        {/* Bottom Cue Indicator (Matching Reference Image) */}
+        <div className="hitomi-bottom-cue" aria-hidden="true">
+          <span className="hitomi-cue-dash" />
+          <span className="hitomi-cue-label">NEXT &nbsp; THE TIME</span>
+          <span className="hitomi-cue-dash" />
         </div>
       </div>
     </section>

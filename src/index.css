@@ -517,7 +517,8 @@ a, button {
 }
 
 /* --------------------------------------------------------------------------
-   Hero Tucked Corner Marquee Sashes (Framing Top-Right & Bottom-Left Corners)
+   Hero True Corner-to-Corner Diagonal Marquees
+   (Top-Left to Bottom-Right & Top-Right to Bottom-Left)
    -------------------------------------------------------------------------- */
 .hero-diagonal-marquees {
   position: absolute;
@@ -526,42 +527,38 @@ a, button {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  z-index: 4; /* Positioned cleanly behind foreground text and character */
+  z-index: 3; /* Positioned behind foreground portrait and text */
 }
 
 .hero-marquee-ribbon {
   position: absolute;
-  height: 42px;
+  top: 50%;
+  left: 50%;
+  width: 220vmax;
+  height: 46px;
   display: flex;
   align-items: center;
   white-space: nowrap;
   user-select: none;
   transform-origin: center center;
-  background: rgba(10, 8, 14, 0.72);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 1px solid rgba(209, 26, 42, 0.45);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65), 0 0 16px rgba(209, 26, 42, 0.22);
-  mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  background: linear-gradient(180deg, rgba(8, 8, 12, 0) 0%, rgba(12, 8, 14, 0.52) 50%, rgba(8, 8, 12, 0) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(209, 26, 42, 0.32);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
   will-change: transform;
 }
 
-/* Top-Right Corner Sash: Tucked diagonally across upper-right corner */
-.hero-corner-top-right {
-  top: clamp(60px, 8.5vh, 100px);
-  right: clamp(-90px, -7vw, -50px);
-  width: clamp(480px, 38vw, 700px);
-  transform: rotate(38deg);
+/* Ribbon 1: Exact Corner to Corner (Top-Left to Bottom-Right) */
+.ribbon-corner-tl-br {
+  transform: translate(-50%, -50%) rotate(var(--corner-angle, 29.5deg));
 }
 
-/* Bottom-Left Corner Sash: Tucked diagonally across lower-left corner */
-.hero-corner-bottom-left {
-  bottom: clamp(50px, 7vh, 90px);
-  left: clamp(-90px, -7vw, -50px);
-  width: clamp(480px, 38vw, 700px);
-  transform: rotate(38deg);
+/* Ribbon 2: Exact Corner to Corner (Top-Right to Bottom-Left) */
+.ribbon-corner-tr-bl {
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--corner-angle, 29.5deg)));
 }
 
 .hero-marquee-track {
@@ -570,14 +567,13 @@ a, button {
   will-change: transform;
 }
 
-/* Top-right ribbon scroll motion */
-.track-top-right {
-  animation: hero-corner-flow-1 32s linear infinite;
+/* Scroll motion along the diagonal */
+.track-tl-br {
+  animation: hero-corner-flow-1 45s linear infinite;
 }
 
-/* Bottom-left ribbon scroll motion */
-.track-bottom-left {
-  animation: hero-corner-flow-2 36s linear infinite;
+.track-tr-bl {
+  animation: hero-corner-flow-2 48s linear infinite;
 }
 
 @keyframes hero-corner-flow-1 {
@@ -593,10 +589,10 @@ a, button {
 .hero-marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 0 16px;
+  gap: 16px;
+  padding: 0 20px;
   font-family: var(--contact-font-serif, 'Cormorant Garamond', 'Cinzel', serif);
-  font-size: clamp(0.92rem, 1.15vw, 1.22rem);
+  font-size: clamp(0.95rem, 1.35vw, 1.45rem);
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -607,12 +603,12 @@ a, button {
 .hero-marquee-text-name {
   color: #ffffff;
   text-shadow: 0 0 14px rgba(255, 255, 255, 0.45);
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
-/* Lore Ribbon Styling: Refined wireframe outline */
+/* Lore Ribbon Styling: Refined wireframe and luminous text */
 .hero-marquee-text-lore {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.88);
   text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
   letter-spacing: 0.14em;
 }
@@ -620,38 +616,26 @@ a, button {
 .hero-marquee-kanji {
   color: #ff2038;
   font-family: 'Noto Serif JP', 'Cinzel', serif;
-  font-size: clamp(0.9rem, 1.1vw, 1.18rem);
+  font-size: clamp(0.92rem, 1.25vw, 1.32rem);
   font-weight: 800;
-  text-shadow: 0 0 12px rgba(255, 32, 56, 0.75);
+  text-shadow: 0 0 14px rgba(255, 32, 56, 0.75);
   letter-spacing: 0.08em;
 }
 
 .hero-marquee-star {
   color: rgba(209, 26, 42, 0.9);
-  font-size: 0.82rem;
-  margin: 0 6px;
+  font-size: 0.85rem;
+  margin: 0 8px;
 }
 
 @media (max-width: 768px) {
   .hero-marquee-ribbon {
-    height: 36px;
-  }
-  .hero-corner-top-right {
-    top: 50px;
-    right: -70px;
-    width: 360px;
-    transform: rotate(35deg);
-  }
-  .hero-corner-bottom-left {
-    bottom: 40px;
-    left: -70px;
-    width: 360px;
-    transform: rotate(35deg);
+    height: 38px;
   }
   .hero-marquee-item {
     font-size: 0.85rem;
-    gap: 10px;
-    padding: 0 12px;
+    gap: 12px;
+    padding: 0 14px;
   }
 }
 

@@ -67,6 +67,20 @@ export default function Hero() {
   const hasMovedRef = useRef(false);
   const mouseActiveRef = useRef(false);
 
+  // Dynamic Corner-to-Corner calculation for exact vertex alignment on all screen sizes
+  useEffect(() => {
+    const updateCornerAngle = () => {
+      const angle = (Math.atan2(window.innerHeight, window.innerWidth) * 180) / Math.PI;
+      if (containerRef.current) {
+        containerRef.current.style.setProperty('--corner-angle', `${angle.toFixed(2)}deg`);
+      }
+    };
+
+    updateCornerAngle();
+    window.addEventListener('resize', updateCornerAngle);
+    return () => window.removeEventListener('resize', updateCornerAngle);
+  }, []);
+
   useEffect(() => {
     // ── Reset Initial States ──
     gsap.set(glowRef.current, { opacity: 0, scale: 0.5 });
@@ -446,12 +460,12 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── L3.5: Tucked Corner Kinetic Marquee Sashes (Top-Right & Bottom-Left) ── */}
+      {/* ── L3.5: True Corner-to-Corner Kinetic Marquee Ribbons ── */}
       <div ref={marqueesRef} className="hero-diagonal-marquees" aria-hidden="true">
-        {/* Top-Right Corner Sash: Name & Japanese Accents */}
-        <div ref={marquee1Ref} className="hero-marquee-ribbon hero-corner-top-right">
-          <div className="hero-marquee-track track-top-right">
-            {HERO_MARQUEE_NAME.concat(HERO_MARQUEE_NAME, HERO_MARQUEE_NAME, HERO_MARQUEE_NAME).map((item, idx) => (
+        {/* Ribbon 1: Exact Top-Left to Bottom-Right */}
+        <div ref={marquee1Ref} className="hero-marquee-ribbon ribbon-corner-tl-br">
+          <div className="hero-marquee-track track-tl-br">
+            {HERO_MARQUEE_NAME.concat(HERO_MARQUEE_NAME, HERO_MARQUEE_NAME).map((item, idx) => (
               <span key={`hmn-${idx}`} className="hero-marquee-item">
                 <span className="hero-marquee-text-name">{item.text}</span>
                 {item.kanji && <span className="hero-marquee-kanji">{item.kanji}</span>}
@@ -461,10 +475,10 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Bottom-Left Corner Sash: Traditional Aesthetic Samurai Lore */}
-        <div ref={marquee2Ref} className="hero-marquee-ribbon hero-corner-bottom-left">
-          <div className="hero-marquee-track track-bottom-left">
-            {HERO_MARQUEE_LORE.concat(HERO_MARQUEE_LORE, HERO_MARQUEE_LORE, HERO_MARQUEE_LORE).map((item, idx) => (
+        {/* Ribbon 2: Exact Top-Right to Bottom-Left */}
+        <div ref={marquee2Ref} className="hero-marquee-ribbon ribbon-corner-tr-bl">
+          <div className="hero-marquee-track track-tr-bl">
+            {HERO_MARQUEE_LORE.concat(HERO_MARQUEE_LORE, HERO_MARQUEE_LORE).map((item, idx) => (
               <span key={`hml-${idx}`} className="hero-marquee-item">
                 <span className="hero-marquee-text-lore">{item.text}</span>
                 {item.kanji && <span className="hero-marquee-kanji">{item.kanji}</span>}

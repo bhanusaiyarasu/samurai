@@ -21,23 +21,64 @@
 }
 
 /* --------------------------------------------------------------------------
-   1. Kinetic Marquee Transition Strips
+   1. Kinetic Marquee Transition Strips — Editorial Dark Samurai Aesthetic
    -------------------------------------------------------------------------- */
 .marquee-ribbon-section {
   position: relative;
   width: 100%;
-  padding: 80px 0 100px;
-  background-color: #060607;
+  padding: 55px 0 65px;
+  background-color: #050506;
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  box-sizing: border-box;
 }
 
+/* Stylized Eye Top Hairline Divider */
+.marquee-top-divider {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  padding: 0 clamp(20px, 4vw, 60px);
+  box-sizing: border-box;
+}
+
+.marquee-divider-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(209, 26, 42, 0) 0%, rgba(209, 26, 42, 0.25) 50%, rgba(209, 26, 42, 0.45) 100%);
+}
+
+.marquee-top-divider .marquee-divider-line:last-child {
+  background: linear-gradient(90deg, rgba(209, 26, 42, 0.45) 0%, rgba(209, 26, 42, 0.25) 50%, rgba(209, 26, 42, 0) 100%);
+}
+
+.marquee-eye-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  cursor: default;
+  transition: transform 0.4s ease;
+}
+
+.marquee-eye-badge:hover {
+  transform: scale(1.15);
+}
+
+.marquee-eye-badge svg {
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(209, 26, 42, 0.55));
+}
+
+/* Ribbons Container & Tracks */
 .marquee-ribbon-container {
   position: relative;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 4px;
 }
 
 .marquee-track {
@@ -46,93 +87,174 @@
   display: flex;
   white-space: nowrap;
   user-select: none;
+  mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+}
+
+.marquee-scroll-wrap {
+  display: flex;
+  width: max-content;
+  will-change: transform;
 }
 
 .marquee-content {
   display: inline-flex;
   align-items: center;
-  gap: 36px;
-  animation: marquee-scroll-left 45s linear infinite;
+  gap: 32px;
+  animation: marquee-scroll-left 50s linear infinite;
   will-change: transform;
 }
 
 .marquee-content-reverse {
-  animation: marquee-scroll-right 45s linear infinite;
+  animation: marquee-scroll-right 50s linear infinite;
 }
 
 @keyframes marquee-scroll-left {
   0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(-33.333%, 0, 0); }
 }
 
 @keyframes marquee-scroll-right {
-  0% { transform: translate3d(-50%, 0, 0); }
+  0% { transform: translate3d(-33.333%, 0, 0); }
   100% { transform: translate3d(0, 0, 0); }
 }
 
+/* Typography for Tracks */
 .marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 36px;
+  gap: 32px;
   font-family: var(--contact-font-serif);
-  font-size: clamp(3.2rem, 5.5vw, 6.2rem);
-  font-weight: 700;
-  line-height: 1;
-  color: #ededed;
-  letter-spacing: -0.02em;
+  font-size: clamp(3.2rem, 5.8vw, 6.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
+  user-select: none;
 }
 
-.marquee-item-outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+/* Top Track: Subtle, delicate transparent outline */
+.marquee-item-top {
+  color: transparent !important;
+  -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.22);
+  text-stroke: 1.2px rgba(255, 255, 255, 0.22);
+  transition: -webkit-text-stroke 0.3s ease;
 }
 
-.marquee-separator {
-  font-size: clamp(1.2rem, 1.8vw, 2rem);
-  color: var(--contact-crimson);
+.marquee-item-top .marquee-separator {
+  color: rgba(209, 26, 42, 0.45);
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
 }
 
-/* Center Pill Button Anchor */
+/* Bottom Track: Low-contrast moody dark crimson */
+.marquee-item-bottom {
+  color: rgba(160, 20, 32, 0.28) !important;
+  -webkit-text-stroke: 1px rgba(209, 26, 42, 0.38);
+  text-stroke: 1px rgba(209, 26, 42, 0.38);
+  transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
+}
+
+.marquee-item-bottom .marquee-separator {
+  color: rgba(209, 26, 42, 0.35);
+  font-size: clamp(1rem, 1.5vw, 1.6rem);
+}
+
+/* Center Pill Anchor & Ambient Glow */
 .marquee-cta-anchor {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 5;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.marquee-pill-glow {
+  position: absolute;
+  width: 140%;
+  height: 250%;
+  top: -75%;
+  left: -20%;
+  background: radial-gradient(ellipse at center, rgba(209, 26, 42, 0.55) 0%, rgba(180, 20, 32, 0.2) 50%, transparent 75%);
+  filter: blur(28px);
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+  animation: pill-glow-breathe 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes pill-glow-breathe {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.95);
+    filter: blur(26px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.08);
+    filter: blur(34px);
+  }
+}
+
+/* Center Pill Button: Rich Vermilion Red with Dark Obsidian Typography */
 .marquee-cta-pill {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background-color: var(--contact-crimson);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  gap: 14px;
+  background: linear-gradient(135deg, #d41a2c 0%, #ba1323 100%);
+  color: #0d0204;
+  border: 1px solid rgba(255, 120, 135, 0.28);
   border-radius: 9999px;
-  padding: 18px 38px;
+  padding: 16px 36px;
   font-family: var(--contact-font-sans);
-  font-size: clamp(0.85rem, 1vw, 1.05rem);
-  font-weight: 600;
+  font-size: clamp(0.85rem, 0.95vw, 1.02rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(209, 26, 42, 0.45);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), 0 0 25px rgba(209, 26, 42, 0.45);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, background 0.3s ease;
   white-space: nowrap;
 }
 
 .marquee-cta-pill:hover {
-  background-color: var(--contact-crimson-bright);
-  transform: scale(1.04);
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.7), 0 0 35px rgba(209, 26, 42, 0.75);
+  background: linear-gradient(135deg, #e62035 0%, #c51526 100%);
+  transform: scale(1.05);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.85), 0 0 42px rgba(209, 26, 42, 0.85);
+  color: #000000;
+}
+
+.marquee-cta-pill .cta-text {
+  color: #0d0204;
+  transition: color 0.25s ease;
+}
+
+.marquee-cta-pill:hover .cta-text {
+  color: #000000;
 }
 
 .marquee-cta-pill .cta-arrow {
   font-size: 1.15rem;
-  transition: transform 0.25s ease;
+  font-weight: 800;
+  color: #0d0204;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
 }
 
 .marquee-cta-pill:hover .cta-arrow {
   transform: translate(3px, -3px);
+  color: #000000;
+}
+
+/* Bottom Divider Line */
+.marquee-bottom-divider {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.05) 20%, rgba(255, 255, 255, 0.05) 80%, transparent 100%);
+  margin-top: 24px;
 }
 
 /* --------------------------------------------------------------------------

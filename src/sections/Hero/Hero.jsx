@@ -483,14 +483,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── L2: Celestial Moon Layer ── */}
-      <div ref={moonRef} className="hero-layer hero-layer-moon">
-        <div ref={moonParallaxRef} className="moon-parallax-wrapper" style={{ width: '100%', height: '100%' }}>
-          <div className="moon-ambient-bloom" />
-          <MoonCanvas />
-        </div>
-      </div>
-
       {/* ── L3: Volumetric Clouds Overlay Layer (Layer B - Overlay) ── */}
       <div ref={cloudsOverlayRef} className="hero-layer hero-layer-clouds-overlay">
         <div ref={cloudsOverlayParallaxRef} className="clouds-overlay-parallax-wrapper">
@@ -514,7 +506,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ── L3.5: True Corner-to-Corner Kinetic Marquee Ribbons ── */}
+      {/* ── L3.2: True Corner-to-Corner Kinetic Marquee Ribbons (Under Moon Layer) ── */}
       <div ref={marqueesRef} className="hero-diagonal-marquees" aria-hidden="true">
         {/* Ribbon 1: Exact Top-Left to Bottom-Right */}
         <div ref={marquee1Ref} className="hero-marquee-ribbon ribbon-corner-tl-br">
@@ -540,6 +532,14 @@ export default function Hero() {
               </span>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* ── L3.5: Celestial Moon Layer (Rendered OVER diagonal marquees) ── */}
+      <div ref={moonRef} className="hero-layer hero-layer-moon">
+        <div ref={moonParallaxRef} className="moon-parallax-wrapper" style={{ width: '100%', height: '100%' }}>
+          <div className="moon-ambient-bloom" />
+          <MoonCanvas />
         </div>
       </div>
 

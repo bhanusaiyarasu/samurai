@@ -27,7 +27,7 @@ export default function MoonCanvas() {
   }, []);
 
   const thetaRef = useRef(0);
-  const rotationSpeedRef = useRef(0.08); // Start fast for spin-down entrance
+  const rotationSpeedRef = useRef(0.04); // Fast spin on initial entrance
 
   const draw = (ctx, frameCount, timestamp, dpr) => {
     const canvas = ctx.canvas;
@@ -86,10 +86,11 @@ export default function MoonCanvas() {
     ctx.fill();
 
     // 4. Draw Photographic Rotating Moon Texture (Full 100% spherical visibility)
+    // Faster, dynamic rotation speed (approx 10-12s full revolution)
     if (isTouchOrReducedMotion) {
-      rotationSpeedRef.current = 0.0003; // Low CPU fallback
+      rotationSpeedRef.current = 0.0035; // Responsive fallback
     } else {
-      rotationSpeedRef.current += (0.0008 - rotationSpeedRef.current) * 0.015;
+      rotationSpeedRef.current += (0.009 - rotationSpeedRef.current) * 0.025;
     }
     thetaRef.current += rotationSpeedRef.current;
     const thetaVal = thetaRef.current;

@@ -317,7 +317,7 @@ a, button {
 }
 
 .hero-layer-clouds-overlay {
-  z-index: 3; /* Layer 3: Volumetric clouds overlay layer */
+  z-index: 1; /* Layer 1: Volumetric clouds overlay layer */
   pointer-events: none;
   width: 100%;
   height: 100%;
@@ -331,7 +331,7 @@ a, button {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2; /* Layer 2: Detailed Moon Canvas */
+  z-index: 4; /* Layer 4: Celestial Moon floats above the diagonal marquees */
   pointer-events: none;
 }
 
@@ -607,7 +607,7 @@ a, button {
   height: 100%;
   overflow: hidden;
   pointer-events: none;
-  z-index: 3; /* Positioned behind foreground portrait and text */
+  z-index: 2; /* Layer 2: Positioned UNDER the celestial moon (z-index: 4) */
 }
 
 .hero-marquee-ribbon {

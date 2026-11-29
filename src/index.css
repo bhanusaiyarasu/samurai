@@ -748,7 +748,7 @@ a, button {
 
 .hero-neon-text {
   position: absolute;
-  top: 50%;
+  top: 30%;
   left: 52%;
   transform: translate(-50%, -50%);
   writing-mode: vertical-rl;

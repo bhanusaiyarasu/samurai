@@ -1,0 +1,426 @@
+/* ==========================================================================
+   OPENING STORY CARD (PROLOGUE // 序章)
+   Non-scroll-based cinematic dragon opening curtain leading into the Hero
+   ========================================================================== */
+
+.opening-card-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  background-color: #040406;
+  padding: clamp(10px, 1.8vw, 22px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.95s ease;
+}
+
+.opening-card-overlay.is-exiting {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: brightness(1.35) blur(4px);
+  pointer-events: none;
+}
+
+/* Editorial Story Card Container */
+.opening-card-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #060608;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.95),
+    inset 0 0 60px rgba(243, 22, 41, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Corner Katana Brackets */
+.opening-bracket {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.opening-bracket-tl {
+  top: 12px;
+  left: 12px;
+  border-top: 2px solid #ff2038;
+  border-left: 2px solid #ff2038;
+}
+
+.opening-bracket-tr {
+  top: 12px;
+  right: 12px;
+  border-top: 2px solid #ff2038;
+  border-right: 2px solid #ff2038;
+}
+
+.opening-bracket-bl {
+  bottom: 12px;
+  left: 12px;
+  border-bottom: 2px solid #ff2038;
+  border-left: 2px solid #ff2038;
+}
+
+.opening-bracket-br {
+  bottom: 12px;
+  right: 12px;
+  border-bottom: 2px solid #ff2038;
+  border-right: 2px solid #ff2038;
+}
+
+/* Video Background Layer */
+.opening-video-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background-color: #050507;
+}
+
+.opening-dragon-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  transform: scale(1.01);
+}
+
+/* Subtle Framing Vignette (keeps center dragon & fire completely unobstructed) */
+.opening-video-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 44%, transparent 32%, rgba(5, 5, 8, 0.65) 100%),
+    linear-gradient(180deg, rgba(4, 4, 6, 0.72) 0%, transparent 24%, transparent 62%, rgba(4, 4, 7, 0.94) 100%);
+  pointer-events: none;
+}
+
+/* Delicate Cinema Film Scanlines */
+.opening-video-scanlines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.018) 0px,
+    rgba(255, 255, 255, 0.018) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Crimson Flame Dissolve Overlay at 100% */
+.opening-crimson-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 32, 56, 0.45) 0%, rgba(209, 26, 42, 0.15) 60%, transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.opening-card-overlay.is-exiting .opening-crimson-flash {
+  opacity: 1;
+}
+
+/* Top Bar inside Story Card */
+.opening-card-top {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(18px, 3vw, 34px) clamp(20px, 3.4vw, 40px);
+}
+
+.opening-crest-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.opening-crest-img {
+  width: clamp(32px, 2.5vw, 42px);
+  height: clamp(32px, 2.5vw, 42px);
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 32, 56, 0.55));
+}
+
+.opening-chapter-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opening-chapter-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(0.72rem, 0.95vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: #ffffff;
+}
+
+.opening-chapter-sub {
+  font-family: var(--font-body, 'Ranade', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(255, 32, 56, 0.9);
+  text-transform: uppercase;
+}
+
+.opening-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.opening-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 8, 12, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-body, 'Ranade', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.opening-ctrl-btn:hover {
+  border-color: rgba(255, 32, 56, 0.85);
+  color: #ffffff;
+  background: rgba(209, 26, 42, 0.22);
+  box-shadow: 0 0 20px rgba(255, 32, 56, 0.28);
+}
+
+.opening-skip-btn {
+  border-color: rgba(255, 32, 56, 0.45);
+}
+
+.audio-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.audio-dot.active {
+  background: #ff2038;
+  box-shadow: 0 0 8px #ff2038;
+}
+
+/* Lower Story Card Typography & Loader Footer */
+.opening-card-bottom {
+  position: relative;
+  z-index: 5;
+  padding: clamp(20px, 3.2vw, 38px) clamp(20px, 3.4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vh, 26px);
+}
+
+.opening-story-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 640px;
+}
+
+.opening-lore-eyebrow {
+  font-family: var(--font-body, 'Ranade', sans-serif);
+  font-size: clamp(0.62rem, 0.85vw, 0.74rem);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #ff2038;
+  text-shadow: 0 0 14px rgba(255, 32, 56, 0.55);
+  margin: 0;
+}
+
+.lore-sep {
+  margin: 0 6px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.opening-story-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.65rem, 3.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #ffffff;
+  line-height: 1.05;
+  margin: 0;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.opening-story-tagline {
+  font-family: 'Cormorant Garamond', 'Cinzel', serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: rgba(235, 235, 242, 0.78);
+  margin: 0;
+}
+
+/* Loader Meta + Katana Progress Bar */
+.opening-loader-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.opening-loader-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.opening-phase-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body, 'Ranade', sans-serif);
+  font-size: clamp(0.62rem, 0.85vw, 0.75rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.phase-kanji {
+  color: #ff2038;
+  font-weight: 700;
+}
+
+.phase-divider {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.phase-label {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
+}
+
+.opening-percent-readout {
+  font-family: 'Cinzel', serif;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.percent-digits {
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 22px rgba(255, 32, 56, 0.45);
+}
+
+.percent-symbol {
+  font-size: clamp(0.85rem, 1.2vw, 1.05rem);
+  font-weight: 700;
+  color: #ff2038;
+}
+
+.opening-progress-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: visible;
+}
+
+.opening-progress-fill {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #990c1a 0%, #f31629 65%, #ff6a78 100%);
+  box-shadow: 0 0 14px rgba(243, 22, 41, 0.85);
+  transition: width 0.08s linear;
+}
+
+.opening-progress-spark {
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px 2px #ff2038, 0 0 20px 4px rgba(255, 32, 56, 0.75);
+}
+
+/* Mobile Responsive Refinements */
+@media (max-width: 768px) {
+  .opening-card-overlay {
+    padding: 8px;
+  }
+
+  .opening-card-frame {
+    border-radius: 8px;
+  }
+
+  .opening-chapter-sub {
+    display: none;
+  }
+
+  .opening-ctrl-btn {
+    padding: 7px 11px;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .opening-story-tagline {
+    display: none;
+  }
+
+  .opening-phase-status {
+    gap: 6px;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+  }
+
+  .phase-divider {
+    display: none;
+  }
+
+  .phase-kanji {
+    display: none;
+  }
+}

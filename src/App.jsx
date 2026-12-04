@@ -1,5 +1,6 @@
-import React from 'react';
+import { useState } from 'react';
 import Header from './components/common/Header';
+import OpeningCard from './sections/OpeningCard/OpeningCard';
 import Hero from './sections/Hero/Hero';
 import Manifesto from './sections/Manifesto/Manifesto';
 import KatanaExperience from './sections/KatanaExperience/KatanaExperience';
@@ -10,11 +11,20 @@ import HitomiExperience from './sections/HitomiExperience/HitomiExperience';
 import Contact from './sections/Contact/Contact';
 
 function App() {
+  const [introStartedExit, setIntroStartedExit] = useState(false);
+  const [introRemoved, setIntroRemoved] = useState(false);
+
   return (
     <>
+      {!introRemoved && (
+        <OpeningCard
+          onRevealStart={() => setIntroStartedExit(true)}
+          onComplete={() => setIntroRemoved(true)}
+        />
+      )}
       <Header />
       <main>
-        <Hero />
+        <Hero introReady={introStartedExit} />
         <Manifesto />
         <KatanaExperience />
         <About />

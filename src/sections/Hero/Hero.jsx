@@ -25,7 +25,7 @@ const HERO_MARQUEE_LORE = [
   { text: 'CRAFT TRANSCENDS REALITY', kanji: '神髄探求' },
 ];
 
-export default function Hero() {
+export default function Hero({ introReady = true }) {
   const containerRef = useRef(null);
   const glowRef = useRef(null);
   const glowParallaxRef = useRef(null);
@@ -46,6 +46,7 @@ export default function Hero() {
   const haloRef = useRef(null);
   const calligraphyRef = useRef(null);
   const bottomNameRef = useRef(null);
+  const entranceTlRef = useRef(null);
 
   const mouseRef = useRef({ x: 0, y: 0 });
   const currentParallaxRef = useRef({
@@ -116,10 +117,12 @@ export default function Hero() {
       gsap.set(heroTextElements, { opacity: 0 });
     }
 
-    // ── GSAP Entrance Timeline ──
+    // ── GSAP Entrance Timeline (paused until OpeningCard completes reveal) ──
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
+      paused: !introReady,
     });
+    entranceTlRef.current = tl;
 
     tl.to(
       particlesRef.current,
@@ -371,10 +374,17 @@ export default function Hero() {
       );
 
     return () => {
+      entranceTlRef.current = null;
       tl.kill();
       scrollTl.kill();
     };
   }, []);
+
+  useEffect(() => {
+    if (introReady && entranceTlRef.current) {
+      entranceTlRef.current.play(0);
+    }
+  }, [introReady]);
 
   useEffect(() => {
     const handleMouseMove = (e) => {

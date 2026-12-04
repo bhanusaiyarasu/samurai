@@ -14,6 +14,7 @@ dist-ssr
 
 # Video raw files
 *.mp4
+!public/opening-dragon.mp4
 
 # Editor directories and files
 .vscode/*

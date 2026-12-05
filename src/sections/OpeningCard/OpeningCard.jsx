@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import './OpeningCard.css';
 
+const VIDEO_PLAYBACK_SPEED = 1.65; // Snappier ~6.7s dragon awakening instead of 11.2s
+
 const STORY_PHASES = [
   { max: 28, label: 'SUMMONING THE OBSIDIAN DRAGON', kanji: '龍の覚醒' },
   { max: 64, label: 'IGNITING CRIMSON STEEL', kanji: '紅蓮の炎' },
@@ -77,6 +79,7 @@ export default function OpeningCard({ onRevealStart, onComplete }) {
       if (!video || playAttempted || prefersReducedMotion) return;
       playAttempted = true;
       video.muted = true;
+      video.playbackRate = VIDEO_PLAYBACK_SPEED;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
@@ -174,7 +177,13 @@ export default function OpeningCard({ onRevealStart, onComplete }) {
             muted={isMuted}
             playsInline
             preload="auto"
-            onPlaying={() => setVideoPlaying(true)}
+            onLoadedMetadata={(e) => {
+              e.currentTarget.playbackRate = VIDEO_PLAYBACK_SPEED;
+            }}
+            onPlaying={(e) => {
+              e.currentTarget.playbackRate = VIDEO_PLAYBACK_SPEED;
+              setVideoPlaying(true);
+            }}
             onError={() => {
               setVideoFailed(true);
               fallbackStartRef.current = performance.now();

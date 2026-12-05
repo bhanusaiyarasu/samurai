@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Save crawl budget by excluding individual scroll-scrub frame slices
+Disallow: /frames/
+Disallow: /hitomi_frames/
+Disallow: /kitsune_frames/
+
+Sitemap: https://bhanusaiyarasu.onrender.com/sitemap.xml

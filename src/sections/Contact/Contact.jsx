@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import AuroraCanvas from './AuroraCanvas';
@@ -209,7 +209,7 @@ export default function Contact() {
               <a
                 href="https://linkedin.com/in/bhanusaiyarasu"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="channel-row"
               >
                 <span className="channel-label">LINKEDIN</span>
@@ -221,7 +221,7 @@ export default function Contact() {
               <a
                 href="https://github.com/bhanusaiyarasu"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="channel-row"
               >
                 <span className="channel-label">GITHUB</span>
@@ -233,7 +233,7 @@ export default function Contact() {
               <a
                 href="https://cyvoryx.onrender.com"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="channel-row"
               >
                 <span className="channel-label">CYVORYX</span>

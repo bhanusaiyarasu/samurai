@@ -238,7 +238,7 @@ export default function OpeningCard({ onRevealStart, onComplete }) {
             <p className="opening-lore-eyebrow">
               闇より目覚めし龍 <span className="lore-sep">•</span> AWAKENING OF THE CODE BLADESMITH
             </p>
-            <h1 className="opening-story-title">Y. BHANU SAI</h1>
+            <p className="opening-story-title">Y. BHANU SAI</p>
             <p className="opening-story-tagline">
               A chronicle of precision engineering, kinetic craft &amp; relentless mastery.
             </p>

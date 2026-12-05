@@ -1,18 +1,42 @@
-# React + Vite
+# Y. Bhanu Sai (Bhanu Sai Yarasu) — Samurai Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **Live Portfolio:** [bhanusaiyarasu.onrender.com](https://bhanusaiyarasu.onrender.com)  
+> **GitHub:** [@bhanusaiyarasu](https://github.com/bhanusaiyarasu)  
+> **LinkedIn:** [linkedin.com/in/bhanusaiyarasu](https://linkedin.com/in/bhanusaiyarasu)  
+> **Freelance Platform:** [Cyvoryx](https://cyvoryx.onrender.com)
 
-Currently, two official plugins are available:
+Official interactive portfolio of **Y. Bhanu Sai (Bhanu Sai Yarasu)** — Frontend Developer, Playwright QA Test Automation Engineer, and AI Explorer based in **Andhra Pradesh, India**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Key Architecture & Craft
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Prologue Dragon Opening Card** — Non-scroll-based `00% → 100%` cinematic opening theme leading seamlessly into the hero stage.
+- **Kinetic Samurai UI** — Interactive WebP frame-sequence scrubbing (`Katana`, `Kitsune`, `Hitomi`), canvas moon & particle engines, and custom GSAP ScrollTrigger choreography.
+- **Performance Engineered** — Progressive viewport-aware sequence loading (`useSequenceFrames`), WebP media compression, demand-driven `requestAnimationFrame` loops, and GPU-composited animations.
+- **Technical Stack** — `React 19`, `Vite`, `GSAP`, `Playwright`, `TypeScript`, `HTML5 Canvas`, and `CSS3`.
 
-Note: This will impact Vite dev & build performances.
+---
 
-## Expanding the ESLint configuration
+## Local Development
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Build production bundle (`dist/`):
+
+```bash
+npm run build
+```
+
+---
+
+## Connect with Y. Bhanu Sai
+
+- **Portfolio:** https://bhanusaiyarasu.onrender.com
+- **GitHub:** https://github.com/bhanusaiyarasu
+- **LinkedIn:** https://linkedin.com/in/bhanusaiyarasu
+- **Cyvoryx:** https://cyvoryx.onrender.com
+- **Email:** bhanusaiyarasu07@gmail.com

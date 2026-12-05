@@ -618,9 +618,10 @@ export default function Hero({ introReady = true }) {
       </div>
 
       {/* ── L4.5: Bottom Big Outline Name Bar (runs straight across bottom of section, under portrait) ── */}
-      <div ref={bottomNameRef} className="hero-bottom-name-bar" aria-label="Y.BHANU SAI">
+      <div ref={bottomNameRef} className="hero-bottom-name-bar">
         <h1 className="hero-bottom-name-text">
           Y.BHANU SAI
+          <span className="sr-only"> (Bhanu Sai Yarasu) — Frontend Developer &amp; QA Test Automation Engineer</span>
         </h1>
       </div>
     </section>

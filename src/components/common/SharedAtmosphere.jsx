@@ -85,14 +85,14 @@ export default function SharedAtmosphere() {
       {/* ── L1: Sky Clouds Environmental Layer (Layer A - Deep) ── */}
       <div className="shared-layer shared-layer-clouds-deep">
         <div ref={cloudsParallaxRef} className="clouds-parallax-wrapper">
-          <img src="/sky.png" alt="Atmospheric Clouds Deep" className="atmos-clouds-img" />
+          <img src="/sky.webp" alt="Atmospheric Clouds Deep" className="atmos-clouds-img" loading="lazy" decoding="async" />
         </div>
       </div>
 
       {/* ── L3: Volumetric Clouds Overlay Layer (Layer B - Overlay) ── */}
       <div className="shared-layer shared-layer-clouds-overlay">
         <div ref={cloudsOverlayParallaxRef} className="clouds-overlay-parallax-wrapper">
-          <img src="/sky.png" alt="Atmospheric Clouds Volumetric Overlay" className="atmos-clouds-overlay-img" />
+          <img src="/sky.webp" alt="Atmospheric Clouds Volumetric Overlay" className="atmos-clouds-overlay-img" loading="lazy" decoding="async" />
         </div>
       </div>
 

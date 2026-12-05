@@ -41,8 +41,7 @@
   transform: translate(-50%, -50%);
   width: 75vw;
   height: 75vh;
-  background: radial-gradient(circle, rgba(209, 26, 42, 0.12) 0%, rgba(6, 6, 7, 0) 70%);
-  filter: blur(90px);
+  background: radial-gradient(circle, rgba(209, 26, 42, 0.12) 0%, rgba(209, 26, 42, 0.04) 40%, rgba(6, 6, 7, 0) 72%);
   pointer-events: none;
   z-index: 1;
 }
@@ -192,7 +191,7 @@
   left: 0;
   width: 100%;
   margin-top: -85px; /* Vertically centers card beside the eyes without transform conflict */
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .hitomi-card-right {

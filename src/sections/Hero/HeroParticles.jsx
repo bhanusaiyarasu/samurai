@@ -1,8 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useCanvas } from '../../hooks/useCanvas';
 import { useDeviceFallback } from '../../hooks/useDeviceFallback';
 
-export default function HeroParticles() {
+export default function HeroParticles({ paused = false }) {
   const isTouchOrReducedMotion = useDeviceFallback();
   
   // Track cursor position in refs to avoid component re-renders
@@ -120,18 +120,20 @@ export default function HeroParticles() {
         p.x = Math.random() * width;
       }
 
-      // 4. Draw Particle
-      ctx.fillStyle = `rgba(243, 22, 41, ${p.alpha})`;
-      ctx.shadowBlur = 4;
-      ctx.shadowColor = 'rgba(243, 22, 41, 0.4)';
+      // 4. Draw Particle (Fast halo + core without costly canvas shadowBlur)
+      ctx.fillStyle = `rgba(243, 22, 41, ${p.alpha * 0.25})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 2.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = `rgba(255, 64, 80, ${p.alpha})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fill();
-      ctx.shadowBlur = 0; // Reset canvas shadow blur for efficiency
     });
   };
 
-  const { canvasRef } = useCanvas(draw);
+  const { canvasRef } = useCanvas(draw, { paused, maxDpr: 1.5 });
 
   return (
     <canvas 

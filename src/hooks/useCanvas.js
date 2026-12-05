@@ -1,28 +1,24 @@
 import { useEffect, useRef, useCallback, useState } from 'react';
 
 /**
- * useCanvas - A production-grade, highly optimized React hook for HTML5 Canvas engines.
- * Manages requestAnimationFrame cycles, starting/stopping loops, window resizes, and High-DPI (Retina) screen scaling.
- *
- * @param {Function} draw - The animation loop callback: (context, frameCount, timestamp, dpr)
- * @param {Object} options - Optional configuration parameters
- * @param {boolean} [options.autoStart=true] - Whether the animation loop starts automatically
- * @param {Function} [options.onResize] - Custom callback fired immediately after a canvas resize event: (canvas, context, dpr)
- * @returns {Object} { canvasRef, start, stop, isRunning }
+ * useCanvas - Visibility-aware, High-DPI React hook for HTML5 Canvas engines.
+ * Automatically pauses requestAnimationFrame when off-screen, hidden tab, or explicitly paused.
  */
 export function useCanvas(draw, options = {}) {
-  const { autoStart = true, onResize } = options;
-  
+  const { autoStart = true, paused = false, pauseOffscreen = true, maxDpr = 1.5, onResize } = options;
+
   const canvasRef = useRef(null);
   const drawRef = useRef(draw);
   const onResizeRef = useRef(onResize);
   const animationIdRef = useRef(null);
   const frameCountRef = useRef(0);
-  const isRunningRef = useRef(autoStart);
-  
-  const [isRunning, setIsRunning] = useState(autoStart);
+  const dprRef = useRef(Math.min(window.devicePixelRatio || 1, maxDpr));
+  const isVisibleRef = useRef(true);
+  const pausedRef = useRef(paused);
+  const isRunningRef = useRef(false);
 
-  // Keep draw and onResize refs fresh to prevent restarting loop on consumer re-renders
+  const [isRunning, setIsRunning] = useState(false);
+
   useEffect(() => {
     drawRef.current = draw;
   }, [draw]);
@@ -31,9 +27,6 @@ export function useCanvas(draw, options = {}) {
     onResizeRef.current = onResize;
   }, [onResize]);
 
-  /**
-   * Resizes the canvas to match its client dimensions, accounts for window.devicePixelRatio
-   */
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -41,17 +34,16 @@ export function useCanvas(draw, options = {}) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    dprRef.current = dpr;
     const rect = canvas.getBoundingClientRect();
     const width = Math.floor(rect.width);
     const height = Math.floor(rect.height);
 
-    // Only update canvas dimensions if client bounds have changed
-    if (canvas.width !== width * dpr || canvas.height !== height * dpr) {
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      
-      // Reset transform and scale to normalize high-DPI scaling
+    if (width > 0 && height > 0 && (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr))) {
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.scale(dpr, dpr);
 
@@ -59,13 +51,14 @@ export function useCanvas(draw, options = {}) {
         onResizeRef.current(canvas, ctx, dpr);
       }
     }
-  }, []);
+  }, [maxDpr]);
 
-  /**
-   * Main requestAnimationFrame render loop
-   */
-  const render = useCallback((timestamp) => {
-    if (!isRunningRef.current) return;
+  const render = useCallback(function loop(timestamp) {
+    if (!isRunningRef.current || pausedRef.current || !isVisibleRef.current || document.hidden) {
+      isRunningRef.current = false;
+      animationIdRef.current = null;
+      return;
+    }
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -73,32 +66,22 @@ export function useCanvas(draw, options = {}) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = window.devicePixelRatio || 1;
     frameCountRef.current += 1;
-
-    // Execute drawing callback
     if (drawRef.current) {
-      drawRef.current(ctx, frameCountRef.current, timestamp, dpr);
+      drawRef.current(ctx, frameCountRef.current, timestamp, dprRef.current);
     }
 
-    animationIdRef.current = requestAnimationFrame(render);
+    animationIdRef.current = requestAnimationFrame(loop);
   }, []);
 
-  /**
-   * Starts the animation loop if it is currently stopped
-   */
   const start = useCallback(() => {
-    if (isRunningRef.current) return;
+    if (isRunningRef.current || pausedRef.current || !isVisibleRef.current || document.hidden) return;
     isRunningRef.current = true;
     setIsRunning(true);
     animationIdRef.current = requestAnimationFrame(render);
   }, [render]);
 
-  /**
-   * Cancels the active animation frame and stops the loop
-   */
   const stop = useCallback(() => {
-    if (!isRunningRef.current) return;
     isRunningRef.current = false;
     setIsRunning(false);
     if (animationIdRef.current) {
@@ -107,24 +90,56 @@ export function useCanvas(draw, options = {}) {
     }
   }, []);
 
-  // Set up resize tracking and start the initial render loop
   useEffect(() => {
+    pausedRef.current = paused;
+    if (paused) {
+      stop();
+    } else if (autoStart) {
+      start();
+    }
+  }, [paused, autoStart, start, stop]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
     handleResize();
     window.addEventListener('resize', handleResize);
 
-    if (autoStart) {
-      isRunningRef.current = true;
-      setIsRunning(true);
-      animationIdRef.current = requestAnimationFrame(render);
+    const onVisibilityChange = () => {
+      if (document.hidden) {
+        stop();
+      } else if (autoStart) {
+        start();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    let observer = null;
+    if (pauseOffscreen && canvas && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isVisibleRef.current = entry.isIntersecting;
+          if (entry.isIntersecting && autoStart) {
+            start();
+          } else {
+            stop();
+          }
+        },
+        { rootMargin: '150px 0px', threshold: 0.01 }
+      );
+      observer.observe(canvas);
+    }
+
+    if (autoStart && !pausedRef.current) {
+      start();
     }
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      if (animationIdRef.current) {
-        cancelAnimationFrame(animationIdRef.current);
-      }
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      if (observer) observer.disconnect();
+      stop();
     };
-  }, [autoStart, handleResize, render]);
+  }, [autoStart, pauseOffscreen, handleResize, start, stop]);
 
   return {
     canvasRef,

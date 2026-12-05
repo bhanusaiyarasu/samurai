@@ -288,9 +288,8 @@ a, button {
   width: 800px;
   height: 800px;
   border-radius: 50%;
-  background: radial-gradient(circle, var(--color-accent-muted) 0%, transparent 70%);
-  filter: blur(100px);
-  opacity: 0.15;
+  background: radial-gradient(circle, var(--color-accent-muted) 0%, rgba(69, 8, 14, 0.25) 45%, transparent 72%);
+  opacity: 0.16;
   pointer-events: none;
   left: 20%;
   top: 10%;
@@ -346,12 +345,11 @@ a, button {
   position: absolute;
   top: 22vh;
   left: 16vw;
-  width: clamp(200px, 18vw, 320px);
-  height: clamp(200px, 18vw, 320px);
+  width: clamp(240px, 22vw, 380px);
+  height: clamp(240px, 22vw, 380px);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(243, 22, 41, 0.45) 0%, rgba(243, 22, 41, 0.12) 50%, transparent 75%);
-  filter: blur(45px);
+  background: radial-gradient(circle, rgba(243, 22, 41, 0.36) 0%, rgba(243, 22, 41, 0.1) 48%, transparent 75%);
   opacity: 0.55;
   z-index: 1; /* Render behind MoonCanvas */
   pointer-events: none;
@@ -455,7 +453,7 @@ a, button {
   object-fit: cover;
   opacity: 0.65;
   mix-blend-mode: screen;
-  filter: blur(4px) brightness(1.25) contrast(1.18) saturate(1.15);
+  filter: brightness(1.22) contrast(1.16) saturate(1.12);
   mask-image: radial-gradient(
     circle at 50% 50%,
     rgba(255,255,255,1) 0%,
@@ -527,7 +525,6 @@ a, button {
 .atmos-fog-3 {
   position: absolute;
   border-radius: 50%;
-  filter: blur(60px);
   opacity: 0.16;
   mix-blend-mode: screen;
   will-change: transform;
@@ -621,11 +618,9 @@ a, button {
   white-space: nowrap;
   user-select: none;
   transform-origin: center center;
-  background: linear-gradient(180deg, rgba(8, 8, 12, 0) 0%, rgba(12, 8, 14, 0.52) 50%, rgba(8, 8, 12, 0) 100%);
+  background: linear-gradient(180deg, rgba(8, 8, 12, 0.1) 0%, rgba(10, 7, 13, 0.72) 50%, rgba(8, 8, 12, 0.1) 100%);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(209, 26, 42, 0.32);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
   mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
   will-change: transform;

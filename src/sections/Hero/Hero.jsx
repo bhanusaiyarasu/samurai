@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import HeroParticles from './HeroParticles';
 import HeroContent from './HeroContent';
 import MoonCanvas from './MoonCanvas';
@@ -47,6 +47,7 @@ export default function Hero({ introReady = true }) {
   const calligraphyRef = useRef(null);
   const bottomNameRef = useRef(null);
   const entranceTlRef = useRef(null);
+  const hasStartedEntranceRef = useRef(false);
 
   const mouseRef = useRef({ x: 0, y: 0 });
   const currentParallaxRef = useRef({
@@ -117,10 +118,10 @@ export default function Hero({ introReady = true }) {
       gsap.set(heroTextElements, { opacity: 0 });
     }
 
-    // ── GSAP Entrance Timeline (paused until OpeningCard completes reveal) ──
+    // ── GSAP Entrance Timeline (paused initially; triggered when introReady becomes true) ──
     const tl = gsap.timeline({
       defaults: { ease: 'power3.out' },
-      paused: !introReady,
+      paused: true,
     });
     entranceTlRef.current = tl;
 
@@ -381,101 +382,133 @@ export default function Hero({ introReady = true }) {
   }, []);
 
   useEffect(() => {
-    if (introReady && entranceTlRef.current) {
+    if (introReady && !hasStartedEntranceRef.current && entranceTlRef.current) {
+      hasStartedEntranceRef.current = true;
       entranceTlRef.current.play(0);
     }
   }, [introReady]);
 
   useEffect(() => {
+    const heroEl = containerRef.current;
+    let isHeroVisible = true;
+    let animFrameId = null;
+
+    const lerp = (start, end, amt) => (1 - amt) * start + amt * end;
+
+    const updateParallax = () => {
+      animFrameId = null;
+      if (!isHeroVisible || !hasMovedRef.current || !mouseActiveRef.current) return;
+
+      const targetX = mouseRef.current.x;
+      const targetY = mouseRef.current.y;
+
+      const glowTargetX = targetX * -0.01;
+      const glowTargetY = targetY * -0.01;
+      const cloudsTargetX = targetX * 0.004; // Parallax Layer A: 0.004
+      const cloudsTargetY = targetY * 0.004;
+      const cloudsOverlayTargetX = targetX * 0.016; // Parallax Layer B: 0.016
+      const cloudsOverlayTargetY = targetY * 0.016;
+      const moonTargetX = targetX * 0.01;
+      const moonTargetY = targetY * 0.01;
+      const particlesTargetX = targetX * 0.04;
+      const particlesTargetY = targetY * 0.04;
+      const contentTargetX = targetX * 0.01;
+      const contentTargetY = targetY * 0.01;
+      const portraitTargetX = targetX * 0.02;
+      const portraitTargetY = targetY * 0.02;
+      const bottomNameTargetX = targetX * 0.008;
+
+      const cp = currentParallaxRef.current;
+      cp.glowX = lerp(cp.glowX, glowTargetX, 0.08);
+      cp.glowY = lerp(cp.glowY, glowTargetY, 0.08);
+      cp.cloudsX = lerp(cp.cloudsX, cloudsTargetX, 0.08);
+      cp.cloudsY = lerp(cp.cloudsY, cloudsTargetY, 0.08);
+      cp.cloudsOverlayX = lerp(cp.cloudsOverlayX, cloudsOverlayTargetX, 0.08);
+      cp.cloudsOverlayY = lerp(cp.cloudsOverlayY, cloudsOverlayTargetY, 0.08);
+      cp.moonX = lerp(cp.moonX, moonTargetX, 0.08);
+      cp.moonY = lerp(cp.moonY, moonTargetY, 0.08);
+      cp.particlesX = lerp(cp.particlesX, particlesTargetX, 0.08);
+      cp.particlesY = lerp(cp.particlesY, particlesTargetY, 0.08);
+      cp.contentX = lerp(cp.contentX, contentTargetX, 0.08);
+      cp.contentY = lerp(cp.contentY, contentTargetY, 0.08);
+      cp.portraitX = lerp(cp.portraitX, portraitTargetX, 0.08);
+      cp.portraitY = lerp(cp.portraitY, portraitTargetY, 0.08);
+      cp.bottomNameX = lerp(cp.bottomNameX, bottomNameTargetX, 0.08);
+
+      if (glowParallaxRef.current) {
+        glowParallaxRef.current.style.transform = `translate3d(${cp.glowX}px, ${cp.glowY}px, 0)`;
+      }
+      if (cloudsParallaxRef.current) {
+        cloudsParallaxRef.current.style.transform = `translate3d(${cp.cloudsX}px, ${cp.cloudsY}px, 0)`;
+      }
+      if (cloudsOverlayParallaxRef.current) {
+        cloudsOverlayParallaxRef.current.style.transform = `translate3d(${cp.cloudsOverlayX}px, ${cp.cloudsOverlayY}px, 0)`;
+      }
+      if (moonParallaxRef.current) {
+        moonParallaxRef.current.style.transform = `translate3d(${cp.moonX}px, ${cp.moonY}px, 0)`;
+      }
+      if (particlesParallaxRef.current) {
+        particlesParallaxRef.current.style.transform = `translate3d(${cp.particlesX}px, ${cp.particlesY}px, 0)`;
+      }
+      if (contentRef.current) {
+        contentRef.current.style.transform = `translate3d(${cp.contentX}px, ${cp.contentY}px, 0)`;
+      }
+      if (portraitRef.current) {
+        portraitRef.current.style.transform = `translate3d(${cp.portraitX}px, ${cp.portraitY}px, 0)`;
+      }
+      if (bottomNameRef.current) {
+        bottomNameRef.current.style.transform = `translate3d(${cp.bottomNameX}px, 0, 0)`;
+      }
+      if (marqueesRef.current) {
+        marqueesRef.current.style.transform = `translate3d(${cp.contentX * 0.5}px, ${cp.contentY * 0.5}px, 0)`;
+      }
+
+      // Stop RAF once parallax converges within 0.05px to eliminate idle CPU load
+      const stillMoving =
+        Math.abs(cp.particlesX - particlesTargetX) > 0.05 ||
+        Math.abs(cp.particlesY - particlesTargetY) > 0.05;
+      if (stillMoving && isHeroVisible) {
+        animFrameId = requestAnimationFrame(updateParallax);
+      }
+    };
+
+    const scheduleParallax = () => {
+      if (!animFrameId && isHeroVisible) {
+        animFrameId = requestAnimationFrame(updateParallax);
+      }
+    };
+
     const handleMouseMove = (e) => {
-      if (!mouseActiveRef.current) return;
+      if (!mouseActiveRef.current || !isHeroVisible) return;
       hasMovedRef.current = true;
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
       mouseRef.current.x = e.clientX - centerX;
       mouseRef.current.y = e.clientY - centerY;
+      scheduleParallax();
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    let animFrameId;
-    const lerp = (start, end, amt) => (1 - amt) * start + amt * end;
-
-    const updateParallax = () => {
-      if (hasMovedRef.current && mouseActiveRef.current) {
-        const targetX = mouseRef.current.x;
-        const targetY = mouseRef.current.y;
-
-        const glowTargetX = targetX * -0.01;
-        const glowTargetY = targetY * -0.01;
-        const cloudsTargetX = targetX * 0.004; // Parallax Layer A: 0.004
-        const cloudsTargetY = targetY * 0.004;
-        const cloudsOverlayTargetX = targetX * 0.016; // Parallax Layer B: 0.016
-        const cloudsOverlayTargetY = targetY * 0.016;
-        const moonTargetX = targetX * 0.01;
-        const moonTargetY = targetY * 0.01;
-        const particlesTargetX = targetX * 0.04;
-        const particlesTargetY = targetY * 0.04;
-        const contentTargetX = targetX * 0.01;
-        const contentTargetY = targetY * 0.01;
-        const portraitTargetX = targetX * 0.02;
-        const portraitTargetY = targetY * 0.02;
-        const bottomNameTargetX = targetX * 0.008;
-
-        const cp = currentParallaxRef.current;
-        cp.glowX = lerp(cp.glowX, glowTargetX, 0.08);
-        cp.glowY = lerp(cp.glowY, glowTargetY, 0.08);
-        cp.cloudsX = lerp(cp.cloudsX, cloudsTargetX, 0.08);
-        cp.cloudsY = lerp(cp.cloudsY, cloudsTargetY, 0.08);
-        cp.cloudsOverlayX = lerp(cp.cloudsOverlayX, cloudsOverlayTargetX, 0.08);
-        cp.cloudsOverlayY = lerp(cp.cloudsOverlayY, cloudsOverlayTargetY, 0.08);
-        cp.moonX = lerp(cp.moonX, moonTargetX, 0.08);
-        cp.moonY = lerp(cp.moonY, moonTargetY, 0.08);
-        cp.particlesX = lerp(cp.particlesX, particlesTargetX, 0.08);
-        cp.particlesY = lerp(cp.particlesY, particlesTargetY, 0.08);
-        cp.contentX = lerp(cp.contentX, contentTargetX, 0.08);
-        cp.contentY = lerp(cp.contentY, contentTargetY, 0.08);
-        cp.portraitX = lerp(cp.portraitX, portraitTargetX, 0.08);
-        cp.portraitY = lerp(cp.portraitY, portraitTargetY, 0.08);
-        cp.bottomNameX = lerp(cp.bottomNameX, bottomNameTargetX, 0.08);
-
-        if (glowParallaxRef.current) {
-          glowParallaxRef.current.style.transform = `translate3d(${cp.glowX}px, ${cp.glowY}px, 0)`;
-        }
-        if (cloudsParallaxRef.current) {
-          cloudsParallaxRef.current.style.transform = `translate3d(${cp.cloudsX}px, ${cp.cloudsY}px, 0)`;
-        }
-        if (cloudsOverlayParallaxRef.current) {
-          cloudsOverlayParallaxRef.current.style.transform = `translate3d(${cp.cloudsOverlayX}px, ${cp.cloudsOverlayY}px, 0)`;
-        }
-        if (moonParallaxRef.current) {
-          moonParallaxRef.current.style.transform = `translate3d(${cp.moonX}px, ${cp.moonY}px, 0)`;
-        }
-        if (particlesParallaxRef.current) {
-          particlesParallaxRef.current.style.transform = `translate3d(${cp.particlesX}px, ${cp.particlesY}px, 0)`;
-        }
-        if (contentRef.current) {
-          contentRef.current.style.transform = `translate3d(${cp.contentX}px, ${cp.contentY}px, 0)`;
-        }
-        if (portraitRef.current) {
-          portraitRef.current.style.transform = `translate3d(${cp.portraitX}px, ${cp.portraitY}px, 0)`;
-        }
-        if (bottomNameRef.current) {
-          bottomNameRef.current.style.transform = `translate3d(${cp.bottomNameX}px, 0, 0)`;
-        }
-        if (marqueesRef.current) {
-          marqueesRef.current.style.transform = `translate3d(${targetX * 0.005}px, ${targetY * 0.005}px, 0)`;
-        }
-      }
-
-      animFrameId = requestAnimationFrame(updateParallax);
-    };
-
-    animFrameId = requestAnimationFrame(updateParallax);
+    let observer = null;
+    if (heroEl && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          isHeroVisible = entry.isIntersecting;
+          if (!isHeroVisible && animFrameId) {
+            cancelAnimationFrame(animFrameId);
+            animFrameId = null;
+          }
+        },
+        { threshold: 0.01 }
+      );
+      observer.observe(heroEl);
+    }
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(animFrameId);
+      if (observer) observer.disconnect();
+      if (animFrameId) cancelAnimationFrame(animFrameId);
     };
   }, []);
 
@@ -489,14 +522,14 @@ export default function Hero({ introReady = true }) {
       {/* ── L1: Sky Clouds Environmental Layer (Layer A - Deep) ── */}
       <div ref={cloudsRef} className="hero-layer hero-layer-clouds-deep">
         <div ref={cloudsParallaxRef} className="clouds-parallax-wrapper">
-          <img src="/sky.png" alt="Atmospheric Clouds Deep" className="atmos-clouds-img" />
+          <img src="/sky.webp" alt="Atmospheric Clouds Deep" className="atmos-clouds-img" decoding="async" fetchPriority="high" />
         </div>
       </div>
 
       {/* ── L3: Volumetric Clouds Overlay Layer (Layer B - Overlay) ── */}
       <div ref={cloudsOverlayRef} className="hero-layer hero-layer-clouds-overlay">
         <div ref={cloudsOverlayParallaxRef} className="clouds-overlay-parallax-wrapper">
-          <img src="/sky.png" alt="Atmospheric Clouds Volumetric Overlay" className="atmos-clouds-overlay-img" />
+          <img src="/sky.webp" alt="Atmospheric Clouds Volumetric Overlay" className="atmos-clouds-overlay-img" decoding="async" />
         </div>
       </div>
 
@@ -549,14 +582,14 @@ export default function Hero({ introReady = true }) {
       <div ref={moonRef} className="hero-layer hero-layer-moon">
         <div ref={moonParallaxRef} className="moon-parallax-wrapper" style={{ width: '100%', height: '100%' }}>
           <div className="moon-ambient-bloom" />
-          <MoonCanvas />
+          <MoonCanvas paused={!introReady} />
         </div>
       </div>
 
       {/* ── L4 & L5: Portrait & Halo Container (Absolute Right Side) ── */}
       <div ref={portraitRef} className="hero-portrait-container">
         <div ref={haloRef} className="hero-solar-halo" />
-        <img ref={portraitImgRef} src="/developer.png" alt="Y. Bhanu Sai Portrait" className="portrait-img" />
+        <img ref={portraitImgRef} src="/developer.webp" alt="Y. Bhanu Sai Portrait" className="portrait-img" decoding="async" fetchPriority="high" />
       </div>
 
       {/* ── L7: Typography & Calligraphy Overlay Grid ── */}
@@ -580,7 +613,7 @@ export default function Hero({ introReady = true }) {
       {/* ── L6: Floating Embers Canvas Layer ── */}
       <div ref={particlesRef} className="hero-layer hero-layer-particles">
         <div ref={particlesParallaxRef} className="particles-parallax-wrapper" style={{ width: '100%', height: '100%' }}>
-          <HeroParticles />
+          <HeroParticles paused={!introReady} />
         </div>
       </div>
 

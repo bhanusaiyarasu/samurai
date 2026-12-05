@@ -48,8 +48,7 @@
   right: 15%;
   width: 60vw;
   height: 60vh;
-  background: radial-gradient(circle, rgba(160, 18, 30, 0.12) 0%, rgba(6, 6, 7, 0) 70%);
-  filter: blur(80px);
+  background: radial-gradient(circle, rgba(160, 18, 30, 0.14) 0%, rgba(160, 18, 30, 0.04) 40%, rgba(6, 6, 7, 0) 72%);
   pointer-events: none;
   z-index: 0;
 }
@@ -342,7 +341,6 @@
   background-size: cover;
   background-position: center 25%;
   background-repeat: no-repeat;
-  will-change: mask-image, -webkit-mask-image;
 }
 
 /* Layer 1: High-Contrast Ink-Wash Monochrome Base */

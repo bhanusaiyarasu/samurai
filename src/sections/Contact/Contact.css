@@ -446,10 +446,11 @@
 }
 
 .cal-widget-glass {
-  background: rgba(12, 12, 15, 0.82);
+  background: rgba(12, 12, 15, 0.88);
   border: 1px solid rgba(243, 22, 41, 0.22);
   border-radius: 14px;
-  backdrop-filter: blur(24px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8), 0 0 35px rgba(209, 26, 42, 0.12);
   display: grid;
   grid-template-columns: 260px 1fr 220px;

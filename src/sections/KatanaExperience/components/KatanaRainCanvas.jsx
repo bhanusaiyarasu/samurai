@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * High-performance 60/120 FPS Raindrop & Floor-Bounce Physics Canvas
@@ -18,7 +18,7 @@ export default function KatanaRainCanvas() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
@@ -109,64 +109,58 @@ export default function KatanaRainCanvas() {
       }
     };
 
-    // 4. Animation Loop
+    // 4. Animation Loop (stops scheduling RAF when hidden)
     const render = () => {
-      if (!isVisibleRef.current) {
-        animFrameIdRef.current = requestAnimationFrame(render);
-        return;
-      }
+      animFrameIdRef.current = null;
+      if (!isVisibleRef.current || document.hidden) return;
 
       ctx.save();
       ctx.scale(dpr, dpr);
       ctx.clearRect(0, 0, width, height);
 
-      // Floor impact boundary (at ~88% of screen height)
       const floorY = height * 0.88;
 
-      // Update & Draw Raindrops
+      // Batch all raindrops into a single path stroke (70x fewer Canvas2D draw calls)
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(215, 230, 255, 0.36)';
+      ctx.lineWidth = 1.1;
       for (let i = 0; i < drops.length; i++) {
         const d = drops[i];
         d.y += d.speed;
 
-        // Check floor impact
         if (d.y >= floorY) {
           spawnSplash(d.x, floorY);
           spawnRipple(d.x, floorY);
-          // Reset drop back to top
           d.y = -d.length - Math.random() * 80;
           d.x = Math.random() * width;
         }
 
-        ctx.beginPath();
-        ctx.strokeStyle = `rgba(215, 230, 255, ${d.opacity})`;
-        ctx.lineWidth = d.thickness;
         ctx.moveTo(d.x, d.y);
         ctx.lineTo(d.x, d.y + d.length);
-        ctx.stroke();
       }
+      ctx.stroke();
 
-      // Update & Draw Bouncing Micro-Splash Particles
       const gravity = 0.28;
+      ctx.fillStyle = 'rgba(225, 235, 255, 0.5)';
+      ctx.beginPath();
       for (let i = 0; i < MAX_SPLASHES; i++) {
         const s = splashes[i];
         if (s.active) {
           s.x += s.vx;
           s.y += s.vy;
-          s.vy += gravity; // curve back down under gravity
+          s.vy += gravity;
           s.alpha -= s.decay;
 
           if (s.alpha <= 0 || s.y > floorY + 15) {
             s.active = false;
           } else {
-            ctx.beginPath();
-            ctx.fillStyle = `rgba(225, 235, 255, ${s.alpha})`;
+            ctx.moveTo(s.x + s.radius, s.y);
             ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-            ctx.fill();
           }
         }
       }
+      ctx.fill();
 
-      // Update & Draw Floor Ripples (Perspective Ellipses)
       for (let i = 0; i < MAX_RIPPLES; i++) {
         const r = ripples[i];
         if (r.active) {
@@ -189,14 +183,23 @@ export default function KatanaRainCanvas() {
       animFrameIdRef.current = requestAnimationFrame(render);
     };
 
-    animFrameIdRef.current = requestAnimationFrame(render);
+    const startLoop = () => {
+      if (!animFrameIdRef.current && isVisibleRef.current && !document.hidden) {
+        animFrameIdRef.current = requestAnimationFrame(render);
+      }
+    };
 
-    // Pause canvas if section is scrolled out of viewport
     const observer = new IntersectionObserver(
       ([entry]) => {
         isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          startLoop();
+        } else if (animFrameIdRef.current) {
+          cancelAnimationFrame(animFrameIdRef.current);
+          animFrameIdRef.current = null;
+        }
       },
-      { threshold: 0.05 }
+      { rootMargin: '150px 0px', threshold: 0.01 }
     );
     observer.observe(canvas);
 

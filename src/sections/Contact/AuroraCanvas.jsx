@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function AuroraCanvas() {
   const canvasRef = useRef(null);
@@ -9,20 +9,24 @@ export default function AuroraCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let animId;
+    let animId = null;
     let time = 0;
+    let isVisible = false;
+    let w = 0;
+    let h = 0;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const rect = canvas.getBoundingClientRect();
-      canvas.width = Math.round(rect.width * dpr);
-      canvas.height = Math.round(rect.height * dpr);
+      w = Math.max(1, Math.round(rect.width));
+      h = Math.max(1, Math.round(rect.height));
+      // Smooth atmospheric gradients don't need >1x DPR; cuts fill rate by 75%
+      canvas.width = w;
+      canvas.height = h;
     };
 
     resize();
     window.addEventListener('resize', resize);
 
-    // 4 undulating aurora wave curtains
     const waves = [
       { speed: 0.008, freq: 0.002, amp: 140, hue: 354, sat: 92, light: 42, alpha: 0.32, yOffset: 0.65 },
       { speed: 0.012, freq: 0.003, amp: 110, hue: 350, sat: 96, light: 36, alpha: 0.28, yOffset: 0.58 },
@@ -31,19 +35,16 @@ export default function AuroraCanvas() {
     ];
 
     const render = () => {
+      if (!isVisible || document.hidden) {
+        animId = null;
+        return;
+      }
+
       time += 1;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = canvas.width / dpr;
-      const h = canvas.height / dpr;
 
-      ctx.save();
-      ctx.scale(dpr, dpr);
-
-      // Deep dark obsidian background base
       ctx.fillStyle = '#060607';
       ctx.fillRect(0, 0, w, h);
 
-      // Atmospheric radial glow centered behind calendar
       const centerGlow = ctx.createRadialGradient(w * 0.5, h * 0.45, w * 0.05, w * 0.5, h * 0.45, w * 0.6);
       centerGlow.addColorStop(0, 'rgba(209, 26, 42, 0.18)');
       centerGlow.addColorStop(0.5, 'rgba(128, 18, 30, 0.08)');
@@ -51,26 +52,23 @@ export default function AuroraCanvas() {
       ctx.fillStyle = centerGlow;
       ctx.fillRect(0, 0, w, h);
 
-      // Render each undulating aurora curtain
-      waves.forEach((wave) => {
+      const step = 12;
+      for (let i = 0; i < waves.length; i++) {
+        const wave = waves[i];
         ctx.beginPath();
         ctx.moveTo(0, h);
 
         const baseY = h * wave.yOffset;
-        const step = 8;
-
         for (let x = 0; x <= w + step; x += step) {
           const y1 = Math.sin(x * wave.freq + time * wave.speed) * wave.amp;
           const y2 = Math.cos(x * wave.freq * 1.5 - time * wave.speed * 0.8) * (wave.amp * 0.45);
           const y3 = Math.sin(x * 0.0008 + time * 0.005) * (wave.amp * 0.25);
-          const y = baseY + y1 + y2 + y3;
-          ctx.lineTo(x, y);
+          ctx.lineTo(x, baseY + y1 + y2 + y3);
         }
 
         ctx.lineTo(w, h);
         ctx.closePath();
 
-        // Rich vertical aurora gradient from top wave edge fading down
         const grad = ctx.createLinearGradient(0, baseY - wave.amp, 0, h);
         grad.addColorStop(0, `hsla(${wave.hue}, ${wave.sat}%, ${wave.light}%, ${wave.alpha})`);
         grad.addColorStop(0.35, `hsla(${wave.hue}, ${wave.sat}%, ${wave.light * 0.7}%, ${wave.alpha * 0.6})`);
@@ -79,9 +77,8 @@ export default function AuroraCanvas() {
 
         ctx.fillStyle = grad;
         ctx.fill();
-      });
+      }
 
-      // Subtle atmospheric noise / vignette overlay
       const vignette = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.2, w * 0.5, h * 0.5, w * 0.7);
       vignette.addColorStop(0, 'rgba(6, 6, 7, 0)');
       vignette.addColorStop(0.7, 'rgba(6, 6, 7, 0.35)');
@@ -89,14 +86,42 @@ export default function AuroraCanvas() {
       ctx.fillStyle = vignette;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.restore();
       animId = requestAnimationFrame(render);
     };
 
-    render();
+    const start = () => {
+      if (!animId && isVisible && !document.hidden) {
+        animId = requestAnimationFrame(render);
+      }
+    };
+
+    const stop = () => {
+      if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) start();
+        else stop();
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 }
+    );
+    observer.observe(canvas);
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
 
     return () => {
-      cancelAnimationFrame(animId);
+      stop();
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('resize', resize);
     };
   }, []);

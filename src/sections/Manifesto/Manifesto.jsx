@@ -85,8 +85,7 @@ export default function Manifesto() {
       const words = statementRef.current.querySelectorAll('.reveal-word');
       gsap.set(words, {
         opacity: 0,
-        filter: 'blur(10px)',
-        y: 10,
+        y: 14,
       });
       
       gsap.set(document.querySelector('.manifesto-signature'), { opacity: 0, y: 10 });
@@ -137,9 +136,8 @@ export default function Manifesto() {
         .set(statementRef.current, { opacity: 1 }, '-=0.5')
         .to(words, {
           opacity: 1,
-          filter: 'blur(0px)',
           y: 0,
-          stagger: 0.1, // scrubbed sequential word reveal
+          stagger: 0.1, // scrubbed sequential word reveal (compositor-only)
           duration: 3.5,
           ease: 'power1.out',
         }, '-=0.5')

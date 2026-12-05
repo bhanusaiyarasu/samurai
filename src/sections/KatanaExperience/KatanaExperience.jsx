@@ -1,9 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import KatanaRainCanvas from './components/KatanaRainCanvas';
 import KatanaBackgroundText from './components/KatanaBackgroundText';
 import KatanaCenterText from './components/KatanaCenterText';
+import { useSequenceFrames } from '../../hooks/useSequenceFrames';
 import './KatanaExperience.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,69 +29,48 @@ export default function KatanaExperience() {
   const textContainerRef = useRef(null);
   const centerTextRef = useRef(null);
 
-  // Animation & Rendering refs
-  const imagesRef = useRef([]);
+  const canvasDimsRef = useRef({ w: 0, h: 0, dpr: 1 });
   const targetFrameRef = useRef(0);
   const currentFrameRef = useRef(0);
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
   const rafIdRef = useRef(null);
+  const isVisibleRef = useRef(false);
+  const lastRenderedFrameRef = useRef(-1);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
+  const wakeLoopRef = useRef(null);
 
-  // 1. High-Performance Frame Preloading into Memory
-  useEffect(() => {
-    let loadedCount = 0;
-    const images = [];
+  const { getFrameImage } = useSequenceFrames({
+    containerRef,
+    totalFrames: TOTAL_FRAMES,
+    getFramePath,
+    preloadMargin: '1500px 0px',
+    concurrency: 4,
+    onFirstFrameLoad: () => {
+      lastRenderedFrameRef.current = -1;
+      if (wakeLoopRef.current) wakeLoopRef.current();
+    },
+  });
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
-      const img = new Image();
-      img.src = getFramePath(i);
-      img.onload = () => {
-        loadedCount++;
-      };
-      images.push(img);
-    }
-
-    imagesRef.current = images;
-
-    return () => {
-      images.forEach((img) => {
-        img.onload = null;
-        img.onerror = null;
-      });
-      imagesRef.current = [];
-    };
-  }, []);
-
-  // 2. High-DPI Canvas Draw with 3D Center & Contain Scaling
-  const drawFrame = (frameIndex) => {
+  const drawFrame = useCallback((frameIndex) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
+    const { w, h, dpr } = canvasDimsRef.current;
+    if (w <= 0 || h <= 0) return;
 
-    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-    }
+    const img = getFrameImage(frameIndex);
 
     ctx.save();
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const safeIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIndex)));
-    const img = imagesRef.current[safeIndex];
-
-    if (img && img.complete && img.naturalWidth !== 0) {
+    if (img) {
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = 'medium';
 
-      // 16:9 aspect ratio scaling to fit comfortably with cinematic presence
       const imgW = img.naturalWidth || 1280;
       const imgH = img.naturalHeight || 720;
       const imgRatio = imgW / imgH;
@@ -98,58 +78,77 @@ export default function KatanaExperience() {
 
       let drawW, drawH;
       if (canvasRatio > imgRatio) {
-        // Wider screen: scale by height with modest upscale for depth
         drawH = h * 0.95;
         drawW = drawH * imgRatio;
       } else {
-        // Narrow/mobile: scale by width
         drawW = w * 0.95;
         drawH = drawW / imgRatio;
       }
 
       const drawX = (w - drawW) / 2;
       const drawY = (h - drawH) / 2;
-
       ctx.drawImage(img, drawX, drawY, drawW, drawH);
     }
 
     ctx.restore();
-  };
+  }, [getFrameImage]);
 
-  // 3. Smooth Interpolation Loop (Decoupled RAF for ultra-fluid 60-120fps scrubbing)
+  // Demand-driven + visibility-gated RAF loop (zero idle CPU burn when paused or off-screen)
   useEffect(() => {
-    let lastRenderedFrame = -1;
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const syncCanvasSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = rect.width;
+      const h = rect.height;
+      if (w <= 0 || h <= 0) return;
+      canvasDimsRef.current = { w, h, dpr };
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      lastRenderedFrameRef.current = -1;
+    };
 
     const tick = () => {
-      // Snappy and buttery-smooth lerp toward target frame
+      rafIdRef.current = null;
+      if (!isVisibleRef.current) return;
+
       const diff = targetFrameRef.current - currentFrameRef.current;
-      if (Math.abs(diff) > 0.005) {
-        currentFrameRef.current += diff * 0.35; // Fast, responsive, and smooth
-      } else {
-        currentFrameRef.current = targetFrameRef.current;
-      }
+      const frameActive = Math.abs(diff) > 0.01;
+      currentFrameRef.current = frameActive
+        ? currentFrameRef.current + diff * 0.35
+        : targetFrameRef.current;
 
       const roundedFrame = Math.round(currentFrameRef.current);
-      if (roundedFrame !== lastRenderedFrame) {
-        lastRenderedFrame = roundedFrame;
+      if (roundedFrame !== lastRenderedFrameRef.current) {
+        lastRenderedFrameRef.current = roundedFrame;
         drawFrame(roundedFrame);
       }
 
-      // Smooth progress lerp for background and center typography
       const progressDiff = targetProgressRef.current - currentProgressRef.current;
-      if (Math.abs(progressDiff) > 0.0005) {
-        currentProgressRef.current += progressDiff * 0.35;
-      } else {
-        currentProgressRef.current = targetProgressRef.current;
-      }
+      const progressActive = Math.abs(progressDiff) > 0.0005;
+      currentProgressRef.current = progressActive
+        ? currentProgressRef.current + progressDiff * 0.35
+        : targetProgressRef.current;
       const p = currentProgressRef.current;
 
-      // Smooth mouse parallax lerp for 3D tilt
       const m = mouseRef.current;
-      m.x += (m.targetX - m.x) * 0.1;
-      m.y += (m.targetY - m.y) * 0.1;
+      const mouseActive =
+        Math.abs(m.targetX - m.x) > 0.002 || Math.abs(m.targetY - m.y) > 0.002;
+      if (mouseActive) {
+        m.x += (m.targetX - m.x) * 0.1;
+        m.y += (m.targetY - m.y) * 0.1;
+      } else {
+        m.x = m.targetX;
+        m.y = m.targetY;
+      }
 
-      // 3A. Update background text track horizontal positions word-by-word with micro-shake and tilt
       if (textContainerRef.current) {
         const trackTop = textContainerRef.current.querySelector('.track-top');
         const trackMiddle = textContainerRef.current.querySelector('.track-middle');
@@ -159,18 +158,13 @@ export default function KatanaExperience() {
         const tiltZ = Math.sin(p * Math.PI * 4) * 1.5;
 
         if (trackTop) {
-          const shiftTop = -p * 35;
-          trackTop.style.transform = `translate3d(${shiftTop}%, ${waveY}px, 0) rotate(${tiltZ}deg)`;
+          trackTop.style.transform = `translate3d(${-p * 35}%, ${waveY}px, 0) rotate(${tiltZ}deg)`;
         }
-
         if (trackMiddle) {
-          const shiftMiddle = 4 - p * 28;
-          trackMiddle.style.transform = `translate3d(${shiftMiddle}%, ${-waveY * 0.8}px, 0) rotate(${-tiltZ * 0.8}deg)`;
+          trackMiddle.style.transform = `translate3d(${4 - p * 28}%, ${-waveY * 0.8}px, 0) rotate(${-tiltZ * 0.8}deg)`;
         }
-
         if (trackBottom) {
-          const shiftBottom = -p * 22;
-          trackBottom.style.transform = `translate3d(${shiftBottom}%, ${waveY * 0.5}px, 0)`;
+          trackBottom.style.transform = `translate3d(${-p * 22}%, ${waveY * 0.5}px, 0)`;
         }
 
         const textTiltX = -m.y * 2.5;
@@ -178,7 +172,6 @@ export default function KatanaExperience() {
         textContainerRef.current.style.transform = `perspective(1000px) rotateX(${textTiltX.toFixed(2)}deg) rotateY(${textTiltY.toFixed(2)}deg)`;
       }
 
-      // 3B. Update Center Statement Lines (Scroll-driven: pop from bottom, center, float up & disappear)
       if (centerTextRef.current) {
         const lineEls = centerTextRef.current.children;
         const N = lineEls.length;
@@ -191,13 +184,11 @@ export default function KatanaExperience() {
 
           if (delta < -1.0) {
             translateY = 110;
-            opacity = 0;
           } else if (delta < -0.2) {
-            const t = (delta - (-1.0)) / 0.8;
+            const t = (delta + 1.0) / 0.8;
             translateY = (1 - t) * 110;
             opacity = t;
           } else if (delta <= 0.2) {
-            translateY = 0;
             opacity = 1;
           } else if (delta <= 1.0) {
             const t = (delta - 0.2) / 0.8;
@@ -205,7 +196,6 @@ export default function KatanaExperience() {
             opacity = 1 - t;
           } else {
             translateY = -110;
-            opacity = 0;
           }
 
           const el = lineEls[i];
@@ -216,7 +206,6 @@ export default function KatanaExperience() {
         }
       }
 
-      // 3C. Katana 3D stage parallax tilt
       if (stageRef.current) {
         const tiltX = -m.y * 3.5;
         const tiltY = m.x * 5;
@@ -225,38 +214,61 @@ export default function KatanaExperience() {
         stageRef.current.style.transform = `perspective(1200px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg) translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
       }
 
-      rafIdRef.current = requestAnimationFrame(tick);
+      if (frameActive || progressActive || mouseActive) {
+        rafIdRef.current = requestAnimationFrame(tick);
+      }
     };
 
-    rafIdRef.current = requestAnimationFrame(tick);
-
-    const handleResize = () => {
-      drawFrame(currentFrameRef.current);
+    const wakeLoop = () => {
+      if (!rafIdRef.current && isVisibleRef.current) {
+        rafIdRef.current = requestAnimationFrame(tick);
+      }
     };
-    window.addEventListener('resize', handleResize);
+    wakeLoopRef.current = wakeLoop;
 
-    return () => {
-      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
+    syncCanvasSize();
+    const ro = new ResizeObserver(() => {
+      syncCanvasSize();
+      wakeLoop();
+    });
+    ro.observe(canvas);
 
-  // 4. Mouse Interactive Parallax Tracking
-  useEffect(() => {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          lastRenderedFrameRef.current = -1;
+          wakeLoop();
+        } else if (rafIdRef.current) {
+          cancelAnimationFrame(rafIdRef.current);
+          rafIdRef.current = null;
+        }
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 }
+    );
+    io.observe(container);
+
     const handleMouseMove = (e) => {
+      if (!isVisibleRef.current) return;
       const { innerWidth, innerHeight } = window;
       mouseRef.current.targetX = (e.clientX / innerWidth - 0.5) * 2;
       mouseRef.current.targetY = (e.clientY / innerHeight - 0.5) * 2;
+      wakeLoop();
     };
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
+    return () => {
+      wakeLoopRef.current = null;
+      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+      ro.disconnect();
+      io.disconnect();
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
+  }, [drawFrame]);
 
-  // 5. GSAP ScrollTrigger Integration
+  // GSAP ScrollTrigger Integration
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 5A. Transition line slash (handoff from Manifesto exit light)
       gsap.set(lineRef.current, {
         height: '280px',
         scaleX: 0.25,
@@ -289,18 +301,18 @@ export default function KatanaExperience() {
           ease: 'power3.in',
         });
 
-      // 5B. Smooth & Fast Frame Sequence Scrubbing on Pinned Stage
       ScrollTrigger.create({
         trigger: pinTargetRef.current,
         start: 'top top',
-        end: '+=220%', // Generous distance for all 7 poetic lines to cycle comfortably
+        end: '+=220%',
         pin: true,
-        scrub: 0.35, // Responsive scrub with just enough inertial smoothing
+        scrub: 0.35,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
           targetFrameRef.current = self.progress * (TOTAL_FRAMES - 1);
           targetProgressRef.current = self.progress;
+          if (wakeLoopRef.current) wakeLoopRef.current();
         },
       });
     }, containerRef);
@@ -310,26 +322,15 @@ export default function KatanaExperience() {
 
   return (
     <section ref={containerRef} className="katana-experience-section" id="katana-experience">
-      {/* Seamless transition line target from Manifesto */}
       <div ref={lineRef} className="katana-transition-line" />
 
-      {/* Pinned 3D Stage Container */}
       <div ref={pinTargetRef} className="katana-pin-stage">
-        {/* Layer 1 (Back): 3-Tier Scroll-Driven Background Typography */}
         <KatanaBackgroundText ref={textContainerRef} />
-
-        {/* Layer 2: Falling Raindrops & Floor Bounce Simulation Canvas */}
         <KatanaRainCanvas />
-
-        {/* Layer 3 (Middle): 3D Interactive Katana Frame Canvas */}
         <div ref={stageRef} className="katana-3d-stage">
           <canvas ref={canvasRef} className="katana-frame-canvas" />
         </div>
-
-        {/* Layer 4 (Front): Center Poetic Statements (Masked line-by-line reveal in front) */}
         <KatanaCenterText ref={centerTextRef} />
-
-        {/* Edge Vignette Dissolve */}
         <div className="katana-vignette-linear-top" />
         <div className="katana-vignette-linear-bottom" />
       </div>

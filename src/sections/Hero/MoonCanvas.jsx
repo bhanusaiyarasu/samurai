@@ -1,15 +1,16 @@
-import React, { useMemo, useRef, useState, useEffect } from 'react';
+import { useMemo, useRef, useState, useEffect } from 'react';
 import { useCanvas } from '../../hooks/useCanvas';
 import { useDeviceFallback } from '../../hooks/useDeviceFallback';
 
-export default function MoonCanvas() {
+export default function MoonCanvas({ paused = false }) {
   const isTouchOrReducedMotion = useDeviceFallback();
   const [moonImage, setMoonImage] = useState(null);
 
-  // Preload the photographic moon texture
+  // Preload optimized WebP moon texture
   useEffect(() => {
     const img = new Image();
-    img.src = '/moon_texture.png';
+    img.decoding = 'async';
+    img.src = '/moon_texture.webp';
     img.onload = () => {
       setMoonImage(img);
     };
@@ -217,7 +218,7 @@ export default function MoonCanvas() {
     ctx.restore();
   };
 
-  const { canvasRef } = useCanvas(draw);
+  const { canvasRef } = useCanvas(draw, { paused, maxDpr: 1.5 });
 
   return (
     <canvas

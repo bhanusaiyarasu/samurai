@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useSequenceFrames } from '../../hooks/useSequenceFrames';
 import './HitomiExperience.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// 150 frames extracted from 4K eye video at 1080p
 const START_FRAME = 1;
 const END_FRAME = 150;
 const TOTAL_FRAMES = END_FRAME - START_FRAME + 1; // 150
@@ -16,11 +16,10 @@ const getFramePath = (index) => {
   return `/hitomi_frames/frame_${pad}.webp`;
 };
 
-// 4 Movements: Reflections & Inspirations behind the craft
 const HITOMI_MOVEMENTS = [
   {
     id: 1,
-    layout: 'headline-left', // Left: Stamp & Headline, Right: Body
+    layout: 'headline-left',
     stamp: '映',
     subtitle: 'UTSU · REFLECTION',
     headline: ['EVERY PIXEL', 'ETCHED.'],
@@ -32,7 +31,7 @@ const HITOMI_MOVEMENTS = [
   },
   {
     id: 2,
-    layout: 'headline-right', // Left: Body, Right: Stamp & Headline
+    layout: 'headline-right',
     stamp: '観',
     subtitle: 'KAN · DECONSTRUCTION',
     headline: ['STUDY THE', 'MASTERS.'],
@@ -44,7 +43,7 @@ const HITOMI_MOVEMENTS = [
   },
   {
     id: 3,
-    layout: 'headline-left', // Left: Stamp & Headline, Right: Body
+    layout: 'headline-left',
     stamp: '蔵',
     subtitle: 'KURA · MENTAL VAULT',
     headline: ['AN ARCHIVE', 'OF INTENT.'],
@@ -56,7 +55,7 @@ const HITOMI_MOVEMENTS = [
   },
   {
     id: 4,
-    layout: 'headline-right', // Left: Stack/Body, Right: Stamp & Headline
+    layout: 'headline-right',
     stamp: '創',
     subtitle: 'SOU · LIVING SYNTHESIS',
     headline: ['NOW I', 'FORGE MINE.'],
@@ -72,14 +71,15 @@ export default function HitomiExperience() {
   const containerRef = useRef(null);
   const pinTargetRef = useRef(null);
   const canvasRef = useRef(null);
-  const imagesRef = useRef([]);
+  const canvasDimsRef = useRef({ w: 0, h: 0, dpr: 1 });
 
-  // Animation interpolation refs
   const targetFrameRef = useRef(0);
   const currentFrameRef = useRef(0);
   const rafIdRef = useRef(null);
+  const isVisibleRef = useRef(false);
+  const lastRenderedFrameRef = useRef(-1);
+  const wakeLoopRef = useRef(null);
 
-  // Cards refs for 4 movements scroll scrub animation
   const m1LeftRef = useRef(null);
   const m1RightRef = useRef(null);
   const m2LeftRef = useRef(null);
@@ -89,69 +89,42 @@ export default function HitomiExperience() {
   const m4LeftRef = useRef(null);
   const m4RightRef = useRef(null);
 
-  // 1. High-Performance Frame Preloading into Memory
-  useEffect(() => {
-    let loadedCount = 0;
-    const images = [];
+  const { getFrameImage } = useSequenceFrames({
+    containerRef,
+    totalFrames: TOTAL_FRAMES,
+    getFramePath,
+    preloadMargin: '1400px 0px',
+    concurrency: 4,
+    onFirstFrameLoad: () => {
+      lastRenderedFrameRef.current = -1;
+      if (wakeLoopRef.current) wakeLoopRef.current();
+    },
+  });
 
-    for (let i = 0; i < TOTAL_FRAMES; i++) {
-      const img = new Image();
-      img.src = getFramePath(i);
-      img.onload = () => {
-        loadedCount++;
-        // Render first frame immediately once loaded
-        if (loadedCount === 1 && currentFrameRef.current === 0) {
-          drawFrame(0);
-        }
-      };
-      images.push(img);
-    }
-
-    imagesRef.current = images;
-
-    return () => {
-      images.forEach((img) => {
-        img.onload = null;
-        img.onerror = null;
-      });
-      imagesRef.current = [];
-    };
-  }, []);
-
-  // 2. High-DPI Canvas Draw with Aspect Ratio Preservation (Full bleed cover)
-  const drawFrame = (frameIndex) => {
+  const drawFrame = useCallback((frameIndex) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = canvas.getBoundingClientRect();
-    const w = rect.width;
-    const h = rect.height;
+    const { w, h, dpr } = canvasDimsRef.current;
+    if (w <= 0 || h <= 0) return;
 
-    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-    }
+    const img = getFrameImage(frameIndex);
 
     ctx.save();
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const safeIndex = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(frameIndex)));
-    const img = imagesRef.current[safeIndex];
-
-    if (img && img.complete && img.naturalWidth !== 0) {
+    if (img) {
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = 'medium';
 
       const imgW = img.naturalWidth || 1920;
       const imgH = img.naturalHeight || 1080;
       const imgRatio = imgW / imgH;
       const canvasRatio = w / h;
 
-      // Full bleed 100vw x 100vh COVER math
       let drawW, drawH;
       if (canvasRatio > imgRatio) {
         drawW = w;
@@ -163,48 +136,93 @@ export default function HitomiExperience() {
 
       const drawX = (w - drawW) / 2;
       const drawY = (h - drawH) / 2;
-
       ctx.drawImage(img, drawX, drawY, drawW, drawH);
     }
 
     ctx.restore();
-  };
+  }, [getFrameImage]);
 
-  // 3. Smooth Lerp Loop (Decoupled RAF for 60-120fps scrubbing)
+  // Demand-driven & visibility-gated RAF loop
   useEffect(() => {
-    let lastRenderedFrame = -1;
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const syncCanvasSize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = rect.width;
+      const h = rect.height;
+      if (w <= 0 || h <= 0) return;
+      canvasDimsRef.current = { w, h, dpr };
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      lastRenderedFrameRef.current = -1;
+    };
 
     const tick = () => {
+      rafIdRef.current = null;
+      if (!isVisibleRef.current) return;
+
       const diff = targetFrameRef.current - currentFrameRef.current;
-      if (Math.abs(diff) > 0.005) {
-        currentFrameRef.current += diff * 0.28;
-      } else {
-        currentFrameRef.current = targetFrameRef.current;
-      }
+      const active = Math.abs(diff) > 0.01;
+      currentFrameRef.current = active
+        ? currentFrameRef.current + diff * 0.28
+        : targetFrameRef.current;
 
       const rounded = Math.round(currentFrameRef.current);
-      if (rounded !== lastRenderedFrame) {
-        lastRenderedFrame = rounded;
+      if (rounded !== lastRenderedFrameRef.current) {
+        lastRenderedFrameRef.current = rounded;
         drawFrame(rounded);
       }
 
-      rafIdRef.current = requestAnimationFrame(tick);
+      if (active) {
+        rafIdRef.current = requestAnimationFrame(tick);
+      }
     };
 
-    rafIdRef.current = requestAnimationFrame(tick);
-
-    const handleResize = () => {
-      drawFrame(currentFrameRef.current);
+    const wakeLoop = () => {
+      if (!rafIdRef.current && isVisibleRef.current) {
+        rafIdRef.current = requestAnimationFrame(tick);
+      }
     };
-    window.addEventListener('resize', handleResize);
+    wakeLoopRef.current = wakeLoop;
+
+    syncCanvasSize();
+    const ro = new ResizeObserver(() => {
+      syncCanvasSize();
+      wakeLoop();
+    });
+    ro.observe(canvas);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        isVisibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          lastRenderedFrameRef.current = -1;
+          wakeLoop();
+        } else if (rafIdRef.current) {
+          cancelAnimationFrame(rafIdRef.current);
+          rafIdRef.current = null;
+        }
+      },
+      { rootMargin: '250px 0px', threshold: 0.01 }
+    );
+    io.observe(container);
 
     return () => {
+      wakeLoopRef.current = null;
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
-      window.removeEventListener('resize', handleResize);
+      ro.disconnect();
+      io.disconnect();
     };
-  }, []);
+  }, [drawFrame]);
 
-  // 4. GSAP ScrollTrigger Scrubbing with Bottom-to-Up Reveal & Float-Up Disappear
+  // GSAP ScrollTrigger Scrubbing (compositor-only transforms without expensive CSS blur)
   useEffect(() => {
     const ctx = gsap.context(() => {
       const allCards = [
@@ -218,12 +236,7 @@ export default function HitomiExperience() {
         m4RightRef.current,
       ];
 
-      // Initial state: hidden below with blur
-      gsap.set(allCards, {
-        opacity: 0,
-        y: 75,
-        filter: 'blur(10px)',
-      });
+      gsap.set(allCards, { opacity: 0, y: 75 });
 
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -235,126 +248,41 @@ export default function HitomiExperience() {
           anticipatePin: 1,
           onUpdate: (self) => {
             targetFrameRef.current = self.progress * (TOTAL_FRAMES - 1);
+            if (wakeLoopRef.current) wakeLoopRef.current();
           },
         },
       });
 
-      // --- MOVEMENT 1 (0.00 - 0.22: UTSU / EVERY PIXEL ETCHED) ---
-      // Reveal: enters from bottom (y: 60 -> 0)
-      tl.fromTo([m1LeftRef.current, m1RightRef.current], {
-        opacity: 0,
-        y: 60,
-        filter: 'blur(8px)',
-      }, {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.05,
-        ease: 'power2.out',
-      }, 0.00);
+      const movements = [
+        [m1LeftRef.current, m1RightRef.current, 0.00, 0.18],
+        [m2LeftRef.current, m2RightRef.current, 0.26, 0.42],
+        [m3LeftRef.current, m3RightRef.current, 0.50, 0.66],
+        [m4LeftRef.current, m4RightRef.current, 0.74, 0.92],
+      ];
 
-      // Disappear: floats up and fades (y: 0 -> -60)
-      tl.to(m1LeftRef.current, {
-        opacity: 0,
-        x: -20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.18);
-      tl.to(m1RightRef.current, {
-        opacity: 0,
-        x: 20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.18);
+      movements.forEach(([left, right, enterAt, exitAt]) => {
+        tl.to([left, right], {
+          opacity: 1,
+          y: 0,
+          duration: 0.05,
+          ease: 'power2.out',
+        }, enterAt);
 
-      // --- MOVEMENT 2 (0.26 - 0.46: KAN / STUDY THE MASTERS) ---
-      // Reveal from bottom
-      tl.to([m2LeftRef.current, m2RightRef.current], {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.05,
-        ease: 'power2.out',
-      }, 0.26);
-
-      // Disappear to top
-      tl.to(m2LeftRef.current, {
-        opacity: 0,
-        x: -20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.42);
-      tl.to(m2RightRef.current, {
-        opacity: 0,
-        x: 20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.42);
-
-      // --- MOVEMENT 3 (0.50 - 0.70: KURA / AN ARCHIVE OF INTENT) ---
-      // Reveal from bottom
-      tl.to([m3LeftRef.current, m3RightRef.current], {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.05,
-        ease: 'power2.out',
-      }, 0.50);
-
-      // Disappear to top
-      tl.to(m3LeftRef.current, {
-        opacity: 0,
-        x: -20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.66);
-      tl.to(m3RightRef.current, {
-        opacity: 0,
-        x: 20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.66);
-
-      // --- MOVEMENT 4 (0.74 - 0.96: SOU / NOW I FORGE MINE) ---
-      // Reveal from bottom
-      tl.to([m4LeftRef.current, m4RightRef.current], {
-        opacity: 1,
-        y: 0,
-        filter: 'blur(0px)',
-        duration: 0.05,
-        ease: 'power2.out',
-      }, 0.74);
-
-      // Disappear to top
-      tl.to(m4LeftRef.current, {
-        opacity: 0,
-        x: -20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.92);
-      tl.to(m4RightRef.current, {
-        opacity: 0,
-        x: 20,
-        y: -60,
-        filter: 'blur(8px)',
-        duration: 0.06,
-        ease: 'power3.in',
-      }, 0.92);
-
+        tl.to(left, {
+          opacity: 0,
+          x: -20,
+          y: -60,
+          duration: 0.06,
+          ease: 'power3.in',
+        }, exitAt);
+        tl.to(right, {
+          opacity: 0,
+          x: 20,
+          y: -60,
+          duration: 0.06,
+          ease: 'power3.in',
+        }, exitAt);
+      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -362,12 +290,9 @@ export default function HitomiExperience() {
 
   return (
     <section ref={containerRef} className="hitomi-experience-section" id="hitomi-experience">
-      {/* Pinned Cinematic Stage */}
       <div ref={pinTargetRef} className="hitomi-pin-stage">
-        {/* Background Atmospheric Red Glow */}
         <div className="hitomi-ambient-glow" />
 
-        {/* Section Header (Exact Reference Match) */}
         <div className="hitomi-header-wrapper">
           <div className="hitomi-header-row">
             <div className="hitomi-header-left">
@@ -382,18 +307,14 @@ export default function HitomiExperience() {
             </div>
           </div>
 
-          {/* Clean delicate red dashed line */}
           <div className="hitomi-header-divider" />
         </div>
 
-        {/* Center Canvas Stage (The Eye video frames) */}
         <div className="hitomi-canvas-wrapper">
           <canvas ref={canvasRef} className="hitomi-frame-canvas" />
         </div>
 
-        {/* Left Side Text Cards (Revealed bottom-to-up, Disappearing up) */}
         <div className="hitomi-text-column hitomi-text-left">
-          {/* Movement 1 Left (Stamp & Headline) */}
           <div ref={m1LeftRef} className="hitomi-card hitomi-card-left">
             <div className="hitomi-stamp-wrap">
               <span className="hitomi-stamp-box">{HITOMI_MOVEMENTS[0].stamp}</span>
@@ -406,7 +327,6 @@ export default function HitomiExperience() {
             </h3>
           </div>
 
-          {/* Movement 2 Left (Body Prose) */}
           <div ref={m2LeftRef} className="hitomi-card hitomi-card-left">
             <p className="hitomi-movement-body">
               {HITOMI_MOVEMENTS[1].body.map((line, i) => (
@@ -415,7 +335,6 @@ export default function HitomiExperience() {
             </p>
           </div>
 
-          {/* Movement 3 Left (Stamp & Headline) */}
           <div ref={m3LeftRef} className="hitomi-card hitomi-card-left">
             <div className="hitomi-stamp-wrap">
               <span className="hitomi-stamp-box">{HITOMI_MOVEMENTS[2].stamp}</span>
@@ -428,7 +347,6 @@ export default function HitomiExperience() {
             </h3>
           </div>
 
-          {/* Movement 4 Left (Body Prose) */}
           <div ref={m4LeftRef} className="hitomi-card hitomi-card-left">
             <p className="hitomi-movement-body">
               {HITOMI_MOVEMENTS[3].body.map((line, i) => (
@@ -438,9 +356,7 @@ export default function HitomiExperience() {
           </div>
         </div>
 
-        {/* Right Side Text Cards (Revealed bottom-to-up, Disappearing up) */}
         <div className="hitomi-text-column hitomi-text-right">
-          {/* Movement 1 Right (Body Prose) */}
           <div ref={m1RightRef} className="hitomi-card hitomi-card-right">
             <p className="hitomi-movement-body">
               {HITOMI_MOVEMENTS[0].body.map((line, i) => (
@@ -449,7 +365,6 @@ export default function HitomiExperience() {
             </p>
           </div>
 
-          {/* Movement 2 Right (Stamp & Headline) */}
           <div ref={m2RightRef} className="hitomi-card hitomi-card-right">
             <div className="hitomi-stamp-wrap hitomi-stamp-right">
               <span className="hitomi-stamp-box">{HITOMI_MOVEMENTS[1].stamp}</span>
@@ -462,7 +377,6 @@ export default function HitomiExperience() {
             </h3>
           </div>
 
-          {/* Movement 3 Right (Body Prose) */}
           <div ref={m3RightRef} className="hitomi-card hitomi-card-right">
             <p className="hitomi-movement-body">
               {HITOMI_MOVEMENTS[2].body.map((line, i) => (
@@ -471,7 +385,6 @@ export default function HitomiExperience() {
             </p>
           </div>
 
-          {/* Movement 4 Right (Stamp & Headline) */}
           <div ref={m4RightRef} className="hitomi-card hitomi-card-right">
             <div className="hitomi-stamp-wrap hitomi-stamp-right">
               <span className="hitomi-stamp-box">{HITOMI_MOVEMENTS[3].stamp}</span>
@@ -485,7 +398,6 @@ export default function HitomiExperience() {
           </div>
         </div>
 
-        {/* Bottom Cue Indicator (Matching Reference Image) */}
         <div className="hitomi-bottom-cue" aria-hidden="true">
           <span className="hitomi-cue-dash" />
           <span className="hitomi-cue-label">NEXT &nbsp; THE TIME</span>

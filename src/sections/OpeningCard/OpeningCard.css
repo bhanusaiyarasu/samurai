@@ -20,15 +20,13 @@
   opacity: 1;
   transform: scale(1);
   transition:
-    opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.05s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.95s ease;
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.0s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .opening-card-overlay.is-exiting {
   opacity: 0;
-  transform: scale(1.06);
-  filter: brightness(1.35) blur(4px);
+  transform: scale(1.04);
   pointer-events: none;
 }
 

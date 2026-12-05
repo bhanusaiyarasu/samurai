@@ -87,7 +87,7 @@ export default function BookingCalendar() {
         {/* Left Side: Profile & Details */}
         <div className="cal-left-panel">
           <div className="cal-avatar-wrap">
-            <img src="/developer.png" alt="Y. Bhanu Sai" className="cal-avatar-img" />
+            <img src="/developer.webp" alt="Y. Bhanu Sai" className="cal-avatar-img" loading="lazy" decoding="async" />
           </div>
           <h4 className="cal-host-name">Y. Bhanu Sai</h4>
           <h3 className="cal-meeting-title">30 min technical dialogue</h3>

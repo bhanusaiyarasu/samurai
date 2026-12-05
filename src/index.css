@@ -895,7 +895,7 @@ a, button {
   display: flex;
   align-items: flex-end;
   justify-content: flex-start;
-  padding-left: clamp(20px, 4.5vw, 70px);
+  padding-left: clamp(74px, 6.2vw, 108px);
   padding-bottom: clamp(6px, 1.8vh, 22px);
   box-sizing: border-box;
 }

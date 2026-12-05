@@ -1,0 +1,192 @@
+/* ==========================================================================
+   LEFT-EDGE JAPANESE KANJI CHAPTER RAIL + CIRCULAR MUSIC TOGGLE
+   Positioned from left vertical center down to bottom-left corner
+   ========================================================================== */
+
+.side-nav-rail {
+  position: fixed;
+  left: clamp(14px, 1.8vw, 28px);
+  bottom: clamp(18px, 2.8vh, 30px);
+  top: 44vh;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.side-nav-rail.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.side-nav-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1 1 auto;
+  padding-bottom: clamp(14px, 2.2vh, 24px);
+  pointer-events: none;
+}
+
+.side-nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+  user-select: none;
+  text-align: left;
+}
+
+/* Kanji Numeral Glyph */
+.side-nav-kanji {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  font-family: 'Noto Serif JP', 'Cinzel', serif;
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.34);
+  transition:
+    color 0.28s ease,
+    text-shadow 0.28s ease,
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.side-nav-item.is-active .side-nav-kanji,
+.side-nav-item:hover .side-nav-kanji {
+  color: #e61c30;
+  text-shadow: 0 0 12px rgba(243, 22, 41, 0.7);
+  transform: scale(1.08);
+}
+
+/* English Chapter Title revealed beside active or hovered Kanji */
+.side-nav-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.56);
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+  transition:
+    opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.28s ease;
+}
+
+.side-nav-label.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.side-nav-item.is-active .side-nav-label.show {
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(0, 0, 0, 0.85), 0 0 8px rgba(255, 255, 255, 0.25);
+}
+
+.side-nav-item.is-hovered:not(.is-active) .side-nav-label.show {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+/* Circular Music / Audio Button at Very Bottom */
+.side-nav-audio-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  pointer-events: auto;
+}
+
+.side-nav-audio-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(8, 8, 12, 0.58);
+  color: rgba(255, 255, 255, 0.88);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.side-nav-audio-btn:hover {
+  border-color: rgba(255, 32, 56, 0.85);
+  background: rgba(209, 26, 42, 0.16);
+  box-shadow: 0 0 18px rgba(255, 32, 56, 0.35);
+  transform: scale(1.06);
+}
+
+.side-nav-audio-btn.is-playing {
+  border-color: #f31629;
+  color: #ffffff;
+  background: rgba(209, 26, 42, 0.18);
+  box-shadow: 0 0 20px rgba(243, 22, 41, 0.45);
+}
+
+.side-nav-audio-btn.is-playing::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 22, 41, 0.45);
+  animation: audio-pulse-ring 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes audio-pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.32);
+    opacity: 0;
+  }
+}
+
+.side-audio-icon {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 900px) {
+  .side-nav-list {
+    display: none;
+  }
+
+  .side-nav-rail {
+    top: auto;
+    bottom: 18px;
+    left: 16px;
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Header from './components/common/Header';
+import SideNavRail from './components/common/SideNavRail';
 import OpeningCard from './sections/OpeningCard/OpeningCard';
 import Hero from './sections/Hero/Hero';
 import Manifesto from './sections/Manifesto/Manifesto';
@@ -23,6 +24,7 @@ function App() {
         />
       )}
       <Header />
+      <SideNavRail visible={introStartedExit} />
       <main>
         <Hero introReady={introStartedExit} />
         <Manifesto />

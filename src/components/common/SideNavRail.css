@@ -6,8 +6,8 @@
 .side-nav-rail {
   position: fixed;
   left: clamp(14px, 1.8vw, 28px);
-  bottom: clamp(18px, 2.8vh, 30px);
-  top: 44vh;
+  bottom: clamp(18px, 2.5vh, 28px);
+  top: 46vh;
   z-index: 95;
   display: flex;
   flex-direction: column;
@@ -51,15 +51,15 @@
   text-align: left;
 }
 
-/* Kanji Numeral Glyph */
+/* Kanji Numeral Glyph (18px to 20px Noto Serif JP) */
 .side-nav-kanji {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-family: 'Noto Serif JP', 'Cinzel', serif;
-  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
-  font-weight: 700;
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(18px, 1.3vw, 20px);
+  font-weight: 600;
   line-height: 1;
   color: rgba(255, 255, 255, 0.34);
   transition:

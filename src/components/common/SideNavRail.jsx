@@ -66,7 +66,11 @@ export default function SideNavRail({ visible = true }) {
   }, []);
 
   useEffect(() => {
+    const unsubscribe = samuraiAudio.subscribe((playing) => {
+      setIsMusicPlaying(playing);
+    });
     return () => {
+      unsubscribe();
       samuraiAudio.stop();
     };
   }, []);

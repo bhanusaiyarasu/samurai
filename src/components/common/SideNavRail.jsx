@@ -26,6 +26,7 @@ export default function SideNavRail({ visible = true }) {
   const [activeId, setActiveId] = useState('hero');
   const [hoveredId, setHoveredId] = useState(null);
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   // Accurate active-section tracking across normal and GSAP-pinned sections
   useEffect(() => {
@@ -76,6 +77,7 @@ export default function SideNavRail({ visible = true }) {
   }, []);
 
   const scrollToSection = (id) => {
+    setMobileMenuOpen(false);
     const wrapper = getSectionWrapper(id);
     if (!wrapper) return;
     const top = wrapper.getBoundingClientRect().top + window.scrollY;
@@ -87,11 +89,14 @@ export default function SideNavRail({ visible = true }) {
     setIsMusicPlaying(playing);
   };
 
+  const activeChapter = NAV_CHAPTERS.find((c) => c.id === activeId) || NAV_CHAPTERS[0];
+
   return (
     <aside
       className={`side-nav-rail ${visible ? 'is-visible' : ''}`}
       aria-label="Chapter Navigation & Sound Control"
     >
+      {/* Desktop Vertical Kanji Rail */}
       <nav className="side-nav-list">
         {NAV_CHAPTERS.map((item) => {
           const isActive = activeId === item.id;
@@ -118,29 +123,63 @@ export default function SideNavRail({ visible = true }) {
         })}
       </nav>
 
-      {/* Bottom Circular Audio / Music Toggle Button */}
-      <div className="side-nav-audio-wrap">
+      {/* Mobile & Tablet Compact Popover Chapter Drawer */}
+      {mobileMenuOpen && (
+        <nav className="mobile-nav-drawer" aria-label="Mobile Chapter Selector">
+          {NAV_CHAPTERS.map((item) => {
+            const isActive = activeId === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                className={`mobile-nav-item ${isActive ? 'is-active' : ''}`}
+                onClick={() => scrollToSection(item.id)}
+              >
+                <span className="mobile-nav-kanji">{item.kanji}</span>
+                <span className="mobile-nav-label">{item.label}</span>
+              </button>
+            );
+          })}
+        </nav>
+      )}
+
+      {/* Bottom Controls Row (Audio Toggle + Mobile Chapter Trigger) */}
+      <div className="side-nav-bottom-controls">
+        <div className="side-nav-audio-wrap">
+          <button
+            type="button"
+            className={`side-nav-audio-btn ${isMusicPlaying ? 'is-playing' : ''}`}
+            onClick={handleToggleMusic}
+            aria-label={isMusicPlaying ? 'Pause ambient soundtrack' : 'Play ambient soundtrack'}
+            title={isMusicPlaying ? 'Mute Ambient Sound' : 'Play Samurai Ambient Sound'}
+          >
+            {isMusicPlaying ? (
+              <svg className="side-audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fillOpacity="0.22" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+            ) : (
+              <svg className="side-audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.45" />
+                <line x1="22" y1="9" x2="16" y2="15" stroke="#ff2038" strokeWidth="1.8" />
+                <line x1="16" y1="9" x2="22" y2="15" stroke="#ff2038" strokeWidth="1.8" />
+              </svg>
+            )}
+          </button>
+        </div>
+
         <button
           type="button"
-          className={`side-nav-audio-btn ${isMusicPlaying ? 'is-playing' : ''}`}
-          onClick={handleToggleMusic}
-          aria-label={isMusicPlaying ? 'Pause ambient soundtrack' : 'Play ambient soundtrack'}
-          title={isMusicPlaying ? 'Mute Ambient Sound' : 'Play Samurai Ambient Sound'}
+          className={`mobile-nav-pill ${mobileMenuOpen ? 'is-open' : ''}`}
+          onClick={() => setMobileMenuOpen((v) => !v)}
+          aria-expanded={mobileMenuOpen}
+          aria-label="Open chapter navigation"
         >
-          {isMusicPlaying ? (
-            <svg className="side-audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fillOpacity="0.22" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-          ) : (
-            <svg className="side-audio-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.45" />
-              <line x1="22" y1="9" x2="16" y2="15" stroke="#ff2038" strokeWidth="1.8" />
-              <line x1="16" y1="9" x2="22" y2="15" stroke="#ff2038" strokeWidth="1.8" />
-            </svg>
-          )}
+          <span className="mobile-pill-kanji">{activeChapter.kanji}</span>
+          <span className="mobile-pill-label">{activeChapter.label}</span>
+          <span className="mobile-pill-caret" aria-hidden="true">{mobileMenuOpen ? '▾' : '▴'}</span>
         </button>
       </div>
     </aside>

@@ -421,3 +421,35 @@
     display: none;
   }
 }
+
+@media (max-width: 480px) {
+  .opening-card-top {
+    padding: 16px 14px;
+    gap: 8px;
+  }
+
+  .opening-chapter-eyebrow {
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+  }
+
+  .opening-controls {
+    gap: 6px;
+  }
+
+  .opening-ctrl-btn {
+    padding: 6px 9px;
+    font-size: 0.56rem;
+    letter-spacing: 0.1em;
+  }
+
+  .opening-card-bottom {
+    padding: 18px 14px;
+    gap: 12px;
+  }
+
+  .opening-story-title {
+    font-size: clamp(1.35rem, 6.5vw, 1.8rem);
+    letter-spacing: 0.12em;
+  }
+}

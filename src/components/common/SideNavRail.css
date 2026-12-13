@@ -107,6 +107,14 @@
   color: rgba(255, 255, 255, 0.62);
 }
 
+/* Bottom Controls Wrapper */
+.side-nav-bottom-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
 /* Circular Music / Audio Button at Very Bottom */
 .side-nav-audio-wrap {
   display: flex;
@@ -123,7 +131,7 @@
   min-width: 42px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  background: rgba(8, 8, 12, 0.58);
+  background: rgba(8, 8, 12, 0.72);
   color: rgba(255, 255, 255, 0.88);
   display: inline-flex;
   align-items: center;
@@ -178,6 +186,15 @@
   display: block;
 }
 
+/* Mobile & Tablet Compact Chapter Trigger (hidden on desktop) */
+.mobile-nav-pill {
+  display: none;
+}
+
+.mobile-nav-drawer {
+  display: none;
+}
+
 /* Tablet & Mobile Responsive */
 @media (max-width: 900px) {
   .side-nav-list {
@@ -186,7 +203,111 @@
 
   .side-nav-rail {
     top: auto;
-    bottom: 18px;
+    bottom: 16px;
     left: 16px;
+    gap: 10px;
+  }
+
+  .side-nav-audio-wrap {
+    width: auto;
+  }
+
+  .side-nav-audio-btn {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+
+  .mobile-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(8, 8, 12, 0.85);
+    color: #ffffff;
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  }
+
+  .mobile-nav-pill.is-open {
+    border-color: rgba(243, 22, 41, 0.8);
+    box-shadow: 0 0 18px rgba(243, 22, 41, 0.32);
+  }
+
+  .mobile-pill-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ff2038;
+    line-height: 1;
+  }
+
+  .mobile-pill-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #ffffff;
+  }
+
+  .mobile-pill-caret {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .mobile-nav-drawer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(8, 8, 12, 0.94);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
+    pointer-events: auto;
+    min-width: 175px;
+  }
+
+  .mobile-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .mobile-nav-item.is-active {
+    background: rgba(243, 22, 41, 0.14);
+    color: #ffffff;
+  }
+
+  .mobile-nav-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.45);
+    width: 22px;
+    text-align: center;
+  }
+
+  .mobile-nav-item.is-active .mobile-nav-kanji {
+    color: #ff2038;
+  }
+
+  .mobile-nav-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
   }
 }

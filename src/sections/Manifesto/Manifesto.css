@@ -189,7 +189,7 @@
 
 /* Red Horizontal Dotted Divider */
 .manifesto-header-divider {
-  width: calc(100% + 4vw);
+  width: 100%;
   height: 1px;
   border-bottom: 1.5px dashed rgba(243, 22, 41, 0.28);
   margin-top: 1.5vh;
@@ -350,38 +350,88 @@
 
 /* Responsive Scaling Overrides for Typography */
 @media (max-width: 1024px) {
+  .manifesto-content-v5 {
+    padding-left: 48px;
+    padding-right: 40px;
+  }
   .manifesto-editorial-text {
-    font-size: clamp(1.8rem, 3vw, 3.5rem);
+    font-size: clamp(1.7rem, 3vw, 3.2rem);
   }
   .manifesto-supporting-text {
-    font-size: clamp(2.4rem, 4vw, 4.5rem);
+    font-size: clamp(2rem, 3.8vw, 4rem);
     max-width: 100%;
   }
   .manifesto-bg-circle {
-    width: 320px;
-    height: 320px;
-    right: 2vw;
+    width: 240px;
+    height: 240px;
+    right: 4vw;
   }
 }
 
 @media (max-width: 768px) {
+  .manifesto-section {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 80px 0 96px;
+  }
+  .manifesto-content-v5 {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 0 20px;
+  }
+  .manifesto-header-area {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+  .manifesto-meta-label {
+    position: static;
+  }
+  .manifesto-header-right {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+  .manifesto-header-num {
+    font-size: 6rem;
+    top: -16px;
+    right: 0;
+  }
+  .manifesto-header-subtext {
+    position: static;
+    white-space: normal;
+    font-size: 0.65rem;
+  }
+  .manifesto-header-divider {
+    margin-bottom: 28px;
+  }
+  .manifesto-statements-container {
+    height: auto;
+    min-height: 45vh;
+  }
+  .manifesto-statement-wrapper {
+    position: relative;
+  }
   .manifesto-editorial-text {
-    font-size: clamp(1.5rem, 5vw, 2.5rem);
-    margin-bottom: 2vh;
+    font-size: clamp(1.35rem, 5.4vw, 2rem);
+    margin-bottom: 18px;
   }
   .manifesto-supporting-text {
-    font-size: clamp(1.8rem, 4.5vw, 3rem);
+    font-size: clamp(1.4rem, 5.8vw, 2.3rem);
+    line-height: 1.18;
     margin-top: 0;
   }
   .manifesto-signature {
     font-size: 0.8rem;
-    margin-top: 4vh;
+    margin-top: 28px;
   }
   .manifesto-bg-circle {
-    display: none; /* Hide background circle on mobile to reduce clutter */
-  }
-  .manifesto-corner-num {
-    font-size: clamp(4.5rem, 8vw, 6.5rem);
+    display: none;
   }
 }
 

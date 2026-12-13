@@ -882,9 +882,82 @@
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Adaptations
+   Responsive Adaptations (Tablet & Mobile)
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
+  .marquee-ribbon-section {
+    padding: 40px 0 48px;
+  }
+
+  .marquee-item {
+    font-size: clamp(2rem, 8vw, 3.8rem);
+    gap: 20px;
+  }
+
+  .marquee-cta-pill {
+    padding: 12px 22px;
+    font-size: clamp(0.76rem, 2.8vw, 0.92rem);
+    max-width: 88vw;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .dialogue-section {
+    padding: 60px 0 90px;
+  }
+
+  .dialogue-container {
+    padding: 0 24px;
+  }
+
+  .dialogue-header-wrapper {
+    margin-bottom: 32px;
+  }
+
+  .dialogue-header-area {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 6px;
+  }
+
+  .dialogue-meta-label,
+  .dialogue-header-right,
+  .dialogue-header-subtext {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+
+  .dialogue-header-num {
+    font-size: 6.5rem;
+    top: -16px;
+    right: 0;
+  }
+
+  .dialogue-header-subtext {
+    white-space: normal;
+    font-size: 0.65rem;
+  }
+
+  .dialogue-bg-circle {
+    display: none;
+  }
+
+  .dialogue-hero-block {
+    margin-bottom: 36px;
+  }
+
+  .dialogue-headline {
+    font-size: clamp(2rem, 8.5vw, 3.4rem);
+  }
+
+  .dialogue-calendar-wrap {
+    margin-bottom: 56px;
+  }
+
   .cal-widget-glass {
     grid-template-columns: 1fr;
   }
@@ -895,9 +968,40 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
 
+  .cal-left-panel,
+  .cal-center-panel,
+  .cal-right-panel {
+    padding: 22px 18px;
+  }
+
+  .cal-days-header,
+  .cal-days-grid {
+    gap: 4px;
+  }
+
+  .cal-date-cell {
+    font-size: 0.8rem;
+  }
+
+  .cal-widget-footer {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
   .channel-row {
     grid-template-columns: 1fr;
     gap: 8px;
+    padding: 20px 0;
+  }
+
+  .channel-label {
+    font-size: clamp(1.35rem, 5.5vw, 1.85rem);
+  }
+
+  .channel-value-email {
+    font-size: clamp(1.05rem, 4.3vw, 1.45rem);
+    overflow-wrap: anywhere;
   }
 
   .channel-arrow {
@@ -908,5 +1012,6 @@
     flex-direction: column;
     gap: 12px;
     text-align: center;
+    padding-bottom: 32px;
   }
 }

@@ -258,3 +258,59 @@
   pointer-events: none;
   z-index: 4;
 }
+
+/* Tablet & Mobile Responsive Overrides */
+@media (max-width: 1024px) {
+  .tier-top .katana-text-track {
+    font-size: clamp(4rem, 11vw, 8.5rem);
+  }
+
+  .tier-middle .katana-text-track {
+    font-size: clamp(3.4rem, 9.5vw, 7.2rem);
+  }
+
+  .tier-bottom .katana-text-track {
+    font-size: clamp(1.6rem, 4.5vw, 3.2rem);
+  }
+
+  .katana-center-line {
+    font-size: clamp(26px, 4.6vw, 48px);
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 768px) {
+  .katana-pin-stage {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .tier-top .katana-text-track {
+    font-size: clamp(2.6rem, 12vw, 4.5rem);
+  }
+
+  .tier-middle .katana-text-track {
+    font-size: clamp(2.2rem, 10vw, 4rem);
+  }
+
+  .tier-bottom .katana-text-track {
+    font-size: clamp(1.15rem, 4.8vw, 1.9rem);
+  }
+
+  .katana-center-text-mask {
+    height: 130px;
+    padding: 0 18px;
+    box-sizing: border-box;
+  }
+
+  .katana-center-line {
+    font-size: clamp(20px, 5.6vw, 30px);
+    letter-spacing: 0.08em;
+    white-space: normal;
+    flex-wrap: wrap;
+    text-align: center;
+    line-height: 1.18;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+}

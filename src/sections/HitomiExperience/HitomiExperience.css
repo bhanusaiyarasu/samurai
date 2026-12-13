@@ -313,17 +313,58 @@
 }
 
 /* --------------------------------------------------------------------------
-   Responsive Adaptations
+   Responsive Adaptations (Tablet & Mobile)
    -------------------------------------------------------------------------- */
 @media (max-width: 900px) {
+  .hitomi-pin-stage {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .hitomi-header-wrapper {
+    top: 2.4vh;
+    padding: 0 20px;
+  }
+
+  .hitomi-header-right {
+    gap: 12px;
+  }
+
+  .hitomi-header-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+  }
+
   .hitomi-text-column {
-    width: 85vw;
-    left: 7.5vw !important;
+    width: min(90vw, 480px);
+    left: 50% !important;
     right: auto !important;
+    transform: translateX(-50%);
     text-align: left !important;
   }
 
+  .hitomi-text-left {
+    top: 15vh;
+  }
+
+  .hitomi-text-right {
+    top: auto;
+    bottom: 10vh;
+  }
+
+  .hitomi-card {
+    margin-top: 0;
+    top: 0;
+    padding: 14px 16px;
+    background: rgba(8, 8, 12, 0.72);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-sizing: border-box;
+  }
+
   .hitomi-card-right {
+    top: auto;
+    bottom: 0;
     left: 0;
     right: auto;
   }
@@ -334,12 +375,29 @@
 
   .hitomi-movement-headline,
   .hitomi-headline-right {
-    font-size: 2.2rem;
+    font-size: clamp(1.45rem, 6vw, 2.2rem);
     text-align: left !important;
   }
 
   .hitomi-movement-body {
-    font-size: 0.95rem;
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
     text-align: left !important;
+  }
+
+  .hitomi-bottom-cue {
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    transform: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hitomi-header-right {
+    display: none;
+  }
+
+  .hitomi-bottom-cue {
+    display: none;
   }
 }

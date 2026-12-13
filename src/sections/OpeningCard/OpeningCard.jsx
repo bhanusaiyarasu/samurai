@@ -17,18 +17,26 @@ function getPhase(pct) {
 export default function OpeningCard({ onRevealStart, onComplete }) {
   const videoRef = useRef(null);
   const rafRef = useRef(null);
+  const exitTimeoutRef = useRef(null);
   const completedRef = useRef(false);
-  const fallbackStartRef = useRef(null);
+  const progressRef = useRef(0);
+  const onRevealStartRef = useRef(onRevealStart);
+  const onCompleteRef = useRef(onComplete);
 
   const [progress, setProgress] = useState(0);
   const [isMuted, setIsMuted] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
-  const [videoPlaying, setVideoPlaying] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+
+  useEffect(() => {
+    onRevealStartRef.current = onRevealStart;
+    onCompleteRef.current = onComplete;
+  }, [onRevealStart, onComplete]);
 
   const triggerExit = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
+    progressRef.current = 100;
     setProgress(100);
     setIsExiting(true);
 
@@ -37,17 +45,25 @@ export default function OpeningCard({ onRevealStart, onComplete }) {
       videoRef.current.pause();
     }
 
-    if (onRevealStart) {
-      onRevealStart();
+    if (onRevealStartRef.current) {
+      onRevealStartRef.current();
     }
 
     // Dissolve curtain smoothly into the Hero section
-    window.setTimeout(() => {
-      if (onComplete) {
-        onComplete();
+    exitTimeoutRef.current = window.setTimeout(() => {
+      if (onCompleteRef.current) {
+        onCompleteRef.current();
       }
-    }, 950);
-  }, [onRevealStart, onComplete]);
+    }, 900);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (exitTimeoutRef.current) {
+        window.clearTimeout(exitTimeoutRef.current);
+      }
+    };
+  }, []);
 
   // Lock page scroll while Opening Card is active (strictly non-scroll-based)
   useEffect(() => {
@@ -64,57 +80,93 @@ export default function OpeningCard({ onRevealStart, onComplete }) {
     };
   }, []);
 
-  // Synchronize 0% -> 100% progress bar cleanly with trimmed video playback
+  // Synchronize 0% -> 100% progress bar cleanly with trimmed video playback + stall-proof mobile fallback
   useEffect(() => {
     const video = videoRef.current;
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCompactViewport = window.innerWidth <= 900;
 
-    if (prefersReducedMotion) {
-      fallbackStartRef.current = performance.now();
-    }
+    const mountTime = performance.now();
+    const hardCapMs = isCompactViewport ? 8500 : 11000;
+    let lastKnownVideoTime = 0;
+    let lastAdvanceTs = mountTime;
+    let fallbackActive = Boolean(prefersReducedMotion);
+    let fallbackStartTs = prefersReducedMotion ? mountTime : 0;
+    let fallbackStartPct = 0;
 
-    let playAttempted = false;
-    const ensurePlay = () => {
-      if (!video || playAttempted || prefersReducedMotion) return;
-      playAttempted = true;
+    const activateFallback = (now) => {
+      if (fallbackActive || completedRef.current) return;
+      fallbackActive = true;
+      fallbackStartTs = now;
+      fallbackStartPct = progressRef.current;
+      setVideoFailed(true);
+    };
+
+    if (video && !prefersReducedMotion) {
+      video.defaultMuted = true;
       video.muted = true;
+      video.playsInline = true;
       video.playbackRate = VIDEO_PLAYBACK_SPEED;
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {
-          // Autoplay blocked -> switch to graceful fallback timer
-          setVideoFailed(true);
-          fallbackStartRef.current = performance.now();
+          activateFallback(performance.now());
         });
       }
-    };
+    }
 
-    ensurePlay();
+    const updateProgress = (nextPct) => {
+      const clamped = Math.min(100, Math.max(progressRef.current, Math.round(nextPct)));
+      if (clamped !== progressRef.current) {
+        progressRef.current = clamped;
+        setProgress(clamped);
+      }
+    };
 
     const tick = (now) => {
       if (completedRef.current) return;
 
-      // Fallback timer when reduced motion or autoplay blocked / stalled
-      if (videoFailed || prefersReducedMotion || (!videoPlaying && fallbackStartRef.current)) {
-        if (!fallbackStartRef.current) fallbackStartRef.current = now;
-        const durationMs = prefersReducedMotion ? 1400 : 3800;
-        const pct = Math.min(100, ((now - fallbackStartRef.current) / durationMs) * 100);
-        setProgress(Math.round(pct));
-        if (pct >= 100) {
+      // Hard deadline prevents mobile browsers from ever hanging on the intro curtain
+      if (now - mountTime >= hardCapMs) {
+        triggerExit();
+        return;
+      }
+
+      if (fallbackActive) {
+        const remainingRatio = Math.max(0.2, (100 - fallbackStartPct) / 100);
+        const durationMs = (prefersReducedMotion ? 1200 : 3000) * remainingRatio;
+        const elapsedRatio = Math.min(1, (now - fallbackStartTs) / durationMs);
+        const nextPct = fallbackStartPct + (100 - fallbackStartPct) * elapsedRatio;
+        updateProgress(nextPct);
+        if (elapsedRatio >= 1) {
           triggerExit();
           return;
         }
-      } else if (video && video.duration && Number.isFinite(video.duration)) {
-        // Clamp end point slightly ahead of final frame so transition fires on peak crimson flame
-        const effectiveDuration = Math.max(1, video.duration - 0.15);
-        const ratio = Math.min(1, Math.max(0, video.currentTime / effectiveDuration));
-        const pct = Math.round(ratio * 100);
-        setProgress((prev) => (pct > prev ? pct : prev));
+      } else {
+        const currentVideo = videoRef.current;
+        if (!currentVideo) {
+          activateFallback(now);
+        } else {
+          const curTime = currentVideo.currentTime || 0;
+          if (curTime > lastKnownVideoTime + 0.03) {
+            lastKnownVideoTime = curTime;
+            lastAdvanceTs = now;
+          } else if (now - lastAdvanceTs > 2200) {
+            // Video stalled (either failed to start OR froze mid-stream on mobile)
+            activateFallback(now);
+          }
 
-        if (ratio >= 1 || video.ended) {
-          triggerExit();
-          return;
+          if (currentVideo.duration && Number.isFinite(currentVideo.duration)) {
+            const effectiveDuration = Math.max(1, currentVideo.duration - 0.15);
+            const ratio = Math.min(1, Math.max(0, curTime / effectiveDuration));
+            updateProgress(ratio * 100);
+
+            if (ratio >= 1 || currentVideo.ended) {
+              triggerExit();
+              return;
+            }
+          }
         }
       }
 
@@ -123,19 +175,10 @@ export default function OpeningCard({ onRevealStart, onComplete }) {
 
     rafRef.current = requestAnimationFrame(tick);
 
-    // Safety guard: if video buffers slowly for >4s without starting playback, run fallback
-    const stallTimer = window.setTimeout(() => {
-      if (!completedRef.current && video && video.currentTime < 0.08) {
-        setVideoFailed(true);
-        fallbackStartRef.current = performance.now();
-      }
-    }, 4000);
-
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      window.clearTimeout(stallTimer);
     };
-  }, [triggerExit, videoFailed, videoPlaying]);
+  }, [triggerExit]);
 
   const toggleAudio = () => {
     const video = videoRef.current;
@@ -168,27 +211,34 @@ export default function OpeningCard({ onRevealStart, onComplete }) {
 
         {/* Full-Bleed Dragon Prologue Video (Trimmed to Crimson Flame Climax) */}
         <div className="opening-video-layer">
-          <video
-            ref={videoRef}
-            className="opening-dragon-video"
-            src="/opening-dragon.mp4"
-            poster="/opening-dragon-poster.jpg"
-            autoPlay
-            muted={isMuted}
-            playsInline
-            preload="auto"
-            onLoadedMetadata={(e) => {
-              e.currentTarget.playbackRate = VIDEO_PLAYBACK_SPEED;
-            }}
-            onPlaying={(e) => {
-              e.currentTarget.playbackRate = VIDEO_PLAYBACK_SPEED;
-              setVideoPlaying(true);
-            }}
-            onError={() => {
-              setVideoFailed(true);
-              fallbackStartRef.current = performance.now();
-            }}
+          <img
+            src="/opening-dragon-poster.jpg"
+            alt=""
+            className="opening-dragon-poster"
+            aria-hidden="true"
+            decoding="async"
           />
+          {!videoFailed && (
+            <video
+              ref={videoRef}
+              className="opening-dragon-video"
+              src="/opening-dragon.mp4"
+              poster="/opening-dragon-poster.jpg"
+              autoPlay
+              muted={isMuted}
+              playsInline
+              preload="auto"
+              onLoadedMetadata={(e) => {
+                e.currentTarget.playbackRate = VIDEO_PLAYBACK_SPEED;
+              }}
+              onPlaying={(e) => {
+                e.currentTarget.playbackRate = VIDEO_PLAYBACK_SPEED;
+              }}
+              onError={() => {
+                setVideoFailed(true);
+              }}
+            />
+          )}
           <div className="opening-video-vignette" aria-hidden="true" />
           <div className="opening-video-scanlines" aria-hidden="true" />
           <div className="opening-crimson-flash" aria-hidden="true" />

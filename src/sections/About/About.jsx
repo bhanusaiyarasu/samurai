@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './About.css';
@@ -31,6 +31,7 @@ export default function About() {
     });
 
     const handlePointerMove = (e) => {
+      if (e.pointerType === 'touch') return;
       const rect = section.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -38,7 +39,8 @@ export default function About() {
       setMaskY(y);
     };
 
-    const handlePointerEnter = () => {
+    const handlePointerEnter = (e) => {
+      if (e.pointerType === 'touch') return;
       gsap.to(section, {
         '--mask-opacity': 1,
         duration: 0.45,
@@ -46,7 +48,8 @@ export default function About() {
       });
     };
 
-    const handlePointerLeave = () => {
+    const handlePointerLeave = (e) => {
+      if (e.pointerType === 'touch') return;
       gsap.to(section, {
         '--mask-opacity': 0,
         duration: 0.6,

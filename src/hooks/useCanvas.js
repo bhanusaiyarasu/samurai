@@ -5,14 +5,20 @@ import { useEffect, useRef, useCallback, useState } from 'react';
  * Automatically pauses requestAnimationFrame when off-screen, hidden tab, or explicitly paused.
  */
 export function useCanvas(draw, options = {}) {
-  const { autoStart = true, paused = false, pauseOffscreen = true, maxDpr = 1.5, onResize } = options;
+  const { autoStart = true, paused = false, pauseOffscreen = true, maxDpr = 1.5, mobileMaxFps = 0, onResize } = options;
+
+  const getEffectiveMaxDpr = useCallback(
+    () => (window.innerWidth <= 900 ? Math.min(maxDpr, 1) : maxDpr),
+    [maxDpr]
+  );
 
   const canvasRef = useRef(null);
   const drawRef = useRef(draw);
   const onResizeRef = useRef(onResize);
   const animationIdRef = useRef(null);
   const frameCountRef = useRef(0);
-  const dprRef = useRef(Math.min(window.devicePixelRatio || 1, maxDpr));
+  const lastDrawTsRef = useRef(0);
+  const dprRef = useRef(Math.min(window.devicePixelRatio || 1, getEffectiveMaxDpr()));
   const isVisibleRef = useRef(true);
   const pausedRef = useRef(paused);
   const isRunningRef = useRef(false);
@@ -34,7 +40,7 @@ export function useCanvas(draw, options = {}) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+    const dpr = Math.min(window.devicePixelRatio || 1, getEffectiveMaxDpr());
     dprRef.current = dpr;
     const rect = canvas.getBoundingClientRect();
     const width = Math.floor(rect.width);
@@ -51,7 +57,7 @@ export function useCanvas(draw, options = {}) {
         onResizeRef.current(canvas, ctx, dpr);
       }
     }
-  }, [maxDpr]);
+  }, [getEffectiveMaxDpr]);
 
   const render = useCallback(function loop(timestamp) {
     if (!isRunningRef.current || pausedRef.current || !isVisibleRef.current || document.hidden) {
@@ -66,13 +72,18 @@ export function useCanvas(draw, options = {}) {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    frameCountRef.current += 1;
-    if (drawRef.current) {
-      drawRef.current(ctx, frameCountRef.current, timestamp, dprRef.current);
+    const isCompact = window.innerWidth <= 900;
+    const minIntervalMs = isCompact && mobileMaxFps > 0 ? 1000 / mobileMaxFps : 0;
+    if (minIntervalMs === 0 || timestamp - lastDrawTsRef.current >= minIntervalMs) {
+      lastDrawTsRef.current = timestamp;
+      frameCountRef.current += 1;
+      if (drawRef.current) {
+        drawRef.current(ctx, frameCountRef.current, timestamp, dprRef.current);
+      }
     }
 
     animationIdRef.current = requestAnimationFrame(loop);
-  }, []);
+  }, [mobileMaxFps]);
 
   const start = useCallback(() => {
     if (isRunningRef.current || pausedRef.current || !isVisibleRef.current || document.hidden) return;

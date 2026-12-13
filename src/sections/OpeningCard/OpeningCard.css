@@ -94,7 +94,19 @@
   background-color: #050507;
 }
 
+.opening-dragon-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
 .opening-dragon-video {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -393,6 +405,10 @@
     border-radius: 8px;
   }
 
+  .opening-video-scanlines {
+    display: none;
+  }
+
   .opening-chapter-sub {
     display: none;
   }
@@ -401,6 +417,10 @@
     padding: 7px 11px;
     font-size: 0.6rem;
     letter-spacing: 0.12em;
+    background: rgba(10, 10, 14, 0.88);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    touch-action: manipulation;
   }
 
   .opening-story-tagline {

@@ -10,8 +10,12 @@ export default function HeroParticles({ paused = false }) {
   const particlesRef = useRef([]);
   const dimsRef = useRef({ width: 0, height: 0 });
 
-  // Monitor cursor coordinates
+  // Monitor cursor coordinates (desktop pointer only)
   useEffect(() => {
+    const isCoarsePointer =
+      window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (isCoarsePointer) return;
+
     const handleMouseMove = (e) => {
       mouseRef.current.x = e.clientX;
       mouseRef.current.y = e.clientY;
@@ -22,7 +26,7 @@ export default function HeroParticles({ paused = false }) {
       mouseRef.current.y = -9999;
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
@@ -133,7 +137,7 @@ export default function HeroParticles({ paused = false }) {
     });
   };
 
-  const { canvasRef } = useCanvas(draw, { paused, maxDpr: 1.5 });
+  const { canvasRef } = useCanvas(draw, { paused, maxDpr: 1.5, mobileMaxFps: 36 });
 
   return (
     <canvas 

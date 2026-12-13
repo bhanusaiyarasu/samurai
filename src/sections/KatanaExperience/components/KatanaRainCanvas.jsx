@@ -18,11 +18,14 @@ export default function KatanaRainCanvas() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let isCompact = width <= 900;
+    let dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1 : 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
+      isCompact = width <= 900;
+      dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1 : 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;
@@ -31,8 +34,8 @@ export default function KatanaRainCanvas() {
     resize();
     window.addEventListener('resize', resize);
 
-    // 1. Raindrop Pool (70 drops)
-    const DROP_COUNT = 70;
+    // 1. Raindrop Pool (fewer particles on mobile GPUs)
+    const DROP_COUNT = isCompact ? 34 : 70;
     const drops = [];
     for (let i = 0; i < DROP_COUNT; i++) {
       drops.push({
@@ -45,8 +48,8 @@ export default function KatanaRainCanvas() {
       });
     }
 
-    // 2. Micro-Splash Droplet Pool (120 particles)
-    const MAX_SPLASHES = 120;
+    // 2. Micro-Splash Droplet Pool
+    const MAX_SPLASHES = isCompact ? 56 : 120;
     const splashes = [];
     for (let i = 0; i < MAX_SPLASHES; i++) {
       splashes.push({
@@ -109,10 +112,17 @@ export default function KatanaRainCanvas() {
       }
     };
 
-    // 4. Animation Loop (stops scheduling RAF when hidden)
-    const render = () => {
+    // 4. Animation Loop (stops scheduling RAF when hidden; throttles gently on mobile)
+    let lastRenderTs = 0;
+    const render = (now) => {
       animFrameIdRef.current = null;
       if (!isVisibleRef.current || document.hidden) return;
+
+      if (isCompact && now - lastRenderTs < 26) {
+        animFrameIdRef.current = requestAnimationFrame(render);
+        return;
+      }
+      lastRenderTs = now;
 
       ctx.save();
       ctx.scale(dpr, dpr);

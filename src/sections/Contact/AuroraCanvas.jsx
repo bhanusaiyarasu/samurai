@@ -14,12 +14,14 @@ export default function AuroraCanvas() {
     let isVisible = false;
     let w = 0;
     let h = 0;
+    let lastFrameTs = 0;
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      w = Math.max(1, Math.round(rect.width));
-      h = Math.max(1, Math.round(rect.height));
-      // Smooth atmospheric gradients don't need >1x DPR; cuts fill rate by 75%
+      const scale = window.innerWidth <= 768 ? 0.65 : 1;
+      w = Math.max(1, Math.round(rect.width * scale));
+      h = Math.max(1, Math.round(rect.height * scale));
+      // Smooth atmospheric gradients don't need full DPR; downscales cleanly on mobile GPUs
       canvas.width = w;
       canvas.height = h;
     };
@@ -34,13 +36,20 @@ export default function AuroraCanvas() {
       { speed: 0.015, freq: 0.0025, amp: 90, hue: 345, sat: 85, light: 30, alpha: 0.20, yOffset: 0.52 },
     ];
 
-    const render = () => {
+    const render = (now) => {
       if (!isVisible || document.hidden) {
         animId = null;
         return;
       }
 
-      time += 1;
+      const isMobile = window.innerWidth <= 768;
+      if (isMobile && now - lastFrameTs < 32) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTs = now;
+
+      time += isMobile ? 1.8 : 1;
 
       ctx.fillStyle = '#060607';
       ctx.fillRect(0, 0, w, h);
@@ -52,7 +61,7 @@ export default function AuroraCanvas() {
       ctx.fillStyle = centerGlow;
       ctx.fillRect(0, 0, w, h);
 
-      const step = 12;
+      const step = w <= 600 ? 22 : 12;
       for (let i = 0; i < waves.length; i++) {
         const wave = waves[i];
         ctx.beginPath();

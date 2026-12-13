@@ -478,8 +478,11 @@ export default function Hero({ introReady = true }) {
       }
     };
 
+    const isCoarsePointer =
+      window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+
     const handleMouseMove = (e) => {
-      if (!mouseActiveRef.current || !isHeroVisible) return;
+      if (isCoarsePointer || !mouseActiveRef.current || !isHeroVisible) return;
       hasMovedRef.current = true;
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
@@ -488,7 +491,9 @@ export default function Hero({ introReady = true }) {
       scheduleParallax();
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    if (!isCoarsePointer) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
 
     let observer = null;
     if (heroEl && typeof IntersectionObserver !== 'undefined') {

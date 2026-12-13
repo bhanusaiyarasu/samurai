@@ -1148,6 +1148,40 @@ a, button {
 }
 
 @media (max-width: 768px) {
+  /* Keep full responsive hero layout while reducing heavy GPU blend/filter overdraw */
+  .hero-layer-clouds-overlay,
+  .atmos-fog-2,
+  .atmos-fog-3 {
+    display: none;
+  }
+
+  .atmos-clouds-img {
+    filter: brightness(1.16);
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .clouds-parallax-wrapper {
+    animation: none;
+    transform: scale(1.06);
+  }
+
+  .atmos-fog-1 {
+    mix-blend-mode: normal;
+    animation: none;
+    opacity: 0.12;
+  }
+
+  .hero-layer-particles {
+    mix-blend-mode: normal;
+  }
+
+  .hero-solar-halo {
+    filter: none;
+    background: radial-gradient(circle, rgba(243, 22, 41, 0.28) 0%, rgba(243, 22, 41, 0.08) 55%, transparent 75%);
+    animation: none;
+  }
+
   .header-logo .logo-link {
     gap: 10px;
   }

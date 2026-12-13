@@ -69,7 +69,7 @@ export default function KatanaExperience() {
 
     if (img) {
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'medium';
+      ctx.imageSmoothingQuality = w <= 900 ? 'low' : 'medium';
 
       const imgW = img.naturalWidth || 1280;
       const imgH = img.naturalHeight || 720;
@@ -99,9 +99,14 @@ export default function KatanaExperience() {
     const container = containerRef.current;
     if (!canvas || !container) return;
 
+    const isCompactDevice =
+      window.innerWidth <= 900 ||
+      (window.matchMedia && window.matchMedia('(hover: none)').matches);
+
     const syncCanvasSize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const maxDpr = window.innerWidth <= 900 ? 1 : 1.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       const w = rect.width;
       const h = rect.height;
       if (w <= 0 || h <= 0) return;
@@ -111,8 +116,12 @@ export default function KatanaExperience() {
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
+        if (isVisibleRef.current) {
+          drawFrame(Math.round(currentFrameRef.current));
+        } else {
+          lastRenderedFrameRef.current = -1;
+        }
       }
-      lastRenderedFrameRef.current = -1;
     };
 
     const tick = () => {
@@ -167,9 +176,11 @@ export default function KatanaExperience() {
           trackBottom.style.transform = `translate3d(${-p * 22}%, ${waveY * 0.5}px, 0)`;
         }
 
-        const textTiltX = -m.y * 2.5;
-        const textTiltY = m.x * 3.5;
-        textContainerRef.current.style.transform = `perspective(1000px) rotateX(${textTiltX.toFixed(2)}deg) rotateY(${textTiltY.toFixed(2)}deg)`;
+        if (!isCompactDevice && mouseActive) {
+          const textTiltX = -m.y * 2.5;
+          const textTiltY = m.x * 3.5;
+          textContainerRef.current.style.transform = `perspective(1000px) rotateX(${textTiltX.toFixed(2)}deg) rotateY(${textTiltY.toFixed(2)}deg)`;
+        }
       }
 
       if (centerTextRef.current) {
@@ -206,7 +217,7 @@ export default function KatanaExperience() {
         }
       }
 
-      if (stageRef.current) {
+      if (!isCompactDevice && stageRef.current && mouseActive) {
         const tiltX = -m.y * 3.5;
         const tiltY = m.x * 5;
         const moveX = m.x * 12;
@@ -249,13 +260,15 @@ export default function KatanaExperience() {
     io.observe(container);
 
     const handleMouseMove = (e) => {
-      if (!isVisibleRef.current) return;
+      if (isCompactDevice || !isVisibleRef.current) return;
       const { innerWidth, innerHeight } = window;
       mouseRef.current.targetX = (e.clientX / innerWidth - 0.5) * 2;
       mouseRef.current.targetY = (e.clientY / innerHeight - 0.5) * 2;
       wakeLoop();
     };
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    if (!isCompactDevice) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
 
     return () => {
       wakeLoopRef.current = null;

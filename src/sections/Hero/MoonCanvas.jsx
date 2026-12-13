@@ -142,24 +142,27 @@ export default function MoonCanvas({ paused = false }) {
 
     ctx.restore(); // Restore clipping boundary
 
-    // 6. Draw Full 360-Degree Radiant Rim Glow (Light Bleed Bloom)
+    // 6. Draw Full 360-Degree Radiant Rim Glow (layered strokes, avoiding heavy mobile shadowBlur)
     ctx.save();
     ctx.translate(cx, cy);
 
-    // Soft outer crimson envelope
-    ctx.strokeStyle = 'rgba(243, 22, 41, 0.6)';
-    ctx.lineWidth = isMobile ? 2.5 : 4;
-    ctx.shadowBlur = isMobile ? 8 : 14;
-    ctx.shadowColor = 'rgba(243, 22, 41, 0.85)';
+    // Wide soft crimson light bleed
+    ctx.strokeStyle = 'rgba(243, 22, 41, 0.22)';
+    ctx.lineWidth = isMobile ? 6 : 10;
+    ctx.beginPath();
+    ctx.arc(0, 0, moonRadius + 0.5, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Crimson rim envelope
+    ctx.strokeStyle = 'rgba(243, 22, 41, 0.65)';
+    ctx.lineWidth = isMobile ? 2.2 : 3.5;
     ctx.beginPath();
     ctx.arc(0, 0, moonRadius + 0.5, 0, Math.PI * 2);
     ctx.stroke();
 
     // Sharp celestial white-hot inner rim
-    ctx.strokeStyle = 'rgba(255, 240, 242, 0.8)';
+    ctx.strokeStyle = 'rgba(255, 240, 242, 0.85)';
     ctx.lineWidth = 1;
-    ctx.shadowBlur = 5;
-    ctx.shadowColor = '#ffffff';
     ctx.beginPath();
     ctx.arc(0, 0, moonRadius, 0, Math.PI * 2);
     ctx.stroke();
@@ -193,9 +196,6 @@ export default function MoonCanvas({ paused = false }) {
     ctx.translate(bx, by);
     ctx.rotate(hoverTime * 0.12 * (shard.speed > 0 ? 1 : -1));
 
-    ctx.shadowBlur = 6;
-    ctx.shadowColor = 'hsla(355, 92%, 52%, 0.45)';
-
     const shardGrad = ctx.createLinearGradient(0, -h, 0, h);
     shardGrad.addColorStop(0, '#ffffff');
     shardGrad.addColorStop(0.35, 'hsl(355, 92%, 55%)');
@@ -210,15 +210,14 @@ export default function MoonCanvas({ paused = false }) {
     ctx.closePath();
     ctx.fill();
 
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
     ctx.lineWidth = 0.8;
     ctx.stroke();
 
     ctx.restore();
   };
 
-  const { canvasRef } = useCanvas(draw, { paused, maxDpr: 1.5 });
+  const { canvasRef } = useCanvas(draw, { paused, maxDpr: 1.5, mobileMaxFps: 36 });
 
   return (
     <canvas

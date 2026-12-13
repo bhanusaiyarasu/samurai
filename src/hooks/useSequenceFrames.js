@@ -30,7 +30,12 @@ export function useSequenceFrames({
     const images = new Array(totalFrames).fill(null);
     imagesRef.current = images;
 
-    // Build prioritized load order: frame 0 -> keyframes (every 6th + last) -> remaining frames
+    const isCompactViewport = window.innerWidth <= 900;
+    // On mobile/tablet viewports, decode every 2nd frame (~50% less bitmap RAM & network) + keyframes
+    const stride = isCompactViewport ? 2 : 1;
+    const effectiveConcurrency = isCompactViewport ? Math.min(concurrency, 2) : concurrency;
+
+    // Build prioritized load order: frame 0 -> keyframes (every 6th + last) -> remaining strided frames
     const order = [];
     const seen = new Set();
     const pushIdx = (idx) => {
@@ -43,7 +48,7 @@ export function useSequenceFrames({
     pushIdx(0);
     pushIdx(totalFrames - 1);
     for (let i = 6; i < totalFrames; i += 6) pushIdx(i);
-    for (let i = 0; i < totalFrames; i++) pushIdx(i);
+    for (let i = 0; i < totalFrames; i += stride) pushIdx(i);
 
     const startLoading = () => {
       if (startedRef.current || cancelled) return;
@@ -55,6 +60,10 @@ export function useSequenceFrames({
       const loadNext = () => {
         if (cancelled || cursor >= order.length) return;
         const idx = order[cursor++];
+        if (images[idx] && images[idx].complete) {
+          loadNext();
+          return;
+        }
         const img = new Image();
         img.decoding = 'async';
         img.onload = () => {
@@ -73,28 +82,56 @@ export function useSequenceFrames({
         img.src = getFramePath(idx);
       };
 
-      const workers = Math.min(concurrency, order.length);
+      const workers = Math.min(effectiveConcurrency, order.length);
       for (let w = 0; w < workers; w++) {
         loadNext();
       }
     };
 
-    const observer = new IntersectionObserver(
+    const evictNonKeyframes = () => {
+      if (!isCompactViewport || !startedRef.current) return;
+      // Preserve keyframes (every 6th + endpoints) for instant re-entry; free dense frames offscreen on mobile
+      for (let i = 1; i < totalFrames - 1; i++) {
+        if (i % 6 !== 0 && images[i]) {
+          images[i].onload = null;
+          images[i].onerror = null;
+          images[i] = null;
+        }
+      }
+      startedRef.current = false;
+    };
+
+    const loadObserver = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
           startLoading();
-          observer.disconnect();
+          if (!isCompactViewport) {
+            loadObserver.disconnect();
+          }
         }
       },
       { rootMargin: preloadMargin }
     );
+    loadObserver.observe(el);
 
-    observer.observe(el);
+    let evictionObserver = null;
+    if (isCompactViewport) {
+      evictionObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting && startedRef.current) {
+            evictNonKeyframes();
+          }
+        },
+        { rootMargin: '2200px 0px', threshold: 0 }
+      );
+      evictionObserver.observe(el);
+    }
 
     return () => {
       cancelled = true;
       startedRef.current = false;
-      observer.disconnect();
+      loadObserver.disconnect();
+      if (evictionObserver) evictionObserver.disconnect();
       images.forEach((img) => {
         if (img) {
           img.onload = null;

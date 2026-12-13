@@ -119,7 +119,7 @@ export default function BattleExperience() {
 
     if (img) {
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'medium';
+      ctx.imageSmoothingQuality = w <= 900 ? 'low' : 'medium';
 
       const imgW = img.naturalWidth || 1920;
       const imgH = img.naturalHeight || 1080;
@@ -151,7 +151,8 @@ export default function BattleExperience() {
 
     const syncCanvasSize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const maxDpr = window.innerWidth <= 900 ? 1 : 1.5;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
       const w = rect.width;
       const h = rect.height;
       if (w <= 0 || h <= 0) return;
@@ -161,8 +162,13 @@ export default function BattleExperience() {
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW;
         canvas.height = targetH;
+        // Draw synchronously after buffer resize so mobile URL-bar changes never flash blank
+        if (isVisibleRef.current) {
+          drawFrame(Math.round(currentFrameRef.current));
+        } else {
+          lastRenderedFrameRef.current = -1;
+        }
       }
-      lastRenderedFrameRef.current = -1;
     };
 
     const tick = () => {

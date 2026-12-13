@@ -347,6 +347,10 @@
     height: 100%;
   }
 
+  .battle-frame-canvas {
+    filter: none;
+  }
+
   .battle-text-column {
     width: min(90vw, 480px);
     left: 50% !important;
